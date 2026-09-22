@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Tech Stack</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; padding: 20px; max-width: 900px; margin: 0 auto; color: #333; }
+        h1, h2, h3 { color: #2c3e50; margin-top: 1.5em; border-bottom: 1px solid #eee; padding-bottom: 0.3em; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { font-family: Consolas, monospace; background: #f4f4f4; padding: 2px 5px; border-radius: 3px; }
+        pre code { padding: 0; background: transparent; border: none; }
+        hr { border: 0; border-top: 2px solid #ddd; margin: 2em 0; }
+        table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <textarea id="content" style="display:none;">
+# Frontend Tech Stack — Flash Sale Ticket Booking Platform
+
+---
+
+## 1. Core Framework
+
+```txt
+Next.js 16.3.1 (App Router)  → Framework React với SSR/SSG, SEO tốt
+React 19.2.8                 → Thư viện UI
+TypeScript 5.x               → JavaScript có kiểu dữ liệu, bắt lỗi lúc code
+```
+
+Tại sao chọn Next.js?
+
+```txt
+- SSR (Server-Side Rendering): Trang chi tiết Event được render phía server
+  → Google index được nội dung → SEO tốt → User tìm thấy Event trên Google
+- App Router: Cấu trúc routing mới nhất của Next.js
+- Image Optimization: next/image tự động nén ảnh, lazy load
+- Font Optimization: next/font tự động tối ưu font
+```
+
+---
+
+## 2. Styling & UI
+
+```txt
+TailwindCSS v4 (CSS-first)  → CSS utility-first, tự do thiết kế pixel-perfect
+Shadcn/ui                   → Bộ component đẹp, copy vào dự án, custom thoải mái
+Lucide React                → Bộ icon miễn phí, đẹp, nhẹ
+```
+
+⚠️ Tailwind v4 — Khác hoàn toàn v3:
+
+```txt
+- KHÔNG còn file tailwind.config.ts
+- Config trực tiếp trong CSS qua @theme block
+- Import bằng @import "tailwindcss" (thay vì @tailwind base/components/utilities)
+- Dùng @tailwindcss/postcss thay vì PostCSS plugin cũ
+- Cấu hình hiện tại nằm trong src/app/globals.css
+```
+
+Tại sao dùng TailwindCSS thay vì Ant Design?
+
+```txt
+- Ant Design: Phù hợp cho Admin Panel (bảng biểu, form nhập liệu)
+- TailwindCSS: Phù hợp cho trang Showcase/Marketing (tự do sáng tạo layout)
+- Dự án này cần giao diện đẹp như trang giới thiệu sản phẩm → TailwindCSS
+```
+
+Shadcn/ui là gì?
+
+```txt
+- KHÔNG phải thư viện UI truyền thống (không cài qua npm như Ant Design)
+- Là bộ sưu tập component đẹp, copy trực tiếp vào dự án
+- Xây dựng trên TailwindCSS + Radix UI (accessibility chuẩn quốc tế)
+- Có sẵn: Button, Dialog, Dropdown, Card, Toast, Tabs, Skeleton...
+- Custom thoải mái vì code nằm trong dự án của mình
+```
+
+---
+
+## 3. Animation
+
+```txt
+Framer Motion              → Thư viện animation #1 cho React
+```
+
+Framer Motion dùng để làm gì?
+
+```txt
+- Fade in khi scroll (ảnh Event hiện ra từ từ khi user cuộn trang)
+- Page transition (chuyển trang mượt mà)
+- Hover effects (phóng to card khi di chuột)
+- Parallax scrolling (ảnh nền di chuyển khác tốc độ so với nội dung)
+- Stagger animation (danh sách Event hiện ra lần lượt từng cái)
+```
+
+---
+
+## 4. Carousel / Slider
+
+```txt
+Swiper                     → Thư viện carousel/slider phổ biến nhất
+```
+
+```txt
+- Banner quảng cáo sự kiện trên trang chủ
+- Gallery ảnh trong trang chi tiết Event
+- Danh sách sự kiện nổi bật (Featured Events)
+- Hỗ trợ: Touch/swipe mobile, autoplay, hiệu ứng 3D, fade, coverflow
+```
+
+---
+
+## 5. Data Fetching
+
+```txt
+fetch (Next.js built-in)   → Dùng trong Server Component (dữ liệu tĩnh, SEO)
+SWR                        → Dùng trong Client Component (dữ liệu động, real-time)
+```
+
+Tại sao KHÔNG dùng Axios?
+
+```txt
+Next.js extend hàm fetch gốc, thêm:
+1. Tự động cache kết quả API
+2. Revalidation (ISR) — Tự động làm mới dữ liệu sau N giây
+
+Axios dùng module riêng, Next.js không can thiệp được → mất caching/ISR.
+
+Giải pháp:
+- Server Component → fetch gốc (cache + SEO)
+- Client Component → SWR (caching + revalidation + retry)
+- Tự viết file lib/api.ts bọc fetch, xử lý gắn Token, xử lý lỗi
+```
+
+SWR là gì?
+
+```txt
+- Thư viện của Vercel (team tạo ra Next.js)
+- Stale-While-Revalidate: hiển thị dữ liệu cũ trước, cập nhật mới sau
+- Tự động cache, retry khi lỗi mạng, revalidate khi focus tab
+- Rất nhẹ, thay thế hoàn hảo cho Axios + useEffect
+```
+
+---
+
+## 6. State Management
+
+```txt
+Zustand                    → Quản lý global state nhẹ, đơn giản
+```
+
+```txt
+Lưu gì: user info, token, ngôn ngữ, theme, giỏ vé tạm thời
+Tại sao không Redux: Zustand chỉ cần 5-10 dòng code, đủ mạnh cho dự án này
+```
+
+---
+
+## 7. Form & Validation
+
+```txt
+React Hook Form            → Quản lý form hiệu năng cao (không re-render mỗi keystroke)
+Zod                        → Schema validation type-safe
+@hookform/resolvers        → Kết nối React Hook Form + Zod
+```
+
+---
+
+## 8. Đa ngôn ngữ (i18n)
+
+```txt
+next-intl                  → i18n tích hợp native với Next.js App Router
+```
+
+```txt
+- Hỗ trợ Server Component + Client Component
+- Tự động routing: /vi/events, /en/events
+- Format ngày giờ, tiền tệ theo locale
+```
+
+---
+
+## 9. Notification / Toast
+
+```txt
+Sonner                     → Toast notification đẹp, animation mượt
+```
+
+---
+
+## 10. Date & Time
+
+```txt
+date-fns                   → Xử lý ngày giờ nhẹ, tree-shakeable
+```
+
+---
+
+## 11. Font chữ
+
+```txt
+Geist Sans                 → Font mặc định Next.js 16 (heading + body)
+Geist Mono                 → Font monospace (code blocks, số liệu)
+```
+
+```txt
+- Cấu hình qua next/font (built-in), không cần CDN
+- Không bị layout shift (FOUT/FOIT)
+- Config trong src/app/layout.tsx
+```
+
+---
+
+## 12. Code Quality
+
+```txt
+ESLint 9.x                 → Linting JavaScript/TypeScript
+eslint-config-next         → Bộ rule chính thức cho Next.js
+eslint-config-prettier     → Tắt ESLint rules conflict với Prettier
+Prettier 3.x               → Code formatter tự động
+```
+
+---
+
+# Tổng hợp Dependencies
+
+## Đã cài (package.json hiện tại)
+
+```txt
+dependencies:
+  next              16.3.1
+  react             19.2.8
+  react-dom         19.2.8
+
+devDependencies:
+  @tailwindcss/postcss   ^4
+  tailwindcss            ^4
+  typescript             ^5
+  eslint                 ^9
+  eslint-config-next     16.3.1
+  eslint-config-prettier ^10.1.8
+  prettier               ^3.9.6
+  @types/node            ^20
+  @types/react           ^19
+  @types/react-dom       ^19
+```
+
+## Cần cài thêm
+
+```txt
+# UI Components
+npx shadcn@latest init
+npx shadcn@latest add button card dialog dropdown-menu input label tabs toast skeleton
+
+# Animation
+npm install framer-motion
+
+# Carousel
+npm install swiper
+
+# Data Fetching
+npm install swr
+
+# State Management
+npm install zustand
+
+# Form & Validation
+npm install react-hook-form zod @hookform/resolvers
+
+# i18n
+npm install next-intl
+
+# Toast
+npm install sonner
+
+# Date
+npm install date-fns
+
+# Icons (có sẵn nếu dùng shadcn/ui)
+npm install lucide-react
+```
+
+    </textarea>
+    <div id="output"></div>
+    <script>
+        document.getElementById('output').innerHTML = marked.parse(document.getElementById('content').value);
+    </script>
+</body>
+</html>

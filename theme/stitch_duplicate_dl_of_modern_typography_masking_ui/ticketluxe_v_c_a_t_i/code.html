@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vé của tôi - TicketLuxe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-alt": "#F8FAFC",
+                      "surface-container-low": "#f2f4f6",
+                      "outline-variant": "#c6c6cd",
+                      "surface-dim": "#d8dadc",
+                      "secondary": "#5f5e5e",
+                      "tertiary": "#000000",
+                      "inverse-primary": "#bec6e0",
+                      "on-secondary-fixed": "#1b1b1c",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f7f9fb",
+                      "on-primary-container": "#7c839b",
+                      "tertiary-container": "#271901",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "primary-container": "#131b2e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#45464d",
+                      "on-surface": "#191c1e",
+                      "text-on-dark": "#FFFFFF",
+                      "secondary-fixed": "#e5e2e1",
+                      "on-background": "#191c1e",
+                      "outline": "#76777d",
+                      "primary-fixed-dim": "#bec6e0",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#dae2fd",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "surface-tint": "#565e74",
+                      "surface": "#f7f9fb",
+                      "surface-main": "#FFFFFF",
+                      "on-secondary-fixed-variant": "#474746",
+                      "error-container": "#ffdad6",
+                      "background": "#f7f9fb",
+                      "surface-container": "#eceef0",
+                      "on-tertiary-fixed": "#271901",
+                      "on-tertiary-container": "#98805d",
+                      "on-secondary-container": "#636262",
+                      "on-error": "#ffffff",
+                      "primary": "#000000",
+                      "surface-container-high": "#e6e8ea",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-variant": "#e0e3e5",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed": "#131b2e",
+                      "accent-blue": "#0B57D0",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "inverse-on-surface": "#eff1f3",
+                      "inverse-surface": "#2d3133",
+                      "tertiary-fixed": "#fcdeb5",
+                      "secondary-container": "#e2dfde"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "margin-desktop": "40px",
+                      "container-max": "1280px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Space Grotesk"],
+                      "headline-md": ["Space Grotesk"],
+                      "headline-sm": ["Space Grotesk"],
+                      "display-lg": ["Space Grotesk"],
+                      "body-lg": ["Space Grotesk"],
+                      "body-md": ["Space Grotesk"],
+                      "display-lg-mobile": ["Space Grotesk"],
+                      "label-sm": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                      "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #FFFFFF; color: #191c1e; }
+        .micro-shadow { box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05); }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar (Hidden on Mobile, Visible on Web) -->
+<header class="hidden md:flex bg-surface-main w-full top-0 sticky z-40 border-b border-outline-variant">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="flex items-center gap-12">
+<div class="font-headline-md text-headline-md font-bold tracking-tighter text-primary">TicketLuxe</div>
+<nav class="flex gap-8">
+<a class="text-secondary font-medium hover:text-primary transition-colors duration-200 font-label-md text-label-md cursor-pointer active:opacity-70" href="#">Khám phá</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md cursor-pointer active:opacity-70" href="#">Sự kiện của tôi</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="search">search</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A highly detailed, ultra-realistic portrait of a sophisticated user in a modern, light-filled luxury environment, serving as a profile avatar for a high-end ticketing platform. High contrast, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJQFcIHajYDcC09iKqbdkg3kG2ewPv5J3VmAN0SUS1-9vv_ZX6GOGf-1ZLsIXL1YnvmzqLdV7o7R1I1_kyLUyX46LMi0HhpL4IO4DgnfC8GSTTeYhl3f_-v_NL8ygpDsWkjjNBeaHYY_GO1CBTGHYRDfJ0YJ4mwAu1162_ebDNDHMYn-AByZVAoP18JMBLTGMqypuSBaL8I1Fm579v3d5C3cj4L9ds3_boQqBqWYsmrnHeqVkC-3e7"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-8 md:py-16 pb-32 md:pb-16">
+<!-- Header -->
+<div class="mb-12">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-6">Vé của tôi</h1>
+<!-- Tabs -->
+<div class="flex border-b border-outline-variant/30 gap-8">
+<button class="pb-4 font-label-md text-label-md font-bold text-primary border-b-2 border-primary">Sắp diễn ra</button>
+<button class="pb-4 font-label-md text-label-md font-medium text-secondary hover:text-primary transition-colors">Đã kết thúc</button>
+</div>
+</div>
+<!-- Ticket Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Ticket Card 1 -->
+<div class="bg-surface-main rounded-lg border border-outline-variant/30 micro-shadow overflow-hidden flex flex-col group cursor-pointer">
+<div class="relative h-48 w-full bg-surface-container-low overflow-hidden">
+<img alt="Event image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A breathtaking, cinematic shot of a classical symphony orchestra performing on stage in a grand, modern concert hall. Dramatic spotlighting cuts through the darkness, highlighting the musicians in a sleek, high-contrast black and white aesthetic. Premium, luxurious mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtwYDwIgtZGYYm5ATAAsFDcZscBmoYTLX9Ie_N9A20wpHOf2MqfbFcjMzQGcvz7b7iczANwBP-NFplPCjGSFeApmc3BUwT7vc5bHSp1elOl16zr0kozh7KFFRWmVSe_mYh14PBNtxcfvqRpzJytcVkyqJCmmql9EueWlOcZWTje1iy4wJLhD2QbO8fs1Q5UkYuMokwhHUT0rHsj18uVrl-AfaNlFMXcOftH-l8SAizHRIq6vu0-e0Z"/>
+<div class="absolute top-4 right-4 bg-surface-main/90 backdrop-blur-sm px-3 py-1 rounded-full font-label-sm text-label-sm text-primary font-bold">VIP</div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-sm text-headline-sm text-primary pr-4">Symphony of the Night</h2>
+<div class="bg-surface-alt px-3 py-2 rounded-lg text-center flex-shrink-0">
+<div class="font-label-sm text-label-sm text-secondary uppercase">Tháng 10</div>
+<div class="font-headline-sm text-headline-sm text-primary">24</div>
+</div>
+</div>
+<div class="space-y-3 mb-8 flex-grow">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">20:00 - 22:30</span>
+</div>
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Nhà hát Lớn Hà Nội</span>
+</div>
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-body-md text-body-md">Ghế: A12, A13</span>
+</div>
+</div>
+<button class="w-full bg-primary text-surface-main rounded-full py-4 font-label-md text-label-md hover:bg-primary/90 transition-colors mt-auto">Xem chi tiết vé</button>
+</div>
+</div>
+<!-- Ticket Card 2 -->
+<div class="bg-surface-main rounded-lg border border-outline-variant/30 micro-shadow overflow-hidden flex flex-col group cursor-pointer">
+<div class="relative h-48 w-full bg-surface-container-low overflow-hidden">
+<img alt="Event image" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated, high-end abstract art exhibition opening night. The image features a minimalist gallery space with striking geometric sculptures illuminated by pristine white light. Guests in elegant attire are blurred in the background. Modern, clean, luxurious visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIzrbzdymdfN-Pz1lELlbGXNc7q0DV4xBcceYYKSZnNPW-ApUv_LGpIQRAm8IyuVLxejWCt2lsi-ECula1JmPmT-dl6OxJ25-pYXI-fwr_sT0UcZggTFPpPQxpth2yWZqypHgHF89yhDk-WInRgaddK05M01QCXBPWr6e48s1yYjYqEXnVeCqKX14tAiGAL2TtSGAxd7Tj-CACuqOpJ4DhuPNvgqy7OP_PICI-iUIEhx-U4wqKnzcN"/>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-sm text-headline-sm text-primary pr-4">Triển lãm Nghệ thuật Đương đại</h2>
+<div class="bg-surface-alt px-3 py-2 rounded-lg text-center flex-shrink-0">
+<div class="font-label-sm text-label-sm text-secondary uppercase">Tháng 11</div>
+<div class="font-headline-sm text-headline-sm text-primary">05</div>
+</div>
+</div>
+<div class="space-y-3 mb-8 flex-grow">
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
+<span class="font-body-md text-body-md">09:00 - 17:00</span>
+</div>
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="location_on">location_on</span>
+<span class="font-body-md text-body-md">Bảo tàng Mỹ thuật</span>
+</div>
+<div class="flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]" data-icon="confirmation_number">confirmation_number</span>
+<span class="font-body-md text-body-md">Vé vào cửa chung</span>
+</div>
+</div>
+<button class="w-full bg-primary text-surface-main rounded-full py-4 font-label-md text-label-md hover:bg-primary/90 transition-colors mt-auto">Xem chi tiết vé</button>
+</div>
+</div>
+<!-- Empty State / Suggestion Card -->
+<div class="bg-surface-alt rounded-lg border border-dashed border-outline-variant/50 flex flex-col items-center justify-center p-8 text-center min-h-[400px]">
+<div class="w-16 h-16 bg-surface-main rounded-full flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[32px]" data-icon="add_circle">add_circle</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Khám phá thêm sự kiện</h3>
+<p class="font-body-md text-body-md text-secondary mb-8 max-w-xs">Tìm kiếm và đặt vé cho những trải nghiệm tuyệt vời tiếp theo của bạn.</p>
+<button class="border border-primary text-primary bg-transparent rounded-full px-8 py-3 font-label-md text-label-md hover:bg-surface-container-low transition-colors">Khám phá ngay</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Visible on Mobile, Hidden on Web) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 border-t border-outline-variant shadow-sm bg-surface-main flex justify-around items-center py-3">
+<a class="flex flex-col items-center justify-center text-secondary font-label-sm text-label-sm transition-all duration-200 active:scale-95 active:bg-surface-container-low p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="explore">explore</span>
+<span>Khám phá</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold font-label-sm text-label-sm transition-all duration-200 active:scale-95 active:bg-surface-container-low p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="confirmation_number" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span>Vé của tôi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-label-sm text-label-sm transition-all duration-200 active:scale-95 active:bg-surface-container-low p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span>Hồ sơ</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-surface-alt w-full py-12 border-t border-outline-variant mt-auto">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-headline-sm text-headline-sm font-bold text-primary">TicketLuxe</div>
+<div class="flex gap-6 font-label-sm text-label-sm">
+<a class="text-secondary hover:text-primary underline transition-all duration-200" href="#">Điều khoản</a>
+<a class="text-secondary hover:text-primary underline transition-all duration-200" href="#">Bảo mật</a>
+<a class="text-secondary hover:text-primary underline transition-all duration-200" href="#">Liên hệ</a>
+</div>
+<div class="text-secondary font-label-sm text-label-sm">© 2024 TicketLuxe. Premium Ticketing Experience.</div>
+</div>
+</footer>
+</body></html>

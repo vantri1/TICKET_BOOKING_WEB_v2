@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TICKETLuxe - Khám phá sự kiện</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-tint": "#565e74",
+                        "on-primary": "#ffffff",
+                        "outline": "#76777d",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-container": "#636262",
+                        "inverse-primary": "#bec6e0",
+                        "on-primary-container": "#7c839b",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "background": "#f7f9fb",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container": "#eceef0",
+                        "on-secondary": "#ffffff",
+                        "surface-alt": "#F8FAFC",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface-bright": "#f7f9fb",
+                        "secondary": "#5f5e5e",
+                        "on-primary-fixed": "#131b2e",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#1b1b1c",
+                        "primary": "#000000",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed": "#271901",
+                        "secondary-fixed": "#e5e2e1",
+                        "accent-blue": "#0B57D0",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#45464d",
+                        "surface-main": "#FFFFFF",
+                        "surface-container-high": "#e6e8ea",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "tertiary": "#000000",
+                        "tertiary-container": "#271901",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#98805d",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "text-on-dark": "#FFFFFF",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed": "#dae2fd",
+                        "secondary-container": "#e2dfde",
+                        "surface-variant": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Space Grotesk"],
+                        "display-lg-mobile": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "body-lg": ["Space Grotesk"],
+                        "headline-sm": ["Space Grotesk"],
+                        "label-sm": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>.text-mask-gradient {
+    background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text
+    }
+.text-mask-video-sim {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab, #ff00cc, #3333ff);
+    background-size: 600% 600%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-video-sim 8s ease infinite;
+}
+@keyframes gradient-video-sim {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.text-mask-image {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAGc1O-53J4NYawswNRbXauawFPU2kIwHvT9nibCP2-I8hkWXa5ehSW5WDsiJVrNOdu8eCF-qmCkaRWo7oL-KUBHX_PpUuHvaCCLVSG_7VXc9YwjG5JWBMYqsn8s9uyqVgqhQCDIP-UxvLNqQeLgUzKZK98RFZU66Mze6CliEwTja1UiyIzoNq1VMzm8Xcd5UjR4yvficfEpjyZS9wZbP2UPk5ezmNjMV15KmXC7pOEkw-wRScSA-U2);
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    }
+@keyframes float-hero {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.02); }
+}
+.animate-float-hero {
+    animation: float-hero 8s ease-in-out infinite;
+}
+@keyframes marquee-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+.animate-marquee-left {
+    animation: marquee-left 25s linear infinite;
+}
+.animate-marquee-right {
+    animation: marquee-right 25s linear infinite;
+}
+.mask-horizontal {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+</style>
+</head>
+<body class="bg-surface-main text-on-surface font-body-md antialiased selection:bg-[#0F172A] selection:text-white">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-surface-main/95 backdrop-blur-sm border-b border-outline-variant w-full">
+<div class="flex justify-between items-center h-20 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-headline-sm font-headline-sm font-bold tracking-tighter text-primary">
+                TICKETLuxe
+            </div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="relative text-primary font-bold text-label-md font-label-md group py-2" href="#">
+                Khám phá
+                <span class="absolute bottom-0 left-0 w-full h-[2px] bg-primary scale-x-100 transition-transform origin-left duration-300 ease-out"></span>
+</a>
+<a class="relative text-secondary hover:text-primary transition-colors text-label-md font-label-md group py-2" href="#">
+                Tạo sự kiện
+                <span class="absolute bottom-0 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out"></span>
+</a>
+<a class="relative text-secondary hover:text-primary transition-colors text-label-md font-label-md group py-2" href="#">
+                Về chúng tôi
+                <span class="absolute bottom-0 left-0 w-full h-[2px] bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out"></span>
+</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-label-md font-label-md font-medium text-primary hover:opacity-80 transition-opacity">
+                Đăng nhập
+            </button>
+<button class="bg-[#0F172A] text-white text-label-md font-label-md font-bold px-6 py-2.5 rounded-full hover:opacity-90 transition-opacity whitespace-nowrap">
+                Tạo sự kiện
+            </button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-8 overflow-hidden">
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-primary tracking-tight">
+                    Tìm kiếm sự kiện tuyệt vời đang diễn ra tại 
+                    <span class="text-mask-video-sim font-bold" data-alt="A vibrant, colorful abstract background texture with bright neon hues of pink, blue, and purple flowing smoothly. The image must feel high-energy, modern, and suitable for a creative event platform, emphasizing movement and light.">thành phố</span> 
+                    của bạn.
+                </h1>
+<p class="text-body-lg font-body-lg text-secondary max-w-xl">
+                    Khám phá các buổi hòa nhạc, hội thảo, thể thao và sân khấu hấp dẫn nhất. Đặt vé ngay hôm nay với TICKETLuxe.
+                </p>
+<!-- Search Bar -->
+<div class="bg-surface-main border border-outline-variant rounded-full p-2 flex flex-col md:flex-row items-center gap-2 shadow-sm focus-within:border-primary transition-colors mt-4 relative z-10">
+<div class="flex items-center gap-2 px-4 py-2 flex-1 w-full md:border-r border-outline-variant">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md font-body-md placeholder:text-outline p-0" placeholder="Tìm kiếm sự kiện, nghệ sĩ..." type="text"/>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 flex-1 w-full">
+<span class="material-symbols-outlined text-outline">location_on</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md font-body-md placeholder:text-outline p-0" placeholder="Thành phố" type="text"/>
+</div>
+<button class="bg-[#0F172A] text-white text-label-md font-label-md px-8 py-4 rounded-full w-full md:w-auto hover:opacity-90 transition-opacity whitespace-nowrap">
+                        Tìm kiếm
+                    </button>
+</div>
+<!-- Partner Logos Infinite Marquee -->
+<div class="overflow-hidden mt-6 w-full mask-horizontal">
+<!-- Row 1 -->
+<div class="flex w-max animate-marquee-left opacity-30 text-headline-sm font-headline-sm font-bold tracking-[0.1em] uppercase text-outline-variant">
+<div class="flex gap-12 pr-12">
+<span>Spotify</span><span>LiveNation</span><span>Ticketmaster</span><span>AEG Presents</span>
+</div>
+<div class="flex gap-12 pr-12">
+<span>Spotify</span><span>LiveNation</span><span>Ticketmaster</span><span>AEG Presents</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex w-max animate-marquee-right opacity-30 text-headline-sm font-headline-sm font-bold tracking-[0.1em] uppercase text-outline-variant mt-3">
+<div class="flex gap-12 pr-12">
+<span>AEG Presents</span><span>Ticketmaster</span><span>LiveNation</span><span>Spotify</span>
+</div>
+<div class="flex gap-12 pr-12">
+<span>AEG Presents</span><span>Ticketmaster</span><span>LiveNation</span><span>Spotify</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative h-[500px] lg:h-[600px] w-full rounded-lg overflow-hidden group animate-float-hero shadow-2xl">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-energy concert scene with a massive crowd cheering, hands raised, bathed in vibrant pink and purple stage lights. A DJ or performer is visible on a brightly lit stage in the background. The atmosphere is electric, modern, and exciting, fitting for a premium ticketing platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcLeubOmnPXu0sBzoAeHZUVl-Yx1vvGuramotYWXdsMr4ZUfStD71f4Qs23H1jCI5RL3KWXZDACPcSAZaW0HUubcRDW7_4u2ObwhzsM_mp_HwHAu6-Z1iq1Tt0I9oNSl8Ny1ttvJkmnyT7-CRPZ-0EhJXfP9lI3Tw80cFKejlUuPY91Le2DRyhuuZuBkvQp3fp_jiL9anP6qnQ7WZ3l7CF4IIV_6WuGvToG6MhRzQ8zVV9PPl1Ccf3"/>
+<!-- Floating Ticket UI -->
+<div class="absolute inset-0 flex items-center justify-center p-8 pointer-events-none">
+<div class="bg-surface-main/90 backdrop-blur-md rounded-lg p-6 shadow-xl border border-white/20 w-full max-w-sm rotate-3 transform transition-transform group-hover:rotate-0 duration-500">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-secondary font-bold">VÉ VIP</span>
+<h3 class="text-headline-sm font-headline-sm font-bold text-primary mt-1">ONE WAY</h3>
+</div>
+<span class="material-symbols-outlined text-primary">local_activity</span>
+</div>
+<div class="border-t border-dashed border-outline-variant my-4"></div>
+<div class="flex justify-between items-end">
+<div>
+<span class="text-label-sm font-label-sm text-secondary block">Hôm nay</span>
+<span class="text-headline-sm font-headline-sm font-bold text-primary block mt-1">20:00</span>
+</div>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+<span class="material-symbols-outlined text-primary text-sm">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16">
+<h2 class="text-headline-md font-headline-md text-primary mb-8 font-bold">
+    Khám phá theo danh mục
+</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-gutter">
+<a class="bg-surface-alt rounded-lg p-8 flex flex-col items-center justify-center gap-4 hover:bg-surface-container-high transition-colors group cursor-pointer border border-transparent hover:border-outline-variant" href="#">
+<div class="w-16 h-16 rounded-full bg-surface-main flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">music_note</span>
+</div>
+<span class="text-label-md font-label-md font-bold text-primary">Hòa nhạc</span>
+</a>
+<a class="bg-surface-alt rounded-lg p-8 flex flex-col items-center justify-center gap-4 hover:bg-surface-container-high transition-colors group cursor-pointer border border-transparent hover:border-outline-variant" href="#">
+<div class="w-16 h-16 rounded-full bg-surface-main flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+</div>
+<span class="text-label-md font-label-md font-bold text-primary">Hội thảo</span>
+</a>
+<a class="bg-surface-alt rounded-lg p-8 flex flex-col items-center justify-center gap-4 hover:bg-surface-container-high transition-colors group cursor-pointer border border-transparent hover:border-outline-variant" href="#">
+<div class="w-16 h-16 rounded-full bg-surface-main flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">sports_soccer</span>
+</div>
+<span class="text-label-md font-label-md font-bold text-primary">Thể thao</span>
+</a>
+<a class="bg-surface-alt rounded-lg p-8 flex flex-col items-center justify-center gap-4 hover:bg-surface-container-high transition-colors group cursor-pointer border border-transparent hover:border-outline-variant" href="#">
+<div class="w-16 h-16 rounded-full bg-surface-main flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">theater_comedy</span>
+</div>
+<span class="text-label-md font-label-md font-bold text-primary">Sân khấu</span>
+</a>
+</div>
+</section>
+<!-- Featured Events Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16">
+<h2 class="text-headline-md font-headline-md text-primary mb-8 font-bold">
+    Sự kiện nổi bật
+</h2>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Featured Event -->
+<div class="lg:col-span-8 relative rounded-lg overflow-hidden h-[500px] lg:h-[600px] group cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A dynamic shot of a large summer music festival stage during sunset. The stage is impressive with massive screens and lighting rigs. A large crowd is visible in the foreground, silhouetted against the bright, colorful stage lights. The image should convey scale, excitement, and premium event quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGWOK9yt4douCkZruLLTLhyzcg7daijzgbZIJeW-7aAYpZUVWiVPqMynRnlG42ERor6U1hFvCWokKyvfVQxOKQeMSQ7lCF-rcwTOVJrDbKh2NplBEH5lZSHJYOpIzX-K1jYvUvFIS1HjqR01O954DBW1tMNQAVHLqPBOlQD7WvvvaL4NJsqddl_EVFa-cMVotvILWowiRJRxvmkQEpqkFPr2X_fY9o_XO0_W5BbTCxd0yDOWhN1Z3e"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+<!-- Timer Badge -->
+<div class="absolute top-6 left-6 bg-surface-main rounded-lg p-4 shadow-lg min-w-[200px]">
+<span class="text-[10px] text-secondary font-bold uppercase tracking-wider block mb-1">Thời gian còn lại</span>
+<div class="text-headline-sm font-headline-sm font-bold text-primary tracking-widest">
+                            23 : 03 : 06
+                        </div>
+<div class="border-t border-dashed border-outline-variant my-3"></div>
+<span class="text-[10px] text-secondary font-bold uppercase tracking-wider block mb-1">Giá hiện tại</span>
+<div class="text-label-md font-label-md font-bold text-primary">8.56 ETH</div>
+</div>
+<!-- Content -->
+<div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+<span class="text-label-sm font-label-sm text-on-primary bg-primary/50 backdrop-blur px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block border border-white/20">Sự kiện nổi bật</span>
+<h3 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg font-bold text-on-primary mb-4 leading-tight">ĐẠI NHẠC HỘI MÙA HÈ 2024</h3>
+<p class="text-body-lg font-body-lg text-surface-container-high max-w-2xl mb-8">Trải nghiệm không gian âm nhạc <span class="font-bold text-white">đỉnh cao</span> cùng các nghệ sĩ hàng đầu thế giới tại trung tâm thành phố.</p>
+<button class="bg-surface-main text-primary text-label-md font-label-md font-bold px-6 py-3 rounded-full inline-flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+                            THAM GIA NGAY
+                            <span class="material-symbols-outlined text-sm">arrow_outward</span>
+</button>
+</div>
+</div>
+<!-- Secondary Featured Events -->
+<div class="lg:col-span-4 flex flex-col gap-gutter h-[500px] lg:h-[600px]">
+<!-- Event 1 -->
+<div class="relative flex-1 rounded-lg overflow-hidden group cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern, high-tech business conference setting. A speaker is on stage presenting in front of a large screen showing graphs or tech imagery. The audience is seated in a dark, premium auditorium. The lighting is focused and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMMDGjbs0LokbTN81ShVE9eX7L1l8N23R-z2lMORPeO-5_gQWyvMNl_yXcAhkyU6K0TYSSiTrYGlFX5ifKW9WwMBfykNvFYR_D9StFcn-eaz6md05FllJBkAIgCIyEnxA1AELCu7u4LERdOtExQtr7eWsWH4MSrltqgyV4WUw5lC9GiWLiQyL3QhudQ-OYGJIuak4TSRHIQACJOopvva91PiDO35X3kGej4DsOEHf0Xd8DFF_qHJrv"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<span class="text-[10px] text-surface-container-highest font-bold uppercase tracking-wider block mb-2">Hội thảo • Ngày mai</span>
+<h4 class="text-headline-sm font-headline-sm font-bold text-on-primary mb-2">TECH SUMMIT 2024</h4>
+<span class="text-label-md font-label-md font-bold text-surface-container-high">850.000đ</span>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="relative flex-1 rounded-lg overflow-hidden group cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An intimate theater stage setting with dramatic lighting. Actors are performing a serious scene. The mood is artistic and intense, with deep shadows and focused spotlights, creating a premium theatrical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZQFd3nQ05c_jbP0uTo-iT9mzgG191zu01N8PN8JGM6ggTufGV_qkMybW1VoFCrD7cV0zjllN3Ck2-gFs3cExTnh2F_kLpy4YrecX6hKrUcoTUPM2GCJeoudzX4q7YdzCtzlbJlj08P2rnPhdtGKXbLC-3XQwn2tmiA-tX9SCnn13SOFYLzeVeibCQ6LZqFpFfVlmFs_0JdhtrXFJl85VElky9-4Q4Oj0Yp6risVbcrUmsIw8Pe90Z"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6">
+<span class="text-[10px] text-surface-container-highest font-bold uppercase tracking-wider block mb-2">Sân khấu • 30 Tháng 12</span>
+<h4 class="text-headline-sm font-headline-sm font-bold text-on-primary mb-2">KỊCH NÓI: LỜI NGUYỄN</h4>
+<span class="text-label-md font-label-md font-bold text-surface-container-high">450.000đ</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-center">
+<button class="bg-[#0F172A] text-white text-label-md font-label-md font-bold px-8 py-4 rounded-full hover:opacity-90 transition-opacity">
+                    Khám phá sự kiện khác
+                </button>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16">
+<h2 class="text-headline-md font-headline-md text-primary mb-12 font-bold text-center">Cách thức hoạt động</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 auto-rows-fr">
+<!-- Khán giả -->
+<div class="bg-surface-main p-8 rounded-2xl border border-outline-variant flex flex-col h-full">
+<div class="mb-8 rounded-2xl overflow-hidden shadow-md aspect-video">
+<img alt="Khán giả sử dụng TicketLuxe tại sự kiện" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz3ZLYOyLRh-tFuzUkTgpLmzDKgQq_p0Nxb2oa7mCnoBbDaN3lRXSaY4dga4dd8_b03Ewy0A90sfvba5w9LzzutMx0SMiRCzQfBiMLduw_D1yQgPA6q6fbTAm0UqpKjYf4NyMrsurwryDSHjSJCAPy9Ee7YACEaT2_3TEVmOi7j2VoPgrq3ldrnkQMunW-vNpdOUNLpJmzGe3Zr7CbJ_ZR46zwgDX5RxU2UPNxgT9o-IQWAEbRlHWv"/>
+</div><h3 class="text-headline-sm font-headline-sm font-bold text-primary mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0F172A] text-3xl">group</span>
+                Dành cho Khán giả
+            </h3>
+<div class="flex flex-col gap-6 mb-8">
+<div class="flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-bold flex-shrink-0">1</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary mb-1">Khám phá sự kiện</h4>
+<p class="text-body-md font-body-md text-secondary">Tìm kiếm các sự kiện hấp dẫn nhất theo sở thích và địa điểm của bạn.</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-bold flex-shrink-0">2</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary mb-1">Thanh toán an toàn</h4>
+<p class="text-body-md font-body-md text-secondary">Giao dịch nhanh chóng qua nhiều cổng thanh toán <span class="font-bold text-[#0F172A]">bảo mật đa lớp</span>.</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-bold flex-shrink-0">3</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary mb-1">Nhận vé tức thì</h4>
+<p class="text-body-md font-body-md text-secondary">Vé điện tử được gửi ngay vào email, sẵn sàng để sử dụng.</p>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/30"><button class="w-full border border-outline-variant text-primary text-label-md font-label-md font-bold px-6 py-3 rounded-full hover:bg-surface-container-low transition-colors">Khám phá</button></div></div>
+<!-- Nhà tổ chức -->
+<div class="bg-surface-alt p-8 rounded-2xl border border-outline-variant flex flex-col h-full">
+<div class="mb-8 rounded-2xl overflow-hidden shadow-md aspect-video">
+<img alt="Giao diện quản lý sự kiện chuyên nghiệp" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnOhsGI5fPBGKbFdDNrku4qbau2zbmFuF4iKD_shKa5Mblx19W90FMs34S7oUf2bFJXajsZ-xe_QcYhcLjAB8S9ASgj1CMPJBmWa9xAYrT3RJIVylq-57oLp-cE-seI2yNpab6AQdIbbslHOfWjP0RYxpQ5eWipJCiV36Ww93isyTN_YIx0RfhTQTxV3BaaUqZPpPGqwCklsApLbd5eWWeNpcZH3NDirGCecPEXhP8z3G7-mNf6G4g"/>
+</div><h3 class="text-headline-sm font-headline-sm font-bold text-primary mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0F172A] text-3xl">storefront</span>
+                Dành cho Nhà tổ chức
+            </h3>
+<div class="flex flex-col gap-6 mb-8">
+<div class="flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-bold flex-shrink-0">1</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary mb-1">Tạo sự kiện</h4>
+<p class="text-body-md font-body-md text-secondary">Thiết lập thông tin sự kiện và sơ đồ ghế ngồi <span class="font-bold text-[#0F172A]">chuyên nghiệp</span> chỉ trong vài phút.</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-bold flex-shrink-0">2</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary mb-1">Quản lý vé</h4>
+<p class="text-body-md font-body-md text-secondary">Kiểm soát giá cả, số lượng và các hạng vé một cách linh hoạt.</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-[#0F172A] text-white flex items-center justify-center font-bold flex-shrink-0">3</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary mb-1">Phân tích thời gian thực</h4>
+<p class="text-body-md font-body-md text-secondary">Theo dõi doanh thu và dữ liệu khách hàng qua hệ thống báo cáo trực quan.</p>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/30"><button class="w-full border border-outline-variant text-primary text-label-md font-label-md font-bold px-6 py-3 rounded-full hover:bg-surface-container-low transition-colors">Bảng giá dịch vụ</button></div></div>
+</div>
+</section>
+<!-- Organizer Focus Section -->
+<section class="w-full relative py-20 md:py-32 my-16 overflow-hidden">
+<!-- Background Image & Overlay -->
+<div class="absolute inset-0">
+<img alt="Background" class="w-full h-full object-cover opacity-40 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGWOK9yt4douCkZruLLTLhyzcg7daijzgbZIJeW-7aAYpZUVWiVPqMynRnlG42ERor6U1hFvCWokKyvfVQxOKQeMSQ7lCF-rcwTOVJrDbKh2NplBEH5lZSHJYOpIzX-K1jYvUvFIS1HjqR01O954DBW1tMNQAVHLqPBOlQD7WvvvaL4NJsqddl_EVFa-cMVotvILWowiRJRxvmkQEpqkFPr2X_fY9o_XO0_W5BbTCxd0yDOWhN1Z3e"/>
+<div class="absolute inset-0 bg-gradient-to-b from-[#0F172A]/95 via-[#0F172A]/90 to-[#0F172A]/95"></div>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center flex flex-col items-center">
+<h2 class="text-display-lg-mobile md:text-display-lg font-display-lg text-white mb-6 font-bold tracking-tight">Nâng tầm <span class="text-mask-image font-bold">sự kiện</span> của bạn</h2>
+<p class="text-body-lg font-body-lg text-surface-container-highest max-w-2xl mb-10 text-lg">TICKETLuxe cung cấp hệ thống phân phối <span class="font-bold text-white">chuyên nghiệp</span>, giúp nhà tổ chức tiếp cận đúng tệp khán giả cao cấp và <span class="font-bold text-white">tối ưu hóa doanh thu</span> hiệu quả.</p>
+<button class="bg-white text-[#0F172A] text-body-lg font-body-lg font-bold px-10 py-5 rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all duration-300 whitespace-nowrap">
+            Bắt đầu tạo sự kiện ngay
+        </button>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16 border-t border-outline-variant/30">
+<h2 class="text-headline-md font-headline-md text-primary mb-12 font-bold text-center">Câu chuyện khách hàng</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-main p-8 rounded-2xl shadow-sm border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex text-[#0F172A] mb-4 gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md font-body-md text-secondary mb-6 leading-relaxed">"Nhờ TICKETLuxe, tôi đã có mặt tại hàng ghế đầu tiên của concert mơ ước. Vé được gửi ngay lập tức, quy trình <span class="font-bold text-primary">rất nhanh gọn</span>!"</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold">NA</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary">Nguyễn Văn A</h4>
+<span class="text-label-sm font-label-sm text-secondary">Khán giả nhiệt thành</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-main p-8 rounded-2xl shadow-sm border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex text-[#0F172A] mb-4 gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md font-body-md text-secondary mb-6 leading-relaxed">"Nền tảng tuyệt vời giúp chúng tôi bán hết vé chỉ trong 24 giờ. Báo cáo doanh thu rất chi tiết và dễ theo dõi."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold">LM</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary">Lê Minh</h4>
+<span class="text-label-sm font-label-sm text-secondary">Trưởng ban tổ chức</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-main p-8 rounded-2xl shadow-sm border border-outline-variant hover:shadow-md transition-shadow">
+<div class="flex text-[#0F172A] mb-4 gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md font-body-md text-secondary mb-6 leading-relaxed">"Một cầu nối hoàn hảo. Giao diện trực quan cho khán giả và công cụ quản lý chuyên nghiệp cho ban tổ chức."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-bold">TH</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary">Trần Hoàng</h4>
+<span class="text-label-sm font-label-sm text-secondary">Giám đốc sản xuất</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Us Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16 md:py-24 border-t border-outline-variant/30 relative">
+<h2 class="text-headline-md font-headline-md text-primary mb-12 font-bold flex items-center justify-center gap-3">
+        Về TICKETLuxe
+    </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]">
+<!-- Main Narrative -->
+<div class="md:col-span-2 bg-gradient-to-br from-surface-main to-surface-container-low p-8 md:p-12 rounded-3xl border border-outline-variant shadow-sm flex flex-col justify-center relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-fixed/30 rounded-full blur-3xl -mr-20 -mt-20 transition-transform group-hover:scale-110 duration-700"></div>
+<div class="relative z-10">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-outline-variant/50 shadow-sm mb-6 w-max">
+<span class="material-symbols-outlined text-[#0F172A] text-sm" style="font-variation-settings: 'FILL' 1">verified</span>
+<span class="text-label-sm font-bold uppercase tracking-widest text-[#0F172A]">Nền tảng đã xác thực</span>
+</div>
+<p class="text-headline-sm font-headline-sm text-primary mb-6 leading-tight font-bold">
+                    TICKETLuxe tự hào là nền tảng trung gian <span class="text-mask-image font-bold">minh bạch và đẳng cấp</span>.
+                </p>
+<p class="text-body-lg font-body-lg text-secondary leading-relaxed max-w-2xl">
+                    Chúng tôi không chỉ bán vé, mà kiến tạo một hệ sinh thái sự kiện <span class="font-bold text-primary">an toàn, liền mạch và chuyên nghiệp</span>. Đảm bảo quyền lợi tối đa cho cả người mua và người bán, ngăn chặn gian lận và tối ưu hóa trải nghiệm.
+                </p>
+</div>
+</div>
+<!-- Stats -->
+<div class="bg-[#0F172A] p-8 rounded-3xl text-white flex flex-col justify-center items-center text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcLeubOmnPXu0sBzoAeHZUVl-Yx1vvGuramotYWXdsMr4ZUfStD71f4Qs23H1jCI5RL3KWXZDACPcSAZaW0HUubcRDW7_4u2ObwhzsM_mp_HwHAu6-Z1iq1Tt0I9oNSl8Ny1ttvJkmnyT7-CRPZ-0EhJXfP9lI3Tw80cFKejlUuPY91Le2DRyhuuZuBkvQp3fp_jiL9anP6qnQ7WZ3l7CF4IIV_6WuGvToG6MhRzQ8zVV9PPl1Ccf3')] bg-cover bg-center opacity-10 group-hover:opacity-20 transition-opacity"></div>
+<span class="text-display-lg font-bold text-white block mb-2 relative z-10">1M+</span>
+<span class="text-label-md font-medium text-surface-container-highest uppercase tracking-widest relative z-10">Vé đã bán</span>
+</div>
+<div class="bg-surface-main p-8 rounded-3xl border border-outline-variant shadow-sm flex flex-col justify-center items-center text-center">
+<span class="text-display-lg-mobile font-bold text-primary block mb-2">500+</span>
+<span class="text-label-md font-medium text-secondary uppercase tracking-widest">Đối tác</span>
+</div>
+<div class="bg-surface-main p-8 rounded-3xl border border-outline-variant shadow-sm flex flex-col justify-center items-center text-center">
+<span class="text-display-lg-mobile font-bold text-primary block mb-2">99.9%</span>
+<span class="text-label-md font-medium text-secondary uppercase tracking-widest">Uptime</span>
+</div>
+<div class="bg-surface-main p-8 rounded-3xl border border-outline-variant shadow-sm flex flex-col justify-center items-center text-center">
+<span class="text-display-lg-mobile font-bold text-primary block mb-2">24/7</span>
+<span class="text-label-md font-medium text-secondary uppercase tracking-widest">Hỗ trợ</span>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="w-full bg-[#F8FAFC]">
+<div class="px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto py-16 md:py-24">
+<h2 class="text-headline-md font-headline-md text-primary mb-10 font-bold text-center">Câu hỏi thường gặp</h2>
+<div class="flex flex-col gap-4">
+<details class="bg-surface-main rounded-lg border border-outline-variant overflow-hidden group shadow-sm">
+<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-label-md text-primary list-none">
+                    Làm thế nào để nhận vé sau khi thanh toán?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-6 pt-0 text-body-md font-body-md text-secondary">
+                    Vé điện tử sẽ được gửi trực tiếp vào email của bạn ngay sau khi thanh toán thành công. Bạn cũng có thể xem vé trong phần "Vé của tôi" trên nền tảng.
+                </div>
+</details>
+<details class="bg-surface-main rounded-lg border border-outline-variant overflow-hidden group shadow-sm">
+<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-label-md text-primary list-none">
+                    Tôi có thể hoàn hủy vé không?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-6 pt-0 text-body-md font-body-md text-secondary">
+                    Chính sách hoàn hủy phụ thuộc vào từng ban tổ chức sự kiện. Vui lòng kiểm tra kỹ quy định trong phần chi tiết sự kiện trước khi thực hiện mua vé.
+                </div>
+</details>
+<details class="bg-surface-main rounded-lg border border-outline-variant overflow-hidden group shadow-sm">
+<summary class="flex justify-between items-center p-6 cursor-pointer font-bold text-label-md text-primary list-none">
+                    Hình thức thanh toán nào được chấp nhận?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-6 pt-0 text-body-md font-body-md text-secondary">
+                    Chúng tôi chấp nhận thẻ tín dụng/ghi nợ (Visa, Mastercard, JCB), chuyển khoản ngân hàng và các ví điện tử phổ biến để mang lại sự thuận tiện tối đa.
+                </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Newsletter Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16 md:py-24">
+<div class="bg-[#0F172A] rounded-3xl p-8 md:p-16 flex flex-col items-center text-center relative overflow-hidden shadow-2xl">
+<!-- Abstract shape backgrounds -->
+<div class="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 bg-white/5 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
+<h2 class="text-headline-md font-headline-md text-white mb-4 font-bold relative z-10">Không bỏ lỡ sự kiện hấp dẫn</h2>
+<p class="text-body-md font-body-md text-surface-container-highest max-w-xl mb-10 relative z-10">Đăng ký nhận bản tin để được cập nhật sớm nhất về các sự kiện mới, ưu đãi độc quyền và thông tin nghệ sĩ yêu thích của bạn.</p>
+<form class="flex flex-col sm:flex-row gap-4 w-full max-w-md relative z-10">
+<input class="flex-1 bg-white/10 border border-white/20 text-white placeholder:text-surface-container-highest px-6 py-4 rounded-full focus:outline-none focus:border-white transition-colors font-body-md" placeholder="Nhập địa chỉ email của bạn" type="email"/>
+<button class="bg-white text-[#0F172A] font-bold text-label-md font-label-md px-8 py-4 rounded-full hover:bg-surface-container-lowest transition-colors whitespace-nowrap" type="submit">Đăng ký</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-main w-full border-t border-outline-variant">
+<div class="py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-base">
+<div class="flex flex-col gap-2">
+<div class="text-headline-sm font-headline-sm font-bold tracking-tighter text-primary">
+                    TICKETLuxe
+                </div>
+<p class="text-label-sm font-label-sm text-secondary">
+                    © 2024 TICKETLuxe. All rights reserved. Precision Engineering in Ticketing.
+                </p>
+</div>
+<nav class="flex flex-wrap items-center gap-6 mt-6 md:mt-0">
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Điều khoản</a>
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Bảo mật</a>
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Liên hệ</a>
+<a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Trung tâm trợ giúp</a>
+</nav>
+</div>
+</footer>
+</body></html>

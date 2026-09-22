@@ -1,0 +1,105 @@
+/* ══════════════════════════════════════════════════
+   TicketLuxe — Visual Effects & Animations
+
+   File riêng cho custom effects, tách khỏi globals.css
+   để giữ globals chỉ chứa design tokens + base styles.
+   ══════════════════════════════════════════════════ */
+
+/* ── Keyframes ── */
+
+@keyframes gradient-video-sim {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float-hero {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-15px) scale(1.02); }
+}
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ── Effect & Animation Classes ── */
+
+@layer components {
+  /* Gradient text — dùng cho accent text đơn giản */
+  .text-mask-gradient {
+    background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animated gradient text — dùng cho hero keyword (vd: "thành phố") */
+  .text-mask-video-sim {
+    background: linear-gradient(
+      -45deg,
+      #ee7752,
+      #e73c7e,
+      #23a6d5,
+      #23d5ab,
+      #ff00cc,
+      #3333ff
+    );
+    background-size: 600% 600%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-video-sim 8s ease infinite;
+  }
+
+  /*
+    Image-masked text — dùng cho hero accent (vd: "sự kiện")
+    Usage: set --mask-image CSS variable trên element
+    Ví dụ: <span className="text-mask-image" style={{ '--mask-image': "url('/hero.jpg')" }}>
+  */
+  .text-mask-image {
+    background-image: var(--mask-image);
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Floating card effect — hero section */
+  .animate-float-hero {
+    animation: float-hero 8s ease-in-out infinite;
+  }
+
+  /* Infinite marquee — partner logos */
+  .animate-marquee-left {
+    animation: marquee-left 25s linear infinite;
+  }
+
+  .animate-marquee-right {
+    animation: marquee-right 25s linear infinite;
+  }
+
+  /* Horizontal fade mask — dùng cho marquee containers */
+  .mask-horizontal {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
+  }
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TICKETLuxe - Event Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#e0e3e5",
+                      "tertiary-fixed": "#fcdeb5",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#1b1b1c",
+                      "text-on-dark": "#FFFFFF",
+                      "primary": "#000000",
+                      "on-surface": "#191c1e",
+                      "surface-tint": "#565e74",
+                      "on-primary-container": "#7c839b",
+                      "on-tertiary-fixed": "#271901",
+                      "tertiary": "#000000",
+                      "primary-fixed": "#dae2fd",
+                      "secondary-fixed": "#e5e2e1",
+                      "surface-alt": "#F8FAFC",
+                      "surface-bright": "#f7f9fb",
+                      "outline": "#76777d",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#474746",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#574425",
+                      "surface": "#f7f9fb",
+                      "tertiary-container": "#271901",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-low": "#f2f4f6",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#eceef0",
+                      "inverse-on-surface": "#eff1f3",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "surface-main": "#FFFFFF",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#dec29a",
+                      "on-secondary-container": "#636262",
+                      "primary-container": "#131b2e",
+                      "accent-blue": "#0B57D0",
+                      "secondary-container": "#e2dfde",
+                      "inverse-primary": "#bec6e0",
+                      "on-tertiary-container": "#98805d",
+                      "surface-variant": "#e0e3e5",
+                      "primary-fixed-dim": "#bec6e0",
+                      "background": "#f7f9fb",
+                      "surface-container-high": "#e6e8ea",
+                      "inverse-surface": "#2d3133",
+                      "on-background": "#191c1e",
+                      "secondary": "#5f5e5e",
+                      "on-surface-variant": "#45464d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "container-max": "1280px",
+                      "gutter": "24px",
+                      "margin-desktop": "40px"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Space Grotesk"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "label-sm": [
+                              "Space Grotesk"
+                      ],
+                      "body-lg": [
+                              "Space Grotesk"
+                      ],
+                      "label-md": [
+                              "Space Grotesk"
+                      ],
+                      "display-lg": [
+                              "Space Grotesk"
+                      ],
+                      "display-lg-mobile": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface-main dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flat no shadows docked full-width top-0 z-50 sticky">
+<div class="flex justify-between items-center h-20 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-headline-sm font-headline-sm font-bold tracking-tighter text-primary dark:text-on-primary">
+                TICKETLuxe
+            </div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex gap-gutter items-center Headlines: text-headline-md font-headline-md. Body: text-body-md font-body-md. Labels: text-label-md font-label-md">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors hover:opacity-80 transition-opacity" href="#">Khám phá</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors hover:opacity-80 transition-opacity" href="#">Tạo sự kiện</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors hover:opacity-80 transition-opacity" href="#">Về chúng tôi</a>
+</nav>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full text-label-md font-label-md hover:opacity-80 transition-opacity Active: scale-95 duration-150 ease-in-out">
+                Đăng nhập
+            </button>
+</div>
+</header>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative w-full h-[614px] min-h-[500px] flex flex-col justify-end">
+<div class="absolute inset-0 bg-cover bg-center w-full h-full before:content-[''] before:absolute before:inset-0 before:bg-gradient-to-t before:from-primary/90 before:via-primary/40 before:to-transparent z-0" data-alt="A spectacular live concert event at a massive modern stadium, viewed from the audience perspective. Bright, colorful stage lighting cuts through atmospheric fog. The scene is energetic and highly detailed, reflecting a premium, high-end entertainment experience with a modern minimalist aesthetic and subtle technical undertones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsJXROQRZx56VHC6OZB0W-6a4kB4-EjXtvcU_PbdXyEnSN2FvpDF235EF-TPU-yhG-3TrSA5nZyb8-sCgjkkmk3tIk7Yg2yXGN1yW4uk4uOALLIU3zVmGYj-5EIkDMEBTQkoFSVrSOeIt_66heCXSU4BTaZIvhEnGaXGoKrT7raGtO_7ZcMOKdopSAbgqoy9bvODSsqM3rDqtXCM8fbnPIaLI1iMQ-Hb5V_JQBNITI2dOg8N2K5_5-')"></div>
+<div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-margin-desktop text-text-on-dark">
+<span class="inline-block px-3 py-1 bg-surface-alt/20 backdrop-blur-md rounded-full text-label-sm font-label-sm border border-surface-alt/30 mb-4">
+                    Nhạc Sống
+                </span>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg mb-4 max-w-3xl leading-tight">
+                    Symphony of the Night: Electronic Edition
+                </h1>
+<p class="text-body-lg font-body-lg text-secondary-fixed max-w-2xl">
+                    Trải nghiệm âm nhạc không giới hạn với sự kết hợp hoàn hảo giữa giao hưởng cổ điển và âm nhạc điện tử hiện đại.
+                </p>
+</div>
+</section>
+<!-- Event Info Strip -->
+<section class="bg-surface-main border-b border-outline-variant/30 py-6">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap gap-8 justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[28px]" data-icon="calendar_month">calendar_month</span>
+<div>
+<div class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Ngày</div>
+<div class="text-body-md font-body-md text-primary font-medium">15 Tháng 11, 2024</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[28px]" data-icon="schedule">schedule</span>
+<div>
+<div class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Thời gian</div>
+<div class="text-body-md font-body-md text-primary font-medium">20:00 - 23:30</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[28px]" data-icon="location_on">location_on</span>
+<div>
+<div class="text-label-sm font-label-sm text-secondary uppercase tracking-wider">Địa điểm</div>
+<div class="text-body-md font-body-md text-primary font-medium">Nhà hát Lớn Hà Nội<br/><span class="text-label-sm font-label-sm text-secondary">01 Tràng Tiền, Hoàn Kiếm, Hà Nội</span></div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite_border">favorite_border</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Main Content Area -->
+<section class="py-margin-desktop w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Left Column -->
+<div class="w-full lg:w-2/3 flex flex-col gap-12">
+<!-- About -->
+<div>
+<h2 class="text-headline-md font-headline-md text-primary mb-6">Về Sự kiện</h2>
+<div class="prose prose-lg text-on-surface-variant text-body-md font-body-md leading-relaxed space-y-4">
+<p>
+                                Đêm nhạc "Symphony of the Night: Electronic Edition" hứa hẹn mang đến một trải nghiệm thính giác chưa từng có. Sự giao thoa tinh tế giữa dàn nhạc giao hưởng cổ điển 60 người và các DJ hàng đầu quốc tế tạo ra một không gian âm nhạc đa chiều, vươn xa khỏi những giới hạn thông thường.
+                            </p>
+<p>
+                                Sự kiện không chỉ là một buổi hòa nhạc, mà là một hành trình cảm xúc, nơi những giai điệu bất hủ được khoác lên mình tấm áo mới, mạnh mẽ và hiện đại của âm thanh điện tử. Hệ thống âm thanh ánh sáng tối tân nhất sẽ được thiết lập riêng cho đêm diễn này, đảm bảo mỗi nốt nhạc đều chạm đến trái tim khán giả.
+                            </p>
+<h3 class="text-headline-sm font-headline-sm text-primary mt-8 mb-4">Điểm nổi bật</h3>
+<ul class="list-disc pl-5 space-y-2">
+<li>Dàn nhạc giao hưởng Quốc gia trình diễn trực tiếp.</li>
+<li>Sự góp mặt của DJ quốc tế Top 100 Mag.</li>
+<li>Hiệu ứng ánh sáng nghệ thuật 3D mapping tương tác.</li>
+<li>Khu vực VIP lounge với dịch vụ cao cấp.</li>
+</ul>
+</div><!-- Map Placeholder -->
+<div class="mt-8 rounded-lg overflow-hidden border border-outline-variant/30 h-64 bg-surface-container flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined text-secondary text-4xl mb-2">map</span>
+<p class="text-label-md text-secondary">Bản đồ địa điểm</p>
+</div>
+</div>
+<!-- Event Schedule -->
+<div class="mt-12">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-6">Lịch trình sự kiện</h3>
+<div class="space-y-6 relative before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/30">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-primary border-4 border-surface-main"></div>
+<div class="text-label-sm font-label-sm text-secondary uppercase">19:00</div>
+<div class="text-body-md font-medium text-primary">Check-in &amp; Welcome drinks</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-outline-variant border-4 border-surface-main"></div>
+<div class="text-label-sm font-label-sm text-secondary uppercase">20:00</div>
+<div class="text-body-md font-medium text-primary">Opening performance</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-outline-variant border-4 border-surface-main"></div>
+<div class="text-label-sm font-label-sm text-secondary uppercase">21:30</div>
+<div class="text-body-md font-medium text-primary">Intermission</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-outline-variant border-4 border-surface-main"></div>
+<div class="text-label-sm font-label-sm text-secondary uppercase">21:45</div>
+<div class="text-body-md font-medium text-primary">Main Symphony Electronic set</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-primary border-4 border-surface-main"></div>
+<div class="text-label-sm font-label-sm text-secondary uppercase">23:30</div>
+<div class="text-body-md font-medium text-primary">Closing</div>
+</div>
+</div>
+</div>
+<!-- Important Notes -->
+<div class="mt-12 p-6 bg-surface-container-low rounded-lg border border-outline-variant/20">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+        Lưu ý quan trọng
+    </h3>
+<ul class="space-y-3 text-body-md text-on-surface-variant">
+<li class="flex gap-3">
+<span class="text-primary font-bold">•</span>
+<span><strong>Trang phục:</strong> Formal / Smart Casual.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-primary font-bold">•</span>
+<span>Không mang theo đồ ăn thức uống bên ngoài.</span>
+</li>
+<li class="flex gap-3">
+<span class="text-primary font-bold">•</span>
+<span>Có mặt trước giờ bắt đầu 30 phút để ổn định chỗ ngồi.</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Organizer -->
+<div class="bg-surface-main rounded-lg p-8 border border-outline-variant/50 shadow-[0_2px_4px_rgba(15,23,42,0.02)]">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-6">Thông tin người tổ chức</h3>
+<div class="flex items-center justify-between flex-wrap gap-4">
+<div class="flex items-center gap-4">
+<img class="w-16 h-16 rounded-full object-cover border border-outline-variant" data-alt="A clean, professional logo for a high-end events company named 'Luxe Entertainment'. The logo features modern minimalist typography and a subtle geometric emblem. The style is sharp, sophisticated, and uses a monochromatic color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZXf1V9WOzDaQG78-mtqMMsiiznpqTdg2tHHyNXrFJ9DwR8wFOGkyRAqhY1aA9fObWA34wvv75nbG2di29T5dGjThPOVE_46n8j5ABgVZnUyo_yYr1NIiaIHWsowr4BrRDUS90V1xNDCqbUr1RKXOhz3AomHCRTmeCNa7CB5DJr9m3O9GfzRBt_sNKl-6tPG9NkNvecCSQJrhpKvPGEcyrWLTRiRqtC-yTx_ktw0y5_0mYJ9ec4PNI"/>
+<div>
+<div class="text-body-lg font-body-lg text-primary font-semibold">Luxe Entertainment Group</div>
+<div class="text-label-md font-label-md text-secondary">Đã tổ chức 42 sự kiện</div>
+</div>
+</div>
+<button class="px-6 py-2 rounded-full border border-primary text-primary text-label-md font-label-md hover:bg-surface-container transition-colors font-medium">
+                                Theo dõi
+                            </button>
+</div>
+</div>
+</div>
+<!-- Right Column (Tickets) -->
+<div class="w-full lg:w-1/3">
+<div class="sticky top-28 bg-surface-main rounded-lg p-6 md:p-8 border border-outline-variant/50 shadow-[0_4px_12px_rgba(15,23,42,0.05)]">
+<h2 class="text-headline-sm font-headline-sm text-primary mb-6">Mua vé</h2>
+<div class="space-y-4">
+<!-- Ticket Tier 1 -->
+<div class="group relative overflow-hidden bg-surface-alt rounded-DEFAULT border border-outline-variant/50 p-5 hover:border-primary transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="text-body-lg font-body-lg text-primary font-semibold">Standard</div>
+<div class="text-label-sm font-label-sm text-secondary">Khu vực khán đài chung</div>
+</div>
+<div class="text-body-lg font-body-lg text-primary font-bold">1,200,000đ</div>
+</div>
+<div class="mt-4 flex justify-between items-center">
+<div class="text-label-sm font-label-sm text-error font-medium">Sắp hết</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full text-label-sm font-label-sm opacity-0 group-hover:opacity-100 transition-opacity">Chọn mua</button>
+</div>
+</div>
+<!-- Ticket Tier 2 -->
+<div class="group relative overflow-hidden bg-surface-main rounded-DEFAULT border-2 border-primary p-5 cursor-pointer shadow-[0_2px_8px_rgba(15,23,42,0.08)]">
+<div class="absolute top-0 right-0 bg-primary text-on-primary px-3 py-1 rounded-bl-DEFAULT text-[10px] font-bold uppercase tracking-wider">Phổ biến nhất</div>
+<div class="flex justify-between items-start mb-2 mt-2">
+<div>
+<div class="text-body-lg font-body-lg text-primary font-semibold">VIP</div>
+<div class="text-label-sm font-label-sm text-secondary">Khu vực gần sân khấu, lối đi riêng</div>
+</div>
+<div class="text-body-lg font-body-lg text-primary font-bold">2,500,000đ</div>
+</div>
+<div class="mt-4 flex justify-between items-center">
+<div class="text-label-sm font-label-sm text-secondary font-medium">Còn vé</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full text-label-sm font-label-sm transition-opacity">Chọn mua</button>
+</div>
+</div>
+<!-- Ticket Tier 3 -->
+<div class="group relative overflow-hidden bg-surface-alt rounded-DEFAULT border border-outline-variant/50 p-5 hover:border-primary transition-colors cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<div>
+<div class="text-body-lg font-body-lg text-primary font-semibold">VVIP Lounge</div>
+<div class="text-label-sm font-label-sm text-secondary">Bao gồm đồ uống và không gian riêng</div>
+</div>
+<div class="text-body-lg font-body-lg text-primary font-bold">5,000,000đ</div>
+</div>
+<div class="mt-4 flex justify-between items-center">
+<div class="text-label-sm font-label-sm text-secondary font-medium">Còn vé</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-full text-label-sm font-label-sm opacity-0 group-hover:opacity-100 transition-opacity">Chọn mua</button>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/30 text-center">
+<p class="text-label-sm font-label-sm text-secondary mb-4">
+                                Bạn có mã giảm giá? Nhập tại bước thanh toán.
+                            </p>
+<button class="w-full bg-primary text-on-primary py-3 rounded-full text-label-md font-label-md hover:opacity-90 transition-opacity font-semibold">
+                                Thanh toán
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Events -->
+<section class="py-margin-desktop bg-surface-main border-t border-outline-variant/30">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex justify-between items-end mb-8">
+<h2 class="text-headline-md font-headline-md text-primary">Sự kiện liên quan</h2>
+<a class="text-label-md font-label-md text-primary font-medium hover:underline flex items-center gap-1" href="#">
+                        Xem tất cả <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Event Card 1 -->
+<a class="group block bg-surface-alt rounded-lg overflow-hidden border border-outline-variant/30 hover:border-outline-variant transition-all hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)]" href="#">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A sophisticated jazz band performing in an intimate, dimly lit club setting. Warm amber lighting highlights the instruments. The aesthetic is classy, premium, and fits a high-end ticketing platform, emphasizing a modern minimalist look with deep shadows and sharp contrasts." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5OYq7CcYmzdd-cRx3cyKYuNZ9HsY5lAqv8HU46DqZEbrC1GKGHXLFzgQXPvr9oHwm21_u3G52EOPnvUVZmJQefgYOPKX4KXBSGgxMt31qcgwyC9WqIbscfbLzsH_guLG7I_iqTQqbklCo0fcGDTcJVT8LEOUrdwaP_MH65y6wbBvFkO8zBWrS5q89IrvN5GC2WbZ80jJtP8y6k1nzRzudVn30skKgkOhNppvn31-ZzJkWbGNh41pI')"></div>
+<div class="absolute top-4 left-4 bg-surface-main/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wide text-primary">Jazz</div>
+</div>
+<div class="p-5">
+<div class="text-label-sm font-label-sm text-secondary mb-1">20 Tháng 11, 2024 • Hà Nội</div>
+<h3 class="text-body-lg font-body-lg text-primary font-semibold mb-3 group-hover:text-accent-blue transition-colors line-clamp-1">Midnight Jazz Sessions</h3>
+<div class="text-body-md font-body-md text-primary font-medium">Từ 800,000đ</div>
+</div>
+</a>
+<!-- Event Card 2 -->
+<a class="group block bg-surface-alt rounded-lg overflow-hidden border border-outline-variant/30 hover:border-outline-variant transition-all hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)]" href="#">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A modern contemporary art exhibition featuring glowing light installations in a spacious, white gallery. The environment is pristine and minimalist. Clean lines and bright, high-key lighting emphasize a premium, cultured atmosphere suitable for luxury events." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgXmYrj7Uxz5c4PTiXG1ipH6zJ5-0f14Tjp9oQbyhY1Zr26JFdBT_Z0Oqp1MJU6Pm0AWTsgdbUN-JY99VxFmplo-U1J6fnU7_NO8Kqcq9DZ3ux_GuiSefYr9Typ3-Tv0LbA0qnXyXxpWCLt9bt3PJyfKNTMkpTRlG_4iKjWvJBJOpNMPoF4ppFC_xNqQ0_aMguwe58kJkit-oZ-UElEn_04Y_xIhUhN3G-ESbW2NI6c3pPL2t_6jnP')"></div>
+<div class="absolute top-4 left-4 bg-surface-main/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wide text-primary">Nghệ thuật</div>
+</div>
+<div class="p-5">
+<div class="text-label-sm font-label-sm text-secondary mb-1">25 Tháng 11, 2024 • TP.HCM</div>
+<h3 class="text-body-lg font-body-lg text-primary font-semibold mb-3 group-hover:text-accent-blue transition-colors line-clamp-1">Lumina Art Exhibition</h3>
+<div class="text-body-md font-body-md text-primary font-medium">Từ 300,000đ</div>
+</div>
+</a>
+<!-- Event Card 3 -->
+<a class="group block bg-surface-alt rounded-lg overflow-hidden border border-outline-variant/30 hover:border-outline-variant transition-all hover:shadow-[0_4px_12px_rgba(15,23,42,0.05)]" href="#">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A sleek, modern theater stage set for an avant-garde play. The stage is mostly dark with sharp, dramatic spotlights cutting through the space. The design conveys exclusivity, high art, and a premium editorial style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgCJq2u0ACWoi2LWOUpVlwCzQxSUPdRMsBfnmFHcVLEf7DENAO81J4NSwEUkRavj9u-7ILwhp4EYgk1ScCTWq3EVnkW_elvdEGhpsTuxVWnosAIc2Jq7rBzJicSP1aQEDTxAn6TH9eADKSUuXhkRPsALolwynxt4iSaAoPLbl5V9Lx9LQKKvhbrZndWtmsxZPa7pyco2_gJIF1vDSTT1gnZhU2X1RibwTa8JvyO1DPL2idMiWW1nQB')"></div>
+<div class="absolute top-4 left-4 bg-surface-main/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wide text-primary">Kịch</div>
+</div>
+<div class="p-5">
+<div class="text-label-sm font-label-sm text-secondary mb-1">02 Tháng 12, 2024 • Hà Nội</div>
+<h3 class="text-body-lg font-body-lg text-primary font-semibold mb-3 group-hover:text-accent-blue transition-colors line-clamp-1">The Silent Act</h3>
+<div class="text-body-md font-body-md text-primary font-medium">Từ 1,500,000đ</div>
+</div>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-main dark:bg-inverse-surface border-t border-outline-variant dark:border-outline flat no shadows full-width">
+<div class="py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-base Body: text-body-md font-body-md. Labels: text-label-sm font-label-sm">
+<div class="flex flex-col gap-2">
+<div class="text-headline-sm font-headline-sm font-bold tracking-tighter text-primary dark:text-on-primary">
+                    TICKETLuxe
+                </div>
+<div class="text-secondary dark:text-secondary-fixed-dim text-label-sm font-label-sm">
+                    © 2024 TICKETLuxe. All rights reserved. Precision Engineering in Ticketing.
+                </div>
+</div>
+<nav class="flex gap-6 mt-4 md:mt-0">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors text-label-sm font-label-sm" href="#">Điều khoản</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors text-label-sm font-label-sm" href="#">Bảo mật</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors text-label-sm font-label-sm" href="#">Liên hệ</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-on-primary transition-colors text-label-sm font-label-sm" href="#">Trung tâm trợ giúp</a>
+</nav>
+</div>
+</footer>
+</body></html>
