@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteConfig } from "@/data/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -13,20 +14,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ticketluxe.vn"),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    template: "%s | TICKETLuxe",
-    default: "TICKETLuxe - Nền tảng đặt vé sự kiện cao cấp",
+    template: `%s | ${siteConfig.name}`,
+    default: `${siteConfig.name} - ${siteConfig.description}`,
   },
-  description:
-    "Khám phá và đặt vé các buổi hòa nhạc, hội thảo, thể thao và sân khấu hấp dẫn nhất Việt Nam.",
-  keywords: ["đặt vé", "sự kiện", "concert", "hội thảo", "TicketLuxe"],
+  description: siteConfig.description,
+  keywords: ["đặt vé", "sự kiện", "concert", "hội thảo", siteConfig.name],
   openGraph: {
     type: "website",
     locale: "vi_VN",
-    siteName: "TICKETLuxe",
-    title: "TICKETLuxe - Nền tảng đặt vé sự kiện cao cấp",
-    description: "Khám phá và đặt vé sự kiện hấp dẫn nhất Việt Nam.",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} - ${siteConfig.description}`,
+    description: siteConfig.description,
   },
   robots: {
     index: true,

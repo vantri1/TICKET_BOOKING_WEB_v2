@@ -1,10 +1,11 @@
+import { siteConfig } from "./site";
+
 // Tách static content ra file riêng — sau này dễ thay bằng CMS/API
 export const heroContent = {
   title: "Tìm kiếm sự kiện tuyệt vời đang diễn ra tại",
   highlight: "thành phố",
   titleEnd: "của bạn.",
-  description:
-    "Khám phá các buổi hòa nhạc, hội thảo, thể thao và sân khấu hấp dẫn nhất. Đặt vé ngay hôm nay với TICKETLuxe.",
+  description: `Khám phá các buổi hòa nhạc, hội thảo, thể thao và sân khấu hấp dẫn nhất. Đặt vé ngay hôm nay với ${siteConfig.name}.`,
   searchPlaceholder: "Tìm kiếm sự kiện, nghệ sĩ...",
   locationPlaceholder: "Thành phố",
 };

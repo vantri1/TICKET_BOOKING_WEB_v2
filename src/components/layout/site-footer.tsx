@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { footerLinks } from "@/data/navigation";
 import { Logo } from "../shared/logo";
+import { siteConfig } from "@/data/site";
 
 // --- CUSTOM BRAND ICONS ---
 const FacebookIcon = ({ className }: { className?: string }) => (
@@ -170,8 +171,7 @@ export function SiteFooter() {
         {/* Bản quyền (Bottom Bar) */}
         <div className="mt-16 flex flex-col items-center justify-between border-t border-border py-8 md:flex-row">
           <p className="mb-4 text-xs text-muted-foreground md:mb-0">
-            &copy; {new Date().getFullYear()} TicketLuxe. Mọi quyền được bảo
-            lưu.
+            {siteConfig.copyright}
           </p>
           <div className="flex gap-4 text-xs text-muted-foreground">
             <Link href="#" className="hover:text-primary transition-colors">
