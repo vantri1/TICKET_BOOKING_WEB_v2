@@ -1,17 +1,13 @@
 import { mainNavItems } from "@/data/navigation";
 import Link from "next/link";
 import { Button } from "../ui/button";
+import { Logo } from "../shared/logo";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border w-full">
       <div className="flex justify-between items-center h-20 w-full px-4 md:px-10 max-w-7xl mx-auto">
-        <Link
-          href="/"
-          className="text-2xl font-bold tracking-tighter text-primary"
-        >
-          TICKETLuxe
-        </Link>
+        <Logo />
         <nav className="hidden md:flex items-center gap-8">
           {mainNavItems.map((item) => (
             <Link

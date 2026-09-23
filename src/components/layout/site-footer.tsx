@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { footerLinks } from "@/data/navigation";
+import { Logo } from "../shared/logo";
 
 // --- CUSTOM BRAND ICONS ---
 const FacebookIcon = ({ className }: { className?: string }) => (
@@ -78,11 +79,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-4 lg:gap-16">
           {/* Cột 1: Thương hiệu */}
           <div className="flex flex-col">
-            <Link href="/" className="mb-6 inline-block">
-              <span className="text-2xl font-bold tracking-tighter text-primary">
-                Ticket<span className="text-blue-600">Luxe</span>
-              </span>
-            </Link>
+            <Logo />
             <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
               Nền tảng đặt vé sự kiện hàng đầu, mang đến cho bạn những trải
               nghiệm giải trí tuyệt vời nhất với quy trình mua vé an toàn và
