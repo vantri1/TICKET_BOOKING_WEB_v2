@@ -1,4 +1,5 @@
 export const mainNavItems = [
+  { label: "Trang chủ", href: "/" },
   { label: "Khám phá", href: "/events" },
   { label: "Tạo sự kiện", href: "/organizer" },
   { label: "Về chúng tôi", href: "/about" },

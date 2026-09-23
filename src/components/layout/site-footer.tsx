@@ -79,7 +79,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-4 lg:gap-16">
           {/* Cột 1: Thương hiệu */}
           <div className="flex flex-col">
-            <Logo />
+            <Logo className="mb-6" />
             <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
               Nền tảng đặt vé sự kiện hàng đầu, mang đến cho bạn những trải
               nghiệm giải trí tuyệt vời nhất với quy trình mua vé an toàn và
