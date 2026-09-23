@@ -13,8 +13,25 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TICKETLuxe - Khám phá sự kiện",
-  description: "Nền tảng đặt vé sự kiện cao cấp",
+  metadataBase: new URL("https://ticketluxe.vn"),
+  title: {
+    template: "%s | TICKETLuxe",
+    default: "TICKETLuxe - Nền tảng đặt vé sự kiện cao cấp",
+  },
+  description:
+    "Khám phá và đặt vé các buổi hòa nhạc, hội thảo, thể thao và sân khấu hấp dẫn nhất Việt Nam.",
+  keywords: ["đặt vé", "sự kiện", "concert", "hội thảo", "TicketLuxe"],
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: "TICKETLuxe",
+    title: "TICKETLuxe - Nền tảng đặt vé sự kiện cao cấp",
+    description: "Khám phá và đặt vé sự kiện hấp dẫn nhất Việt Nam.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
