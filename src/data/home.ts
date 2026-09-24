@@ -1,3 +1,14 @@
+import {
+  Mic,
+  PartyPopper,
+  Drama,
+  CalendarDays,
+  Heart,
+  Gamepad2,
+  Briefcase,
+  Utensils,
+  type LucideIcon,
+} from "lucide-react";
 import { siteConfig } from "./site";
 
 // Tách static content ra file riêng — sau này dễ thay bằng CMS/API
@@ -6,7 +17,7 @@ export const heroContent = {
   highlight: "thành phố",
   titleEnd: "của bạn.",
   description: `Khám phá các buổi hòa nhạc, hội thảo, thể thao và sân khấu hấp dẫn nhất. Đặt vé ngay hôm nay với ${siteConfig.name}.`,
-  searchPlaceholder: "Tìm kiếm sự kiện, nghệ sĩ...",
+  searchPlaceholder: "Tìm sự kiện...",
   locationPlaceholder: "Thành phố",
   image:
     "https://lh3.googleusercontent.com/aida-public/AB6AXuCcLeubOmnPXu0sBzoAeHZUVl-Yx1vvGuramotYWXdsMr4ZUfStD71f4Qs23H1jCI5RL3KWXZDACPcSAZaW0HUubcRDW7_4u2ObwhzsM_mp_HwHAu6-Z1iq1Tt0I9oNSl8Ny1ttvJkmnyT7-CRPZ-0EhJXfP9lI3Tw80cFKejlUuPY91Le2DRyhuuZuBkvQp3fp_jiL9anP6qnQ7WZ3l7CF4IIV_6WuGvToG6MhRzQ8zVV9PPl1Ccf3",
@@ -29,11 +40,62 @@ export const partnerLogos = [
   "AEG Presents",
 ];
 
-export const categories = [
-  { icon: "Music", label: "Hòa nhạc", href: "/events?cat=concert" },
-  { icon: "GraduationCap", label: "Hội thảo", href: "/events?cat=conference" },
-  { icon: "Trophy", label: "Thể thao", href: "/events?cat=sports" },
-  { icon: "Drama", label: "Sân khấu", href: "/events?cat=theater" },
+export interface CategoryItem {
+  name: string;
+  icon: LucideIcon;
+  href: string;
+  color: string;
+}
+
+export const categories: CategoryItem[] = [
+  {
+    name: "Âm nhạc",
+    icon: Mic,
+    href: "/categories/am-nhac",
+    color: "text-blue-500",
+  },
+  {
+    name: "Tiệc tùng",
+    icon: PartyPopper,
+    href: "/categories/tiec-tung",
+    color: "text-purple-500",
+  },
+  {
+    name: "Nghệ thuật",
+    icon: Drama,
+    href: "/categories/nghe-thuat",
+    color: "text-rose-500",
+  },
+  {
+    name: "Lễ hội",
+    icon: CalendarDays,
+    href: "/categories/le-hoi",
+    color: "text-orange-500",
+  },
+  {
+    name: "Hẹn hò",
+    icon: Heart,
+    href: "/categories/hen-ho",
+    color: "text-red-500",
+  },
+  {
+    name: "Sở thích",
+    icon: Gamepad2,
+    href: "/categories/so-thich",
+    color: "text-green-500",
+  },
+  {
+    name: "Sự kiện",
+    icon: Briefcase,
+    href: "/categories/su-kien",
+    color: "text-indigo-500",
+  },
+  {
+    name: "Ẩm thực",
+    icon: Utensils,
+    href: "/categories/am-thuc",
+    color: "text-amber-500",
+  },
 ];
 
 export const faqItems = [
