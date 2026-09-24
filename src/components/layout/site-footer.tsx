@@ -2,6 +2,7 @@ import Link from "next/link";
 import { footerLinks } from "@/data/navigation";
 import { Logo } from "../shared/logo";
 import { siteConfig } from "@/data/site";
+import { Container } from "./container";
 
 // --- CUSTOM BRAND ICONS ---
 const FacebookIcon = ({ className }: { className?: string }) => (
@@ -76,7 +77,7 @@ const YoutubeIcon = ({ className }: { className?: string }) => (
 export function SiteFooter() {
   return (
     <footer className="w-full border-t border-border bg-card pt-16">
-      <div className="mx-auto w-full max-w-7xl px-4 md:px-10">
+      <Container>
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-4 lg:gap-16">
           {/* Cột 1: Thương hiệu */}
           <div className="flex flex-col">
@@ -182,7 +183,7 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }
