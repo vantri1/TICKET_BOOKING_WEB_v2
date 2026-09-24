@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-interface ContainerProps extends React.ComponentProps<"div"> {}
+type ContainerProps = React.ComponentProps<"div">;
 
 export function Container({ className, children, ...props }: ContainerProps) {
   return (
