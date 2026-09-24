@@ -8,6 +8,10 @@ export const heroContent = {
   description: `Khám phá các buổi hòa nhạc, hội thảo, thể thao và sân khấu hấp dẫn nhất. Đặt vé ngay hôm nay với ${siteConfig.name}.`,
   searchPlaceholder: "Tìm kiếm sự kiện, nghệ sĩ...",
   locationPlaceholder: "Thành phố",
+  image:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuCcLeubOmnPXu0sBzoAeHZUVl-Yx1vvGuramotYWXdsMr4ZUfStD71f4Qs23H1jCI5RL3KWXZDACPcSAZaW0HUubcRDW7_4u2ObwhzsM_mp_HwHAu6-Z1iq1Tt0I9oNSl8Ny1ttvJkmnyT7-CRPZ-0EhJXfP9lI3Tw80cFKejlUuPY91Le2DRyhuuZuBkvQp3fp_jiL9anP6qnQ7WZ3l7CF4IIV_6WuGvToG6MhRzQ8zVV9PPl1Ccf3",
+  imageMask:
+    "https://lh3.googleusercontent.com/aida-public/AB6AXuBGWOK9yt4douCkZruLLTLhyzcg7daijzgbZIJeW-7aAYpZUVWiVPqMynRnlG42ERor6U1hFvCWokKyvfVQxOKQeMSQ7lCF-rcwTOVJrDbKh2NplBEH5lZSHJYOpIzX-K1jYvUvFIS1HjqR01O954DBW1tMNQAVHLqPBOlQD7WvvvaL4NJsqddl_EVFa-cMVotvILWowiRJRxvmkQEpqkFPr2X_fY9o_XO0_W5BbTCxd0yDOWhN1Z3e",
 };
 
 export const cities = [
