@@ -10,6 +10,21 @@ export const heroContent = {
   locationPlaceholder: "Thành phố",
 };
 
+export const cities = [
+  { value: "TP. Hồ Chí Minh", label: "TP. Hồ Chí Minh" },
+  { value: "Hà Nội", label: "Hà Nội" },
+  { value: "Đà Nẵng", label: "Đà Nẵng" },
+  { value: "Hải Phòng", label: "Hải Phòng" },
+  { value: "Cần Thơ", label: "Cần Thơ" },
+];
+
+export const partnerLogos = [
+  "Spotify",
+  "LiveNation",
+  "Ticketmaster",
+  "AEG Presents",
+];
+
 export const categories = [
   { icon: "Music", label: "Hòa nhạc", href: "/events?cat=concert" },
   { icon: "GraduationCap", label: "Hội thảo", href: "/events?cat=conference" },
