@@ -18,12 +18,15 @@ import { Container } from "@/components/layout/container";
 
 export function HeroSection() {
   return (
-    <section className="w-full py-16 md:py-24">
+    <section className="w-full py-16 md:py-24" aria-labelledby="hero-heading">
       <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         {/* ═══ CỘT TRÁI ═══ */}
         <div className="flex flex-col gap-8 overflow-hidden text-center lg:text-left">
           {/* Tiêu đề h1 + TextMask */}
-          <h1 className="text-4xl font-bold tracking-tight text-primary md:text-5xl md:leading-14">
+          <h1
+            id="hero-heading"
+            className="text-4xl font-bold tracking-tight text-primary md:text-5xl md:leading-14"
+          >
             {heroContent.title}{" "}
             <TextMask variant="moving-image" imageSrc={heroContent.imageMask}>
               {heroContent.highlight}
@@ -38,6 +41,8 @@ export function HeroSection() {
 
           {/* ── Thanh tìm kiếm (form chuẩn SEO) ── */}
           <form
+            action="/events"
+            method="GET"
             className="relative z-10 mt-4 flex flex-col items-center gap-4 rounded-3xl border border-border/50 bg-background/80 p-4 backdrop-blur-md transition-all md:flex-row md:gap-2 md:rounded-full md:p-2"
             aria-label="Tìm kiếm sự kiện"
           >
@@ -49,10 +54,11 @@ export function HeroSection() {
                   aria-hidden="true"
                 />
                 <Input
+                  name="q"
                   type="text"
                   placeholder={heroContent.searchPlaceholder}
                   aria-label="Tìm kiếm sự kiện hoặc nghệ sĩ"
-                  className="border-none bg-transparent px-0 text-sm shadow-none placeholder:text-muted-foreground focus-visible:ring-0 md:text-base"
+                  className="border-none rounded-none bg-transparent dark:bg-transparent px-0 text-sm shadow-none placeholder:text-muted-foreground focus-visible:ring-0 md:text-base"
                 />
               </div>
 
@@ -62,10 +68,10 @@ export function HeroSection() {
                   className="h-5 w-5 shrink-0 text-muted-foreground"
                   aria-hidden="true"
                 />
-                <Select>
+                <Select name="city">
                   <SelectTrigger
                     aria-label="Chọn thành phố"
-                    className="border-none bg-transparent px-0 text-sm shadow-none focus:ring-0 md:text-base [&>span]:truncate"
+                    className="border-none bg-transparent dark:bg-transparent px-0 text-sm shadow-none focus:ring-0 md:text-base [&>span]:truncate"
                   >
                     <SelectValue
                       placeholder={heroContent.locationPlaceholder}
@@ -138,9 +144,9 @@ export function HeroSection() {
                   >
                     VÉ VIP
                   </Badge>
-                  <h3 className="mt-2 text-2xl font-bold text-primary">
+                  <p className="mt-2 text-2xl font-bold text-primary">
                     ONE WAY
-                  </h3>
+                  </p>
                 </div>
                 <Ticket className="h-6 w-6 text-primary" />
               </CardHeader>
