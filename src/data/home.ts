@@ -320,4 +320,16 @@ export const valuePropositions: ValuePropositionItem[] = [
   },
 ];
 
+export interface CtaStatItem {
+  id: string;
+  value: string;
+  label: string;
+}
+
+export const ctaStats: CtaStatItem[] = [
+  { id: "tickets", value: "2.5M+", label: "Vé đã bán" },
+  { id: "events", value: "10k+", label: "Sự kiện" },
+  { id: "partners", value: "5k+", label: "Đối tác" },
+];
+
 // ... thêm testimonials, stats, featured events data tương tự
