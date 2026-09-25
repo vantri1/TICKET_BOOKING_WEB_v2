@@ -8,6 +8,10 @@ import {
   Briefcase,
   Utensils,
   type LucideIcon,
+  Ticket,
+  ShieldCheck,
+  Zap,
+  Headphones,
 } from "lucide-react";
 import { siteConfig } from "./site";
 
@@ -276,6 +280,43 @@ export const upcomingEventsData: UpcomingEventItem[] = [
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBZQFd3nQ05c_jbP0uTo-iT9mzgG191zu01N8PN8JGM6ggTufGV_qkMybW1VoFCrD7cV0zjllN3Ck2-gFs3cExTnh2F_kLpy4YrecX6hKrUcoTUPM2GCJeoudzX4q7YdzCtzlbJlj08P2rnPhdtGKXbLC-3XQwn2tmiA-tX9SCnn13SOFYLzeVeibCQ6LZqFpFfVlmFs_0JdhtrXFJl85VElky9-4Q4Oj0Yp6risVbcrUmsIw8Pe90Z",
     href: "/events/8",
+  },
+];
+
+export interface ValuePropositionItem {
+  id: string;
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
+export const valuePropositions: ValuePropositionItem[] = [
+  {
+    id: "authentic-tickets",
+    icon: Ticket,
+    title: "Vé chính hãng 100%",
+    description:
+      "Đảm bảo vé thật tuyệt đối, được phát hành và kiểm chứng trực tiếp từ các ban tổ chức sự kiện uy tín.",
+  },
+  {
+    id: "secure-payment",
+    icon: ShieldCheck,
+    title: "Thanh toán bảo mật",
+    description:
+      "Giao dịch an toàn chuẩn quốc tế với công nghệ mã hóa đầu cuối và đa dạng cổng thanh toán.",
+  },
+  {
+    id: "instant-delivery",
+    icon: Zap,
+    title: "Nhận vé tức thì",
+    description:
+      "Chỉ mất 60 giây thao tác. Vé điện tử QR-code gửi trực tiếp về email và ví vé của bạn ngay lập tức.",
+  },
+  {
+    id: "support-24-7",
+    icon: Headphones,
+    title: "Hỗ trợ tận tâm 24/7",
+    description:
+      "Đội ngũ chăm sóc khách hàng luôn sẵn sàng đồng hành, giải quyết nhanh chóng mọi sự cố trước giờ diễn.",
   },
 ];
 
