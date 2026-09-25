@@ -1,11 +1,13 @@
 import { HeroSection } from "@/components/sections/home/hero-section";
 import { CategoriesSection } from "@/components/sections/home/categories-section";
+import { FeaturedEventsSection } from "@/components/sections/home/featured-events-section";
 
 export default function Home() {
   return (
     <>
       <HeroSection />
       <CategoriesSection />
+      <FeaturedEventsSection />
     </>
   );
 }

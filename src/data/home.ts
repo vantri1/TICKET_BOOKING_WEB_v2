@@ -98,19 +98,64 @@ export const categories: CategoryItem[] = [
   },
 ];
 
-export const faqItems = [
-  {
-    question: "Làm thế nào để nhận vé sau khi thanh toán?",
-    answer: "Vé điện tử sẽ được gửi trực tiếp vào email...",
+export interface FeaturedEventItem {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  dateIso: string;
+  price: string;
+  image: string;
+  href: string;
+  description?: string;
+  countdown?: {
+    time: string;
+    isoDuration: string;
+  };
+}
+
+export const featuredEventsData = {
+  main: {
+    id: "main-summer-fest",
+    title: "ĐẠI NHẠC HỘI MÙA HÈ 2024",
+    category: "Sự kiện nổi bật",
+    description:
+      "Trải nghiệm không gian âm nhạc đỉnh cao cùng các nghệ sĩ hàng đầu thế giới.",
+    date: "25 Tháng 07, 2024",
+    dateIso: "2024-07-25",
+    price: "850.000đ",
+    image:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuBGWOK9yt4douCkZruLLTLhyzcg7daijzgbZIJeW-7aAYpZUVWiVPqMynRnlG42ERor6U1hFvCWokKyvfVQxOKQeMSQ7lCF-rcwTOVJrDbKh2NplBEH5lZSHJYOpIzX-K1jYvUvFIS1HjqR01O954DBW1tMNQAVHLqPBOlQD7WvvvaL4NJsqddl_EVFa-cMVotvILWowiRJRxvmkQEpqkFPr2X_fY9o_XO0_W5BbTCxd0yDOWhN1Z3e",
+    href: "/events/dai-nhac-hoi-mua-he-2024",
+    countdown: {
+      time: "23 : 03 : 06",
+      isoDuration: "P1DT23H3M6S",
+    },
   },
-  {
-    question: "Tôi có thể hoàn hủy vé không?",
-    answer: "Chính sách hoàn hủy phụ thuộc vào từng ban tổ chức...",
-  },
-  {
-    question: "Hình thức thanh toán nào được chấp nhận?",
-    answer: "Chúng tôi chấp nhận thẻ tín dụng/ghi nợ...",
-  },
-];
+  secondary: [
+    {
+      id: "sec-tech-summit",
+      title: "TECH SUMMIT 2024",
+      category: "Hội thảo",
+      date: "Ngày mai",
+      dateIso: "2024-10-15",
+      price: "500.000đ",
+      image:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBMMDGjbs0LokbTN81ShVE9eX7L1l8N23R-z2lMORPeO-5_gQWyvMNl_yXcAhkyU6K0TYSSiTrYGlFX5ifKW9WwMBfykNvFYR_D9StFcn-eaz6md05FllJBkAIgCIyEnxA1AELCu7u4LERdOtExQtr7eWsWH4MSrltqgyV4WUw5lC9GiWLiQyL3QhudQ-OYGJIuak4TSRHIQACJOopvva91PiDO35X3kGej4DsOEHf0Xd8DFF_qHJrv",
+      href: "/events/tech-summit-2024",
+    },
+    {
+      id: "sec-play-curse",
+      title: "KỊCH NÓI: LỜI NGUYỀN",
+      category: "Sân khấu",
+      date: "30 Tháng 12",
+      dateIso: "2024-12-30",
+      price: "450.000đ",
+      image:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBZQFd3nQ05c_jbP0uTo-iT9mzgG191zu01N8PN8JGM6ggTufGV_qkMybW1VoFCrD7cV0zjllN3Ck2-gFs3cExTnh2F_kLpy4YrecX6hKrUcoTUPM2GCJeoudzX4q7YdzCtzlbJlj08P2rnPhdtGKXbLC-3XQwn2tmiA-tX9SCnn13SOFYLzeVeibCQ6LZqFpFfVlmFs_0JdhtrXFJl85VElky9-4Q4Oj0Yp6risVbcrUmsIw8Pe90Z",
+      href: "/events/kich-noi-loi-nguyen",
+    },
+  ],
+};
 
 // ... thêm testimonials, stats, featured events data tương tự
