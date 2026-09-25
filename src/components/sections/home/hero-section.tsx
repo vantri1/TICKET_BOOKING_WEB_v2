@@ -121,7 +121,7 @@ export function HeroSection() {
         </div>
 
         {/* ═══ CỘT PHẢI: Ảnh + Floating Ticket ═══ */}
-        <div className="group relative hidden h-125 w-full animate-float-hero overflow-hidden rounded-lg shadow-2xl lg:block lg:h-150">
+        <div className="group relative hidden h-125 w-full animate-float-hero overflow-hidden rounded-lg lg:block lg:h-150">
           {/* Next.js Image — tối ưu hiệu năng */}
           <Image
             src={heroContent.image}
