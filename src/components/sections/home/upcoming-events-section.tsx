@@ -50,7 +50,7 @@ export function UpcomingEventsSection() {
               aria-label={`Xem chi tiết sự kiện ${event.title}`}
             >
               {/* Thẻ sự kiện dùng Shadcn Card */}
-              <article className="group rounded-xl flex h-full flex-col overflow-hidden border border-transparent bg-transparent p-0 ring-0 transition-all hover:border-border hover:bg-muted/30">
+              <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-transparent transition-all hover:border-border hover:bg-muted/30">
                 {/* Thumbnail Box */}
                 <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-muted">
                   <Image
