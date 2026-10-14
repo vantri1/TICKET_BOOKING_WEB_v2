@@ -68,23 +68,23 @@ export function EventsCarouselSection() {
                       {/* Badges thông tin */}
                       <div className="mb-4 flex flex-wrap items-center gap-2">
                         <Badge
-                          variant="secondary"
-                          className="border-white/30 bg-white/10 px-4 py-4 text-xs font-bold text-white backdrop-blur-md"
+                          variant="outline"
+                          className="border-white/30 bg-white/10 px-3 py-1 font-semibold text-white backdrop-blur-md"
                         >
                           {event.category}
                         </Badge>
                         <Badge
                           variant="outline"
-                          className="border-white/30 bg-white/10 px-4 py-4 text-xs font-bold text-white backdrop-blur-md"
+                          className="border-white/30 bg-white/10 px-3 py-1 font-semibold text-white backdrop-blur-md"
                         >
-                          <MapPin className="mr-1 h-3 w-3" />
+                          <MapPin />
                           <span>{event.location}</span>
                         </Badge>
                         <Badge
                           variant="outline"
-                          className="border-white/30 bg-white/10 px-4 py-4 text-xs font-bold text-white backdrop-blur-md"
+                          className="border-white/30 bg-white/10 px-3 py-1 font-semibold text-white backdrop-blur-md"
                         >
-                          <CalendarDays className="mr-1 h-3 w-3" />
+                          <CalendarDays />
                           <time dateTime={event.dateIso}>{event.date}</time>
                         </Badge>
                       </div>
@@ -104,7 +104,7 @@ export function EventsCarouselSection() {
                           href={event.href}
                           className={cn(
                             buttonVariants({ variant: "default" }),
-                            "h-11 bg-white px-8 py-6 font-bold text-black hover:bg-white/90 dark:bg-white dark:text-black dark:hover:bg-white/90",
+                            "bg-white px-8 py-6 font-bold text-black hover:bg-white/90 dark:bg-white dark:text-black dark:hover:bg-white/90",
                           )}
                         >
                           Mua vé ngay
@@ -113,7 +113,7 @@ export function EventsCarouselSection() {
                           href={event.href}
                           className={cn(
                             buttonVariants({ variant: "outline" }),
-                            "h-11 border-white/30 bg-transparent px-8 py-6 font-bold text-white hover:bg-white/10 hover:text-white/80 dark:border-white/30 dark:bg-transparent dark:text-white dark:hover:bg-white/10 dark:hover:text-white/80",
+                            "border-white/30 bg-transparent px-8 py-6 font-bold text-white hover:bg-white/10 hover:text-white/80 dark:border-white/30 dark:bg-transparent dark:text-white dark:hover:bg-white/10 dark:hover:text-white/80",
                           )}
                         >
                           Xem chi tiết
@@ -126,8 +126,14 @@ export function EventsCarouselSection() {
             </CarouselContent>
 
             {/* Các nút điều hướng thủ công ẩn trên mobile, hiện trên desktop */}
-            <CarouselPrevious className="left-4 px-4 py-4 hidden md:flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-black/70 hover:text-white dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-black/70" />
-            <CarouselNext className="right-4 px-4 py-4 hidden md:flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-black/70 hover:text-white dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-black/70" />
+            <CarouselPrevious
+              size={"icon-lg"}
+              className="left-4 hidden md:flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-black/70 hover:text-white dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-black/70"
+            />
+            <CarouselNext
+              size={"icon-lg"}
+              className="right-4 hidden md:flex opacity-0 transition-opacity duration-300 group-hover:opacity-100 border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-black/70 hover:text-white dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-black/70"
+            />
           </Carousel>
         </div>
       </Container>
