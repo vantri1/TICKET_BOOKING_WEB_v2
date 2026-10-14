@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EventsCarouselSection } from "@/components/sections/events/events-carousel-section";
+import { EventsFilterSection } from "@/components/sections/events/events-filter-section";
 
 export const metadata: Metadata = {
   title: "Tất cả sự kiện | Ticket Booking",
@@ -11,7 +12,7 @@ export default function EventsPage() {
   return (
     <>
       <EventsCarouselSection />
-      {/* Sau này thêm: <EventsFilterSection /> */}
+      <EventsFilterSection />
       {/* Sau này thêm: <EventsGridSection /> */}
     </>
   );

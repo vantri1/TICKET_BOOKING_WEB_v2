@@ -56,3 +56,26 @@ export const featuredCarouselEvents: EventItem[] = [
     href: "/events/contemporary-art-exhibition",
   },
 ];
+
+export const eventCategories = [
+  { label: "Tất cả", value: "all" },
+  { label: "Âm nhạc", value: "am-nhac" },
+  { label: "Thể thao", value: "the-thao" },
+  { label: "Hội thảo", value: "hoi-thao" },
+  { label: "Sân khấu", value: "san-khau" },
+  { label: "Triển lãm", value: "trien-lam" },
+];
+
+export const sortOptions = [
+  { label: "Sắp diễn ra", value: "upcoming" },
+  { label: "Mới nhất", value: "newest" },
+  { label: "Giá: Thấp đến Cao", value: "price-asc" },
+  { label: "Giá: Cao đến Thấp", value: "price-desc" },
+];
+
+export const dateFilterOptions = [
+  { label: "Tất cả thời gian", value: "all" },
+  { label: "Hôm nay", value: "today" },
+  { label: "Tuần này", value: "this-week" },
+  { label: "Tháng này", value: "this-month" },
+];
