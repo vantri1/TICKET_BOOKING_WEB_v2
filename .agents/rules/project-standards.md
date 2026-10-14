@@ -6,8 +6,9 @@ description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Book
 # BỘ QUY CHUẨN KIẾN TRÚC TOÀN DIỆN (TICKET BOOKING WEB)
 
 ## I. KIẾN TRÚC BỐ CỤC (LAYOUT ARCHITECTURE)
+
 1. **Mô hình "Section — Container — Grid" (Separation of Concerns):**
-   - **Thẻ `<section className="w-full py-12 md:py-16" aria-labelledby="...">`:** 
+   - **Thẻ `<section className="w-full py-12 md:py-16" aria-labelledby="...">`:**
      - Quản lý **chiều dọc** (spacing) và **màu nền tràn màn hình (full-bleed 100vw)**.
      - Tuyệt đối không gắn `max-w-7xl` hay padding ngang trực tiếp vào `<section>`.
    - **Thẻ `<Container>` (`src/components/layout/container.tsx`):**
@@ -20,6 +21,7 @@ description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Book
 ---
 
 ## II. QUY CHUẨN COMPONENT SHADCN UI & BASE UI
+
 1. **Quy tắc Button vs Link (Polymorphism):**
    - Dự án sử dụng `@base-ui/react/button`, **KHÔNG có thuộc tính `asChild`**.
    - **Cấm kỵ Interactive Nesting:** Tuyệt đối không bọc `<Link><Button>` hoặc `<Button><Link>` (vi phạm HTML5: Interactive element không được lồng nhau, gây lỗi Hydration Mismatch và nuốt sự kiện click).
@@ -36,10 +38,17 @@ description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Book
    - `<Separator>` vẽ đường kẻ bằng `bg-border h-px`.
    - Muốn nét đứt (dashed), bắt buộc phải tắt màu nền:
      `<Separator className="my-3 border-t border-dashed border-border/50 bg-transparent" />`.
+5. **Chuẩn mực Class Hygiene & Chống ô nhiễm CSS (Zero Class Duplication):**
+   - **Tôn trọng CVA Defaults:** Tuyệt đối không truyền các class trùng lặp mà component gốc đã định nghĩa sẵn qua CVA:
+     - Trên `<Button>`: Không truyền `cursor-pointer`, `inline-flex`, `items-center`, `justify-center`, `rounded-full`, `transition-all`.
+     - Trên `<Input>` và `<SelectTrigger>`: Không truyền `text-sm`, `shadow-none`, `bg-transparent` (trừ khi cần tiền tố `dark:bg-transparent` để ghi đè độ đặc hiệu CSS của Dark Mode).
+     - Trên `<SelectContent>`, Popover, Dialog: Để component gốc tự quản lý `bg-popover`, `shadow-md`, `rounded-lg`; không ghi đè class màu sắc ad-hoc.
+   - **Tận dụng Props trước `className`:** Ưu tiên tối đa việc dùng `variant` và `size` (`variant="outline"`, `size="sm"`). Chỉ dùng `className` cho việc định vị bố cục cục bộ (`w-full`, `shrink-0`) hoặc khi bắt buộc phải tước bỏ style trong một khối hợp nhất (như Input không viền trong Unified Capsule).
 
 ---
 
 ## III. QUY CHUẨN TAILWIND CSS V4 & DARK MODE
+
 1. **Ghi đè thuộc tính Dark Mode (CSS Specificity):**
    - Khi ghi đè component gốc đã có variant `dark:` (như `<Input>` và `<SelectTrigger>` có `dark:bg-input/30`), bắt buộc phải dùng tiền tố `dark:` để đè:
      `className="... bg-transparent dark:bg-transparent ..."`.
@@ -53,6 +62,7 @@ description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Book
 ---
 
 ## IV. TIÊU CHUẨN SEO, GEO & ACCESSIBILITY (LIGHTHOUSE 100/100)
+
 1. **Cây Tiêu đề (Heading Hierarchy - Không nhảy cóc):**
    - `<h1>`: Duy nhất 1 thẻ trên toàn trang tại `HeroSection`.
    - `<h2>`: Tiêu đề chính của từng section (`CategoriesSection`, `FeaturedEventsSection`, `FaqSection`...).
@@ -70,6 +80,7 @@ description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Book
 ---
 
 ## V. TỐI ƯU HIỆU NĂNG (CORE WEB VITALS) & NEXT.JS RUNTIME
+
 1. **Quy tắc vàng về `priority` trên `<Image>`:**
    - **DUY NHẤT 1 ảnh** trên toàn trang được mang thuộc tính `priority` (chính là ảnh đại diện LCP ở Hero Section).
    - Tất cả ảnh ở các section bên dưới (Below the fold) bắt buộc để chế độ Lazy Load mặc định của Next.js (không gắn `priority`) để tránh nghẽn băng thông mạng.
