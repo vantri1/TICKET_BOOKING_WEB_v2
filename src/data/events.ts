@@ -173,3 +173,23 @@ export function getEventById(id: string): EventItem | undefined {
   const allEvents = [...featuredCarouselEvents, ...eventsListData];
   return allEvents.find((event) => event.id === id);
 }
+
+export function getRelatedEvents(
+  currentEventId: string,
+  limit = 3,
+): EventItem[] {
+  const allEvents = [...featuredCarouselEvents, ...eventsListData];
+  const current = allEvents.find((e) => e.id === currentEventId);
+
+  // 1. Ưu tiên các sự kiện cùng thể loại (trừ sự kiện hiện tại)
+  const sameCategory = allEvents.filter(
+    (e) => e.id !== currentEventId && e.category === current?.category,
+  );
+
+  // 2. Các sự kiện khác thể loại làm phương án bù đắp
+  const otherEvents = allEvents.filter(
+    (e) => e.id !== currentEventId && e.category !== current?.category,
+  );
+
+  return [...sameCategory, ...otherEvents].slice(0, limit);
+}

@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/container";
 import { EventDetailsContent } from "@/components/sections/events/event-details-content";
 import { EventTicketSidebar } from "@/components/sections/events/event-ticket-sidebar";
 import { MobileTicketBar } from "@/components/sections/events/mobile-ticket-bar";
+import { RelatedEventsSection } from "@/components/sections/events/related-events-section";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -61,6 +62,7 @@ export default async function EventDetailPage({ params }: PageProps) {
           </div>
         </Container>
       </section>
+      <RelatedEventsSection currentEvent={event} />
       <MobileTicketBar event={event} />
     </>
   );
