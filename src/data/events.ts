@@ -7,6 +7,8 @@ export interface EventItem {
   location: string;
   date: string;
   dateIso: string; // ISO-8601: "YYYY-MM-DD"
+  time?: string;
+  address?: string;
   price?: string;
   href: string;
 }

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getEventById } from "@/data/events";
 import { EventDetailsHero } from "@/components/sections/events/event-details-hero";
+import { EventInfoStrip } from "@/components/sections/events/event-info-strip";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -43,6 +44,7 @@ export default async function EventDetailPage({ params }: PageProps) {
   return (
     <>
       <EventDetailsHero event={event} />
+      <EventInfoStrip event={event} />
       {/* Các section tiếp theo của trang chi tiết: Ticket Booking Box, Thông tin địa điểm, Ban tổ chức... */}
     </>
   );
