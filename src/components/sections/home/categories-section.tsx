@@ -30,7 +30,7 @@ export function CategoriesSection() {
                 className="group flex flex-col items-center justify-start gap-2 rounded-2xl border border-transparent p-2 text-center transition-all duration-300 hover:-translate-y-1 hover:border-border md:gap-3 md:p-4"
                 aria-label={`Xem các sự kiện thuộc danh mục ${category.name}`}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-card transition-transform duration-300 group-hover:scale-110 md:h-16 md:w-16 md:bg-card">
+                <div className="flex size-12 md:size-16 items-center justify-center rounded-full bg-card transition-transform duration-300 group-hover:scale-110">
                   <Icon
                     className={`h-5 w-5 md:h-8 md:w-8 ${category.color}`}
                     aria-hidden="true"

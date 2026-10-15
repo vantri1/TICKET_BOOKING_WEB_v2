@@ -28,11 +28,8 @@ export function UpcomingEventsSection() {
             {upcomingTabs.map((tab, index) => (
               <Button
                 key={tab}
-                variant={index === 0 ? "default" : "outline"}
-                className={cn(
-                  index !== 0 &&
-                    "bg-transparent text-muted-foreground hover:text-primary",
-                )}
+                variant={index === 0 ? "default" : "ghost"}
+                size="sm"
               >
                 {tab}
               </Button>
@@ -63,7 +60,7 @@ export function UpcomingEventsSection() {
                   {/* Badge giá vé dùng Shadcn Badge */}
                   <Badge
                     variant="secondary"
-                    className="absolute right-3 top-3 border-none bg-background/90 text-xs font-bold text-primary backdrop-blur-md"
+                    className="absolute right-3 top-3 border-none bg-background/90 font-bold text-primary backdrop-blur-md"
                   >
                     {event.price}
                   </Badge>

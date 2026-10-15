@@ -72,7 +72,7 @@ export function FeaturedEventsSection() {
                 {main.title}
               </h3>
               {main.description && (
-                <p className="mb-6 max-w-2xl text-sm text-gray-200 md:text-base lg:text-lg">
+                <p className="mb-6 max-w-2xl text-sm text-white/80 md:text-base lg:text-lg">
                   {main.description}
                 </p>
               )}
@@ -81,7 +81,7 @@ export function FeaturedEventsSection() {
                 href={main.href}
                 className={cn(
                   buttonVariants({ variant: "secondary" }),
-                  "w-full px-6 py-6 font-bold transition-all hover:scale-105 active:scale-95 md:w-auto",
+                  "w-full px-6 py-6 font-bold hover:scale-105 active:scale-95 md:w-auto",
                 )}
                 aria-label={`Tham gia ngay sự kiện ${main.title}`}
               >
@@ -112,14 +112,14 @@ export function FeaturedEventsSection() {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <span className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-gray-300">
+                  <span className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-white/80">
                     <time dateTime={event.dateIso}>{event.date}</time> •{" "}
                     {event.category}
                   </span>
                   <h3 className="mb-2 text-xl font-bold text-white">
                     {event.title}
                   </h3>
-                  <span className="text-sm font-bold text-gray-300">
+                  <span className="text-sm font-bold text-white/80">
                     Từ {event.price}
                   </span>
                 </div>

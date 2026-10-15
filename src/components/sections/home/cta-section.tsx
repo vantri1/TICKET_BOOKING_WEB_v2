@@ -33,7 +33,7 @@ export function CtaSection() {
                   href="/organizer/create"
                   className={cn(
                     buttonVariants({ variant: "secondary", size: "lg" }),
-                    "rounded-full px-8 py-6 font-bold hover:bg-primary-foreground/90",
+                    "px-8 py-6 font-bold hover:bg-primary-foreground/90",
                   )}
                   aria-label="Tạo sự kiện ngay bây giờ"
                 >
@@ -44,7 +44,7 @@ export function CtaSection() {
                   href="/organizer"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "lg" }),
-                    "rounded-full border-primary-foreground/30 bg-transparent px-8 py-6 font-bold text-primary-foreground hover:bg-primary-foreground/10",
+                    "px-8 py-6 font-bold border-primary-foreground/30 bg-transparent text-primary-foreground hover:text-primary-foreground/90 hover:bg-primary-foreground/10 dark:border-primary-foreground/30 dark:bg-transparent dark:text-primary-foreground dark:hover:bg-primary-foreground/10",
                   )}
                   aria-label="Tìm hiểu thêm về nền tảng dành cho nhà tổ chức"
                 >

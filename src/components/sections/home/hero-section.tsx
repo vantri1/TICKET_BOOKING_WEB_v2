@@ -58,7 +58,7 @@ export function HeroSection() {
                   type="text"
                   placeholder={heroContent.searchPlaceholder}
                   aria-label="Tìm kiếm sự kiện hoặc nghệ sĩ"
-                  className="border-none rounded-none bg-transparent dark:bg-transparent px-0 text-sm shadow-none placeholder:text-muted-foreground focus-visible:ring-0 md:text-base"
+                  className="border-none rounded-none px-0 focus-visible:ring-0 dark:bg-transparent md:text-base"
                 />
               </div>
 
@@ -71,7 +71,7 @@ export function HeroSection() {
                 <Select name="city">
                   <SelectTrigger
                     aria-label="Chọn thành phố"
-                    className="border-none bg-transparent dark:bg-transparent px-0 text-sm shadow-none focus:ring-0 md:text-base [&>span]:truncate"
+                    className="border-none px-0 focus-visible:ring-0 dark:bg-transparent md:text-base cursor-pointer"
                   >
                     <SelectValue
                       placeholder={heroContent.locationPlaceholder}
@@ -91,7 +91,7 @@ export function HeroSection() {
             {/* Button Search — dùng Shadcn Button */}
             <Button
               type="submit"
-              className="w-full px-8 py-6 font-bold transition-all hover:scale-105 active:scale-95 md:w-auto"
+              className="w-full px-8 py-6 font-bold hover:scale-105 active:scale-95 md:w-auto"
             >
               Tìm kiếm
             </Button>
@@ -150,7 +150,7 @@ export function HeroSection() {
                 </div>
                 <Ticket className="h-6 w-6 text-primary" />
               </CardHeader>
-              <Separator className="border-dashed" />
+              <Separator className="border-t border-dashed border-border/50 bg-transparent" />
               <CardContent className="flex items-end justify-between pt-4">
                 <div>
                   <span className="block text-xs text-muted-foreground">
