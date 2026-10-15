@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import { getEventById } from "@/data/events";
 import { EventDetailsHero } from "@/components/sections/events/event-details-hero";
 import { EventInfoStrip } from "@/components/sections/events/event-info-strip";
+import { Container } from "@/components/layout/container";
+import { EventDetailsContent } from "@/components/sections/events/event-details-content";
+import { EventTicketSidebar } from "@/components/sections/events/event-ticket-sidebar";
+import { MobileTicketBar } from "@/components/sections/events/mobile-ticket-bar";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -45,7 +49,19 @@ export default async function EventDetailPage({ params }: PageProps) {
     <>
       <EventDetailsHero event={event} />
       <EventInfoStrip event={event} />
-      {/* Các section tiếp theo của trang chi tiết: Ticket Booking Box, Thông tin địa điểm, Ban tổ chức... */}
+      {/* 3. Main Content & Booking Sidebar */}
+      <section
+        className="w-full py-10 md:py-14"
+        aria-labelledby="about-event-heading"
+      >
+        <Container>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <EventDetailsContent event={event} />
+            <EventTicketSidebar event={event} />
+          </div>
+        </Container>
+      </section>
+      <MobileTicketBar event={event} />
     </>
   );
 }
