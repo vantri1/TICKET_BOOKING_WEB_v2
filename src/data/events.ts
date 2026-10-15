@@ -166,3 +166,8 @@ export const eventsListData: EventItem[] = [
     href: "/events/liveshow-mua-thu-cho-em",
   },
 ];
+
+export function getEventById(id: string): EventItem | undefined {
+  const allEvents = [...featuredCarouselEvents, ...eventsListData];
+  return allEvents.find((event) => event.id === id);
+}
