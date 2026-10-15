@@ -79,3 +79,90 @@ export const dateFilterOptions = [
   { label: "Tuần này", value: "this-week" },
   { label: "Tháng này", value: "this-month" },
 ];
+
+export const eventsListData: EventItem[] = [
+  {
+    id: "bong-ma-nha-hat-2024",
+    title: 'Vở kịch "Bóng Ma Nhà Hát" phiên bản Việt',
+    description:
+      "Tuyệt tác kinh điển thế giới được tái hiện với phong cách nghệ thuật đương đại đầy lôi cuốn.",
+    image:
+      "https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=800",
+    category: "Sân khấu",
+    date: "24 - 26 Tháng 10, 2024",
+    dateIso: "2024-10-24",
+    location: "Nhà Hát Lớn Hà Nội",
+    price: "Từ 500.000đ",
+    href: "/events/bong-ma-nha-hat-2024",
+  },
+  {
+    id: "web3-blockchain-summit-2024",
+    title: "Hội thảo Công nghệ Web 3.0 & Blockchain 2024",
+    description:
+      "Nắm bắt xu hướng công nghệ tương lai cùng các diễn giả hàng đầu từ Thung lũng Silicon.",
+    image:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop",
+    category: "Công nghệ",
+    date: "15 Tháng 11, 2024",
+    dateIso: "2024-11-15",
+    location: "Trung tâm Hội nghị QG",
+    price: "Từ 200.000đ",
+    href: "/events/web3-blockchain-summit-2024",
+  },
+  {
+    id: "trien-lam-soi-manh-2024",
+    title: 'Triển lãm Tranh Lụa Đương Đại "Sợi Mảnh"',
+    description:
+      "Khám phá vẻ đẹp tinh tế của lụa truyền thống qua góc nhìn nghệ thuật đương đại.",
+    image:
+      "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=800",
+    category: "Triển lãm",
+    date: "01 - 10 Tháng 12, 2024",
+    dateIso: "2024-12-01",
+    location: "Bảo tàng Mỹ thuật HCM",
+    price: "Miễn phí",
+    href: "/events/trien-lam-soi-manh-2024",
+  },
+  {
+    id: "vietnam-open-badminton-2024",
+    title: "Giải Đấu Cầu Lông Quốc Tế Vietnam Open",
+    description:
+      "Trận so tài đỉnh cao của các tay vợt cầu lông xuất sắc nhất thế giới.",
+    image:
+      "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=800",
+    category: "Thể thao",
+    date: "20 - 25 Tháng 09, 2024",
+    dateIso: "2024-09-20",
+    location: "Nhà thi đấu Nguyễn Du",
+    price: "Từ 150.000đ",
+    href: "/events/vietnam-open-badminton-2024",
+  },
+  {
+    id: "coffee-specialty-workshop",
+    title: "Workshop: Nghệ Thuật Pha Chế Cà Phê Specialty",
+    description:
+      "Trải nghiệm tự tay pha chế và thưởng thức những ly cà phê đặc sản chuẩn vị.",
+    image:
+      "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=2071&auto=format&fit=crop",
+    category: "Workshop",
+    date: "05 Tháng 10, 2024",
+    dateIso: "2024-10-05",
+    location: "The Coffee Studio",
+    price: "300.000đ",
+    href: "/events/coffee-specialty-workshop",
+  },
+  {
+    id: "liveshow-mua-thu-cho-em",
+    title: 'Liveshow "Mùa Thu Cho Em" - Kỷ Niệm 20 Năm',
+    description:
+      "Đêm nhạc trữ tình sâu lắng với những tình khúc bất hủ đi cùng năm tháng.",
+    image:
+      "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=2070&auto=format&fit=crop",
+    category: "Âm nhạc",
+    date: "20 Tháng 11, 2024",
+    dateIso: "2024-11-20",
+    location: "Cung Văn hóa Hữu nghị",
+    price: "Từ 1.000.000đ",
+    href: "/events/liveshow-mua-thu-cho-em",
+  },
+];
