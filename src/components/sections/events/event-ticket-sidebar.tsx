@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { EventItem } from "@/data/events";
@@ -49,6 +50,7 @@ const DEFAULT_TICKET_TIERS: TicketTier[] = [
 ];
 
 export function EventTicketSidebar({ event }: EventTicketSidebarProps) {
+  const router = useRouter();
   const [quantities, setQuantities] = useState<Record<string, number>>({
     standard: 0,
     vip: 0,
@@ -69,6 +71,19 @@ export function EventTicketSidebar({ event }: EventTicketSidebarProps) {
     (sum, tier) => sum + (quantities[tier.id] || 0) * tier.price,
     0,
   );
+
+  // Điều hướng sang trang Checkout kèm thông tin vé đã chọn
+  const handleCheckout = () => {
+    if (totalTickets === 0) return;
+    const params = new URLSearchParams();
+    params.set("eventId", event.id);
+    Object.entries(quantities).forEach(([tierId, qty]) => {
+      if (qty > 0) {
+        params.set(tierId, qty.toString());
+      }
+    });
+    router.push(`/checkout?${params.toString()}`);
+  };
 
   return (
     <aside
@@ -187,6 +202,7 @@ export function EventTicketSidebar({ event }: EventTicketSidebarProps) {
             size="lg"
             className="w-full py-6 text-base font-bold"
             disabled={totalTickets === 0}
+            onClick={handleCheckout}
           >
             {totalTickets > 0 ? "Tiến hành thanh toán" : "Vui lòng chọn vé"}
           </Button>
