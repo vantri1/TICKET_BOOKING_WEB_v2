@@ -107,9 +107,7 @@ function CheckoutContent() {
   // Xử lý nộp đơn hàng
   const handleSubmitPayment = () => {
     if (isExpired) {
-      alert(
-        "Thời gian giữ vé đã hết! Vui lòng quay lại sự kiện để chọn vé mới.",
-      );
+      router.push(`/checkout/failed?eventId=${event.id}&reason=timeout`);
       return;
     }
 
@@ -120,14 +118,31 @@ function CheckoutContent() {
 
     setIsSubmitting(true);
 
-    // Giả lập xử lý thanh toán Enterprise trong 2 giây rồi thông báo
+    // Xử lý đơn hàng trong 1.5s rồi chuyển mượt sang trang Xác nhận đơn hàng
     setTimeout(() => {
       setIsSubmitting(false);
-      alert(
-        `🎉 ĐẶT VÉ THÀNH CÔNG!\n\nCảm ơn ${formData.fullName}!\nVé điện tử đã được phát hành và gửi về email: ${formData.email}.\nPhương thức: ${selectedPayment.toUpperCase()}`,
+      const orderCode = `TB-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      const totalPaid = selectedTickets.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0,
       );
-      router.push(`/events/${event.id}`);
-    }, 2000);
+
+      const params = new URLSearchParams({
+        eventId: event.id,
+        orderId: orderCode,
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        payment: selectedPayment,
+        total: totalPaid.toString(),
+        standard: standardQty.toString(),
+        vip: vipQty.toString(),
+        vvip: vvipQty.toString(),
+      });
+
+      router.push(`/checkout/success?${params.toString()}`);
+    }, 1500);
   };
 
   return (
