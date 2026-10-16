@@ -233,9 +233,9 @@ export function CheckoutPaymentForm({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => onSelectPayment(option.id)}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all outline-none ${
                   isSelected
-                    ? "border-primary bg-primary/5 ring-1 ring-primary"
+                    ? "border-primary/40 bg-primary/5"
                     : "border-border bg-muted/20 hover:border-border/80"
                 }`}
               >
