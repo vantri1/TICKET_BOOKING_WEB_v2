@@ -56,6 +56,9 @@ description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Book
      - Dùng `border` cho cấu trúc khung tĩnh của layout.
      - Dùng `ring` cho trạng thái tương tác Focus / Trợ năng bàn phím (`focus-visible:ring-2`).
      - Không truyền `ring-1` đè lên component đã có sẵn `border` hoặc ring nội bộ (như `<Card>`) để tránh ô nhiễm CSS và viền bị nhòe.
+8. **Ưu tiên Component Shadcn Tuyệt đối (Strict Shadcn-First Policy):**
+   - Tuyệt đối không tự ý viết các thẻ HTML/CSS chay thủ công để "chữa cháy" (như tự viết `<button role="tab">` thay cho Tabs, hay tự làm popup modal/drawer/radio giả) khi Shadcn UI đã có sẵn component tương ứng trong registry.
+   - Bất cứ khi nào một tính năng cần đến thành phần UI (Tabs, Dialog, RadioGroup, Popover, Dropdown...), phản xạ bắt buộc đầu tiên là hướng dẫn cài đặt ngay component chính thống từ Shadcn CLI (`npx shadcn@latest add [component]`).
 
 ---
 
