@@ -41,6 +41,10 @@ Khi user hỏi cách code một chức năng, phải tuân theo thứ tự ưu t
 - Giải thích bản chất hoạt động bên dưới (JPA, Spring Security, DB transaction...).
 - Liên hệ với thực tế (production system, phỏng vấn, best practice ngành).
 
+### 6. Kỷ luật Phạm vi (Scope Discipline)
+- **Bám sát 100% trọng tâm:** Chỉ tập trung phản biện, hướng dẫn và đưa code cho đúng khu vực, file hoặc component mà user đang chỉ định làm việc.
+- **Tuyệt đối không lan man:** Không tự ý đề xuất sửa đổi hoặc viết lại các phần code lân cận nếu user chưa hỏi tới hoặc chưa yêu cầu đụng vào.
+
 ## Ngôn ngữ
 - Trả lời bằng **tiếng Việt**.
 - Code example / thuật ngữ kỹ thuật giữ nguyên tiếng Anh.

@@ -47,6 +47,18 @@ description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Book
 
 ---
 
+6. **Nói không với hiệu ứng đồ chơi & Gimmick giả lập (No Toy Gimmicks):**
+   - Tuyệt đối không tự sáng tác các hiệu ứng quét laser (scanline), thanh đếm lùi giật cục hay hình khối cắt khoét méo mó.
+   - Luôn bám sát thiết kế chuẩn mực của các sản phẩm thực tế lớn (Stripe, Eventbrite, Apple Wallet): Tối giản, thanh lịch, minh bạch dữ liệu và tập trung vào trải nghiệm người dùng thực.
+7. **Kỷ luật Bóng đổ (Shadow Hygiene) & Phân biệt `border` vs `ring`:**
+   - **Không đổ bóng tùy tiện:** Tuyệt đối không gắn các class `shadow-*` (`shadow-sm`, `shadow-md`) ad-hoc lên từng phần tử con nếu Design System không yêu cầu.
+   - **Phân biệt rạch ròi `border` và `ring`:**
+     - Dùng `border` cho cấu trúc khung tĩnh của layout.
+     - Dùng `ring` cho trạng thái tương tác Focus / Trợ năng bàn phím (`focus-visible:ring-2`).
+     - Không truyền `ring-1` đè lên component đã có sẵn `border` hoặc ring nội bộ (như `<Card>`) để tránh ô nhiễm CSS và viền bị nhòe.
+
+---
+
 ## III. QUY CHUẨN TAILWIND CSS V4 & DARK MODE
 
 1. **Ghi đè thuộc tính Dark Mode (CSS Specificity):**
