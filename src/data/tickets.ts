@@ -212,3 +212,8 @@ export const mockTickets: TicketItem[] = [
     ],
   },
 ];
+
+// 3. Helper lấy vé theo ID
+export function getTicketById(id: string): TicketItem | undefined {
+  return mockTickets.find((ticket) => ticket.id === id);
+}
