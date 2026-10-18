@@ -3,6 +3,7 @@ import { Logo } from "../shared/logo";
 import { MobileNav } from "./mobile-nav";
 import { DesktopNav } from "./desktop-nav";
 import { Container } from "./container";
+import { UserNav } from "./user-nav";
 
 export function SiteHeader() {
   return (
@@ -16,9 +17,7 @@ export function SiteHeader() {
           <DesktopNav />
         </nav>
         <div className="flex items-center gap-4">
-          <Button className="hidden md:inline-flex" variant={"ghost"}>
-            Đăng nhập
-          </Button>
+          <UserNav />
           <Button className="px-3 font-bold text-xs md:text-sm md:px-6">
             Tạo sự kiện
           </Button>
