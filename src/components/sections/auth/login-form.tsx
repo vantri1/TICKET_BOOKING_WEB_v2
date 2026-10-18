@@ -41,8 +41,7 @@ export function LoginForm() {
         id: "usr-" + data.email.replace(/[^a-zA-Z0-9]/g, "").slice(0, 12),
         name: data.email.split("@")[0].toUpperCase(),
         email: data.email,
-        avatar:
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+        avatar: `https://api.dicebear.com/10.x/miniavs/svg?seed=${encodeURIComponent(data.email)}&backgroundColor=ffe3ea,e3edff,e2f5e9,fdf1d4,efe6ff`,
       };
 
       localStorage.setItem("ticketluxe_user", JSON.stringify(mockUser));
