@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Printer, ShieldCheck, CheckCircle2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Printer,
+  ShieldCheck,
+  CheckCircle2,
+  QrCode,
+} from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -51,49 +57,71 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
             <Printer className="size-4" />
             <span>In hóa đơn / Lưu PDF</span>
           </Button>
+          {order.status === "completed" && (
+            <Link
+              href="/my-tickets"
+              className={cn(
+                buttonVariants({ variant: "default", size: "sm" }),
+                "gap-1.5 text-xs font-semibold",
+              )}
+            >
+              <QrCode className="size-3.5" />
+              <span>Xem vé vào cổng</span>
+            </Link>
+          )}
         </div>
       </div>
 
-      {/* 2. Tờ Hóa Đơn Điện Tử Giá Trị Gia Tăng (Tờ A4 Phẳng - Không bo góc, Không đổ bóng) */}
-      <article className="relative overflow-hidden rounded-none border border-border bg-card p-6 sm:p-10 md:p-14 print:border-none print:p-0">
+      {/* 2. Tờ Hóa Đơn Điện Tử Giá Trị Gia Tăng (Tờ A4 Phẳng chuẩn mực) */}
+      <article className="relative overflow-hidden rounded-none border border-border bg-card p-4 sm:p-8 md:p-12 print:border-none print:bg-white print:p-0 print:text-black">
         {/* Phần đầu pháp nhân */}
-        <header className="flex flex-col justify-between gap-6 border-b border-border pb-6 md:flex-row md:items-start">
+        <header className="flex flex-col justify-between gap-6 border-b border-border pb-6 md:flex-row md:items-start print:border-neutral-300">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="text-xl font-bold uppercase tracking-wider text-foreground">
+              <span className="text-xl font-bold uppercase tracking-wider text-foreground print:text-black">
                 TICKETLUXE
               </span>
-              <span className="rounded-none bg-foreground px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-background">
+              <span className="rounded-none bg-foreground px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-background print:bg-black print:text-white">
                 TÀI CHÍNH VAT
               </span>
             </div>
-            <p className="max-w-md text-xs text-muted-foreground leading-relaxed">
+            <p className="max-w-md text-xs text-muted-foreground leading-relaxed print:text-neutral-600">
               Bản thể hiện hóa đơn điện tử khởi tạo từ hệ thống tập trung
               TicketLuxe theo Thông tư 78/2021/TT-BTC của Bộ Tài chính.
             </p>
           </div>
 
           {/* Box metadata thuế (Bao gồm đầy đủ Mẫu số, Số HĐ, Mã tra cứu và Mã CQT) */}
-          <div className="min-w-70 border border-border bg-muted/30 p-3.5 text-xs space-y-1 text-right">
+          <div className="w-full md:w-auto md:min-w-64 border border-border bg-muted/30 p-3.5 text-xs space-y-1 print:border-neutral-300 print:bg-neutral-50">
             <div className="flex justify-between gap-4">
-              <span className="text-muted-foreground">Mẫu số - Ký hiệu:</span>
-              <span className="font-semibold text-foreground">1C24TLX</span>
+              <span className="text-muted-foreground print:text-neutral-600">
+                Mẫu số - Ký hiệu:
+              </span>
+              <span className="font-semibold text-foreground print:text-black">
+                1C24TLX
+              </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-muted-foreground">Số hóa đơn:</span>
-              <span className="font-mono font-bold text-foreground">
+              <span className="text-muted-foreground print:text-neutral-600">
+                Số hóa đơn:
+              </span>
+              <span className="font-mono font-bold text-foreground print:text-black">
                 {order.invoiceNumber}
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-muted-foreground">Mã CQT cấp:</span>
-              <span className="font-mono font-semibold text-foreground">
+              <span className="text-muted-foreground print:text-neutral-600">
+                Mã CQT cấp:
+              </span>
+              <span className="font-mono font-semibold text-foreground print:text-black">
                 {order.taxAuthorityCode}
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-muted-foreground">Mã tra cứu bí mật:</span>
-              <span className="font-mono font-semibold text-foreground">
+              <span className="text-muted-foreground print:text-neutral-600">
+                Mã tra cứu:
+              </span>
+              <span className="font-mono font-semibold text-foreground print:text-black">
                 {order.lookupCode}
               </span>
             </div>
@@ -102,31 +130,36 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
 
         {/* Tiêu đề chính thức của Hóa đơn */}
         <div className="py-6 text-center">
-          <span className="block text-xs uppercase tracking-[0.25em] text-muted-foreground font-semibold mb-1">
+          <span className="block text-xs uppercase tracking-[0.25em] text-muted-foreground font-semibold mb-1 print:text-neutral-600">
             HỆ THỐNG HOÁ ĐƠN ĐIỆN TỬ HỢP CHUẨN
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground print:text-black">
             HÓA ĐƠN GIÁ TRỊ GIA TĂNG
           </h1>
-          <p className="text-xs uppercase tracking-wider text-muted-foreground mt-0.5">
+          <p className="text-xs uppercase tracking-wider text-muted-foreground mt-0.5 print:text-neutral-600">
             (VAT INVOICE - ĐIỆN TỬ)
           </p>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground print:text-neutral-700">
             <span>
               Ngày lập:{" "}
-              <strong className="text-foreground">{order.purchaseDate}</strong>
+              <time
+                dateTime={order.purchaseDateIso}
+                className="font-semibold text-foreground print:text-black"
+              >
+                {order.purchaseDate}
+              </time>
             </span>
             <span>•</span>
             <span>
               Mã định danh đơn:{" "}
-              <strong className="font-mono text-foreground font-semibold">
+              <strong className="font-mono font-semibold text-foreground print:text-black">
                 #{order.orderNumber}
               </strong>
             </span>
           </div>
 
-          <div className="mt-3 inline-flex items-center gap-1.5 border border-border bg-muted/40 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
-            <CheckCircle2 className="size-3.5 text-foreground" />
+          <div className="mt-3 inline-flex items-center gap-1.5 border border-border bg-muted/40 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-foreground print:border-neutral-400 print:bg-neutral-100 print:text-black">
+            <CheckCircle2 className="size-3.5 text-emerald-600 print:text-black" />
             <span>
               {order.status === "completed"
                 ? "ĐÃ THANH TOÁN TOÀN PHẦN (PAID)"
@@ -140,22 +173,22 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
         </div>
 
         {/* Khối thông tin 2 bên: Bên Bán & Bên Mua */}
-        <div className="grid grid-cols-1 gap-6 border border-border bg-muted/20 p-5 md:grid-cols-2 text-xs">
+        <div className="grid grid-cols-1 gap-6 border border-border bg-muted/20 p-4 sm:p-5 md:grid-cols-2 text-xs print:border-neutral-300 print:bg-neutral-50">
           {/* Bên bán */}
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-foreground" />
-              <h2 className="font-bold uppercase tracking-wider text-muted-foreground text-[11px]">
+              <span className="size-1.5 rounded-full bg-foreground print:bg-black" />
+              <h2 className="font-bold uppercase tracking-wider text-muted-foreground text-[11px] print:text-neutral-600">
                 Đơn vị phát hành & Bán hàng (Seller)
               </h2>
             </div>
-            <p className="font-bold text-foreground text-sm">
+            <p className="font-bold text-foreground text-sm print:text-black">
               CÔNG TY CỔ PHẦN TICKETLUXE VIỆT NAM
             </p>
-            <div className="space-y-1 text-muted-foreground">
+            <div className="space-y-1 text-muted-foreground print:text-neutral-700">
               <p>
                 Mã số thuế:{" "}
-                <span className="font-mono font-semibold text-foreground">
+                <span className="font-mono font-semibold text-foreground print:text-black">
                   0312345678
                 </span>
               </p>
@@ -166,7 +199,7 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
               <p>Điện thoại: 1800 8899 • Email: billing@ticketluxe.vn</p>
               <p>
                 Tài khoản:{" "}
-                <span className="font-mono text-foreground">
+                <span className="font-mono text-foreground print:text-black">
                   1903 8888 688688 — Techcombank
                 </span>
               </p>
@@ -176,25 +209,25 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
           {/* Bên mua */}
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-foreground" />
-              <h2 className="font-bold uppercase tracking-wider text-muted-foreground text-[11px]">
+              <span className="size-1.5 rounded-full bg-foreground print:bg-black" />
+              <h2 className="font-bold uppercase tracking-wider text-muted-foreground text-[11px] print:text-neutral-600">
                 Khách hàng & Đơn vị mua (Buyer)
               </h2>
             </div>
-            <p className="font-bold text-foreground text-sm">
+            <p className="font-bold text-foreground text-sm print:text-black">
               {order.billingCustomer.company || order.billingCustomer.name}
             </p>
-            <div className="space-y-1 text-muted-foreground">
+            <div className="space-y-1 text-muted-foreground print:text-neutral-700">
               <p>
                 Người mua hàng:{" "}
-                <span className="font-medium text-foreground">
+                <span className="font-medium text-foreground print:text-black">
                   {order.billingCustomer.name}
                 </span>
               </p>
               {order.billingCustomer.taxId && (
                 <p>
                   Mã số thuế:{" "}
-                  <span className="font-mono font-semibold text-foreground">
+                  <span className="font-mono font-semibold text-foreground print:text-black">
                     {order.billingCustomer.taxId}
                   </span>
                 </p>
@@ -202,13 +235,13 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
               <p>Địa chỉ: {order.billingCustomer.address || "Việt Nam"}</p>
               <p>
                 Hình thức thanh toán:{" "}
-                <span className="text-foreground font-medium">
+                <span className="font-medium text-foreground print:text-black">
                   {order.paymentMethod}
                 </span>
               </p>
               <p>
                 Email nhận HĐ:{" "}
-                <span className="text-foreground">
+                <span className="text-foreground print:text-black">
                   {order.billingCustomer.email}
                 </span>
               </p>
@@ -216,53 +249,70 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
           </div>
         </div>
 
-        {/* Bảng chi tiết dịch vụ & Hạng vé (Khắc phục lỗi tràn ngang) */}
-        <div className="py-6 overflow-x-auto">
-          <Table>
+        {/* Bảng chi tiết dịch vụ & Hạng vé (Có min-width chống vỡ bảng trên mobile) */}
+        <div className="py-6">
+          <Table className="min-w-135">
             <TableHeader>
-              <TableRow className="hover:bg-transparent bg-muted/40">
-                <TableHead className="w-12 text-center text-xs">STT</TableHead>
-                <TableHead className="text-xs whitespace-normal">
+              <TableRow className="bg-muted/40 hover:bg-muted/40 print:bg-neutral-100">
+                <TableHead className="w-12 text-center text-xs print:text-black">
+                  STT
+                </TableHead>
+                <TableHead className="text-xs print:text-black">
                   Tên dịch vụ, hàng hóa & Quyền lợi
                 </TableHead>
-                <TableHead className="w-14 text-center text-xs">ĐVT</TableHead>
-                <TableHead className="w-14 text-center text-xs">SL</TableHead>
-                <TableHead className="w-28 text-right text-xs">
+                <TableHead className="w-14 text-center text-xs print:text-black">
+                  ĐVT
+                </TableHead>
+                <TableHead className="w-14 text-center text-xs print:text-black">
+                  SL
+                </TableHead>
+                <TableHead className="w-28 text-right text-xs print:text-black">
                   Đơn giá
                 </TableHead>
-                <TableHead className="w-32 text-right text-xs">
+                <TableHead className="w-32 text-right text-xs print:text-black">
                   Thành tiền
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {order.items.map((item, idx) => (
-                <TableRow key={idx}>
-                  <TableCell className="text-center font-mono text-xs text-muted-foreground">
+                <TableRow key={idx} className="print:border-neutral-300">
+                  <TableCell className="text-center font-mono text-xs text-muted-foreground print:text-neutral-700">
                     0{idx + 1}
                   </TableCell>
-                  <TableCell className="text-xs whitespace-normal">
-                    <p className="font-semibold text-foreground">
+                  <TableCell className="text-xs">
+                    <p className="font-semibold text-foreground print:text-black">
                       Vé tham dự: {order.eventTitle}
                     </p>
-                    <p className="text-muted-foreground text-[11px] mt-0.5">
+                    <p className="mt-0.5 text-[11px] text-muted-foreground print:text-neutral-600">
                       Hạng vé:{" "}
-                      <span className="font-medium text-foreground">
+                      <span className="font-medium text-foreground print:text-black">
                         {item.tierName}
                       </span>{" "}
-                      • {order.venue}, suất diễn 20:00 14.10.2026
+                      • {order.venue}
                     </p>
+                    <p className="text-[11px] text-muted-foreground print:text-neutral-600">
+                      Thời gian diễn ra:{" "}
+                      <span className="font-medium text-foreground print:text-black">
+                        {order.eventDate}
+                      </span>
+                    </p>
+                    {order.privilegeNote && (
+                      <p className="mt-1 text-[11px] italic text-muted-foreground print:text-neutral-700">
+                        * Ghi chú quyền lợi: {order.privilegeNote}
+                      </p>
+                    )}
                   </TableCell>
-                  <TableCell className="text-center text-xs text-muted-foreground">
+                  <TableCell className="text-center text-xs text-muted-foreground print:text-neutral-700">
                     Vé
                   </TableCell>
-                  <TableCell className="text-center font-mono text-xs font-semibold text-foreground">
+                  <TableCell className="text-center font-mono text-xs font-semibold text-foreground print:text-black">
                     {item.quantity}
                   </TableCell>
-                  <TableCell className="text-right font-mono text-xs text-muted-foreground">
+                  <TableCell className="text-right font-mono text-xs text-muted-foreground print:text-neutral-700">
                     {item.unitPrice}
                   </TableCell>
-                  <TableCell className="text-right font-mono text-xs font-bold text-foreground">
+                  <TableCell className="text-right font-mono text-xs font-bold text-foreground print:text-black">
                     {item.amount}
                   </TableCell>
                 </TableRow>
@@ -272,14 +322,14 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
         </div>
 
         {/* Căn cứ pháp lý & Bảng tổng kết số tiền */}
-        <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 lg:grid-cols-12 text-xs">
+        <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 lg:grid-cols-12 text-xs print:border-neutral-300">
           {/* Căn cứ pháp lý */}
           <div className="space-y-3 lg:col-span-7">
-            <div className="border border-border bg-muted/20 p-3.5 space-y-1.5">
-              <span className="font-bold uppercase tracking-wider text-foreground text-[11px]">
+            <div className="border border-border bg-muted/20 p-3.5 space-y-1.5 print:border-neutral-300 print:bg-neutral-50">
+              <span className="font-bold uppercase tracking-wider text-foreground text-[11px] print:text-black">
                 Căn cứ pháp lý & Chính sách thuế áp dụng
               </span>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed print:text-neutral-700">
                 Áp dụng thuế suất GTGT 8% căn cứ theo Nghị quyết số
                 110/2023/QH15 và Nghị định số 94/2023/NĐ-CP của Chính phủ về
                 chính sách giảm thuế giá trị gia tăng đối với nhóm hoạt động văn
@@ -287,59 +337,61 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
               </p>
             </div>
 
-            <div className="border border-border bg-muted/10 p-3.5">
-              <span className="text-muted-foreground block mb-0.5">
+            <div className="border border-border bg-muted/10 p-3.5 print:border-neutral-300 print:bg-neutral-50">
+              <span className="text-muted-foreground block mb-0.5 print:text-neutral-600">
                 Số tiền viết bằng chữ:
               </span>
-              <p className="font-semibold italic text-foreground text-sm">
+              <p className="font-semibold italic text-foreground text-sm print:text-black">
                 “{order.inWords}”
               </p>
             </div>
           </div>
 
           {/* Bảng tính tổng tiền */}
-          <div className="border border-border bg-muted/30 p-4 space-y-2.5 lg:col-span-5">
-            <div className="flex justify-between text-muted-foreground">
+          <div className="border border-border bg-muted/30 p-4 space-y-2.5 lg:col-span-5 print:border-neutral-300 print:bg-neutral-50">
+            <div className="flex justify-between text-muted-foreground print:text-neutral-700">
               <span>Cộng tiền dịch vụ:</span>
-              <span className="font-mono font-medium text-foreground">
+              <span className="font-mono font-medium text-foreground print:text-black">
                 {order.subtotal}
               </span>
             </div>
-            <div className="flex justify-between text-muted-foreground">
+            <div className="flex justify-between text-muted-foreground print:text-neutral-700">
               <span>Thuế suất GTGT (8%):</span>
-              <span className="font-mono font-medium text-foreground">
+              <span className="font-mono font-medium text-foreground print:text-black">
                 {order.vatAmount}
               </span>
             </div>
-            <div className="flex justify-between text-muted-foreground">
+            <div className="flex justify-between text-muted-foreground print:text-neutral-700">
               <span>Phí dịch vụ thanh toán:</span>
-              <span className="font-mono font-medium text-foreground">0 ₫</span>
+              <span className="font-mono font-medium text-foreground print:text-black">
+                0 ₫
+              </span>
             </div>
-            <Separator className="my-2" />
-            <div className="flex justify-between text-base font-bold text-foreground">
+            <Separator className="my-2 print:border-neutral-300" />
+            <div className="flex justify-between text-base font-bold text-foreground print:text-black">
               <span>Tổng thanh toán:</span>
-              <span className="text-foreground">{order.totalAmount}</span>
+              <span>{order.totalAmount}</span>
             </div>
           </div>
         </div>
 
         {/* Khung Chữ ký số điện tử (Digital Signature Verification) */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border border-border bg-muted/20 p-4 text-xs">
+        <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-border bg-muted/20 p-4 text-xs print:border-neutral-300 print:bg-neutral-50">
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-none bg-foreground text-background">
+            <div className="flex size-9 items-center justify-center rounded-none bg-foreground text-background print:bg-black print:text-white">
               <ShieldCheck className="size-5" />
             </div>
             <div>
-              <p className="font-bold text-foreground">
+              <p className="font-bold text-foreground print:text-black">
                 Ký bởi: CÔNG TY CỔ PHẦN TICKETLUXE VIỆT NAM
               </p>
-              <p className="text-muted-foreground text-[11px]">
+              <p className="text-muted-foreground text-[11px] print:text-neutral-600">
                 Ngày ký: {order.purchaseDate} • Chứng thư số hợp lệ (TicketLuxe
                 CA)
               </p>
             </div>
           </div>
-          <span className="font-mono text-[11px] text-muted-foreground">
+          <span className="font-mono text-[11px] text-muted-foreground print:text-neutral-600">
             Hóa đơn điện tử có giá trị pháp lý theo Luật Giao dịch điện tử.
           </span>
         </div>
