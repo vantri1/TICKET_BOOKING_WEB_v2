@@ -116,8 +116,8 @@ export function OrdersSection() {
 
         <div className="hidden h-5 w-px bg-border/60 sm:block" />
 
-        <div className="flex items-center px-2 sm:w-48">
-          <Filter className="mr-1 size-3.5 shrink-0 text-muted-foreground sm:hidden md:block" />
+        <div className="flex items-center px-3 sm:w-48">
+          <Filter className="size-4 shrink-0 text-muted-foreground" />
           <Select
             value={statusFilter}
             onValueChange={(val) => setStatusFilter(val || "all")}
