@@ -8,6 +8,7 @@ export interface AuthUser {
   email: string;
   avatar?: string;
   phone?: string;
+  address?: string;
 }
 
 function subscribe(callback: () => void) {

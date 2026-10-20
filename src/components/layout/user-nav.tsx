@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { User, Ticket, Settings, LogOut } from "lucide-react";
+import { Ticket, Settings, LogOut } from "lucide-react";
 import { useAuthUser } from "@/hooks/use-auth-user";
 import { buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -81,13 +81,12 @@ export function UserNav() {
             <Ticket className="size-4 mr-2" />
             <span>Vé của tôi</span>
           </DropdownMenuItem>
-          <DropdownMenuItem render={<Link href="/profile" />}>
-            <User className="size-4 mr-2" />
-            <span>Hồ sơ cá nhân</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem render={<Link href="/settings" />}>
+          <DropdownMenuItem
+            className={"hidden md:flex"}
+            render={<Link href="/settings" />}
+          >
             <Settings className="size-4 mr-2" />
-            <span>Cài đặt</span>
+            <span>Cài đặt tài khoản</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
