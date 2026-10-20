@@ -81,7 +81,10 @@ export function UserNav() {
             <Ticket className="size-4 mr-2" />
             <span>Vé của tôi</span>
           </DropdownMenuItem>
-          <DropdownMenuItem render={<Link href="/settings" />}>
+          <DropdownMenuItem
+            className={"hidden md:flex"}
+            render={<Link href="/settings" />}
+          >
             <Settings className="size-4 mr-2" />
             <span>Cài đặt tài khoản</span>
           </DropdownMenuItem>
