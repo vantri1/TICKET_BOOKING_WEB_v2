@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   QrCode,
+  Shield,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -375,25 +376,98 @@ export function InvoiceDetailView({ order }: InvoiceDetailViewProps) {
           </div>
         </div>
 
-        {/* Khung Chữ ký số điện tử (Digital Signature Verification) */}
-        <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-border bg-muted/20 p-4 text-xs print:border-neutral-300 print:bg-neutral-50">
-          <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-none bg-foreground text-background print:bg-black print:text-white">
-              <ShieldCheck className="size-5" />
+        {/* 4. Khối Chữ ký số & Xác thực pháp lý 2 bên (Buyer & Seller) */}
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 text-xs">
+          {/* Người mua hàng (Buyer) */}
+          <div className="flex flex-col justify-between border border-border bg-muted/20 p-4 sm:p-5 print:border-neutral-300 print:bg-neutral-50">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="font-bold uppercase tracking-wider text-muted-foreground text-[11px] print:text-neutral-700">
+                  NGƯỜI MUA HÀNG (BUYER)
+                </span>
+                <ShieldCheck className="size-4 text-emerald-600 print:text-black" />
+              </div>
+              <p className="text-muted-foreground leading-relaxed print:text-neutral-700">
+                {order.paymentMethod.toLowerCase().includes("thẻ") ||
+                order.paymentMethod.toLowerCase().includes("visa")
+                  ? "Đã ký xác nhận giao dịch qua giao thức 3D-Secure One-Time Authentication (OTP)."
+                  : order.paymentMethod.toLowerCase().includes("vnpay") ||
+                      order.paymentMethod.toLowerCase().includes("qr")
+                    ? "Đã xác thực giao dịch qua Cổng VNPAY-QR (Smart OTP & Sinh trắc học App Ngân hàng)."
+                    : "Đã ký xác nhận giao dịch qua cổng thanh toán bảo mật đa lớp."}
+              </p>
             </div>
-            <div>
-              <p className="font-bold text-foreground print:text-black">
-                Ký bởi: CÔNG TY CỔ PHẦN TICKETLUXE VIỆT NAM
+            <div className="mt-4 pt-3 border-t border-border/60 print:border-neutral-300">
+              <p className="font-bold text-foreground text-sm print:text-black">
+                {order.billingCustomer.name}
               </p>
               <p className="text-muted-foreground text-[11px] print:text-neutral-600">
-                Ngày ký: {order.purchaseDate} • Chứng thư số hợp lệ (TicketLuxe
-                CA)
+                Khách hàng định danh VIP Elite
               </p>
             </div>
           </div>
-          <span className="font-mono text-[11px] text-muted-foreground print:text-neutral-600">
-            Hóa đơn điện tử có giá trị pháp lý theo Luật Giao dịch điện tử.
-          </span>
+
+          {/* Người bán hàng (Seller) */}
+          <div className="flex flex-col justify-between border border-border bg-muted/20 p-4 sm:p-5 print:border-neutral-300 print:bg-neutral-50">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="font-bold uppercase tracking-wider text-muted-foreground text-[11px] print:text-neutral-700">
+                  NGƯỜI BÁN HÀNG (SELLER)
+                </span>
+                <Shield className="size-4 text-primary print:text-black" />
+              </div>
+              <p className="text-muted-foreground print:text-neutral-700">
+                Ký điện tử bởi:{" "}
+                <strong className="font-bold text-foreground print:text-black">
+                  CÔNG TY CỔ PHẦN TICKETLUXE VIỆT NAM
+                </strong>
+              </p>
+              <div className="space-y-0.5 text-[11px] text-muted-foreground print:text-neutral-700">
+                <p>Tổ chức chứng thực chữ ký số: Viettel-CA</p>
+                <p className="font-mono">
+                  Hash: SHA256/8f9b...18374aae (Hợp lệ)
+                </p>
+                <p>Thời gian ký: {order.purchaseDate} +07:00</p>
+              </div>
+            </div>
+            <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 print:text-black">
+              <span className="size-1.5 rounded-full bg-emerald-600 print:bg-black" />
+              <span>CHỨNG CHỈ SỐ HỢP CHUẨN TỔNG CỤC THUẾ</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 5. Cổng Tra cứu Hóa đơn Điện tử (QR Code & Portal Verification) */}
+        <div className="mt-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-border bg-muted/20 p-4 sm:p-5 text-xs print:border-neutral-300 print:bg-neutral-50">
+          <div className="flex items-center gap-3.5">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-none border border-border bg-background p-2 print:border-neutral-400 print:bg-white">
+              <QrCode className="size-full text-foreground print:text-black" />
+            </div>
+            <div>
+              <h3 className="font-bold uppercase tracking-wider text-foreground text-[11px] print:text-black">
+                CỔNG TRA CỨU HÓA ĐƠN ĐIỆN TỬ
+              </h3>
+              <p className="mt-1 text-muted-foreground print:text-neutral-700">
+                Quét mã QR hoặc truy cập{" "}
+                <span className="font-semibold text-foreground underline underline-offset-2 print:text-black">
+                  portal.ticketluxe.vn/tracuu
+                </span>{" "}
+                với Mã tra cứu:{" "}
+                <span className="font-mono font-bold text-primary print:text-black">
+                  {order.lookupCode}
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div className="text-left md:text-right text-[11px] text-muted-foreground shrink-0 print:text-neutral-600">
+            <p className="font-medium text-foreground print:text-black">
+              TicketLuxe Security Protocol v4.2
+            </p>
+            <p className="mt-0.5">
+              Bản in chuyển đổi hợp lệ • {order.purchaseDate.split("—")[0]}
+            </p>
+          </div>
         </div>
       </article>
     </div>
