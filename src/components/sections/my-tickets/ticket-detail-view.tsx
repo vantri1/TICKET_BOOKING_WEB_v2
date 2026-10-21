@@ -16,12 +16,17 @@ import {
   ArrowLeft,
   Printer,
   ShieldCheck,
+  ShieldAlert,
+  Shirt,
+  Clock,
+  PhoneCall,
 } from "lucide-react";
 import { cn } from "cn";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { TicketItem } from "@/data/tickets";
+import { Separator } from "@base-ui/react";
 
 interface TicketDetailViewProps {
   ticket: TicketItem;
@@ -130,7 +135,7 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
         <div className="p-5 sm:p-6 space-y-6">
           {/* Bộ chọn chế độ xuất trình vé khi mua nhiều vé (Ẩn khi in) */}
           {totalSubTickets > 1 && (
-            <div className="rounded-xl border border-border bg-muted/30 p-3 print:hidden">
+            <div className="pb-3 print:hidden">
               <p className="text-xs font-medium text-muted-foreground mb-2 flex items-center gap-1.5">
                 <Users className="size-3.5 text-primary" />
                 Chế độ xuất trình vé tại cổng:
@@ -161,8 +166,10 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
             </div>
           )}
 
+          <Separator className="border-t border-dashed border-border/70 bg-transparent" />
+
           {/* Khung Mã QR lớn phục vụ quét tại cổng */}
-          <div className="flex flex-col items-center rounded-xl border border-border bg-muted/10 p-6 sm:p-8 text-center">
+          <div className="flex flex-col items-center py-2 text-center">
             {/* Box chứa QR nền trắng tương phản cao */}
             <div className="rounded-2xl bg-white p-4 border border-border/40">
               <svg
@@ -229,7 +236,6 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
                 <rect x="82" y="86" width="8" height="8" />
               </svg>
             </div>
-
             {/* Mã vé & Chỉ dẫn */}
             <div className="mt-4 space-y-1">
               <span className="font-mono text-lg font-black tracking-widest text-foreground">
@@ -246,8 +252,10 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
             </div>
           </div>
 
+          <Separator className="border-t border-dashed border-border/70 bg-transparent" />
+
           {/* ═══ BẢNG THÔNG TIN CHI TIẾT ĐỒNG BỘ 100% ═══ */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-border bg-card p-4 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             {/* Ô 1: Người tham dự */}
             <div>
               <span className="text-xs text-muted-foreground flex items-center gap-1.5">
@@ -334,6 +342,91 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
             </div>
           </div>
         </div>
+      </div>
+      {/* 3. Quy Định & Hướng Dẫn Vào Cửa (House Rules) */}
+      <div className="rounded-2xl border border-border/80 bg-card p-5 sm:p-6 space-y-4">
+        <h2 className="font-bold uppercase tracking-wider text-xs text-foreground flex items-center gap-2">
+          <span>Quy định & Hướng dẫn vào cửa</span>
+        </h2>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-muted-foreground">
+          <li className="flex items-start gap-3">
+            <div className="size-8 rounded-lg bg-muted flex items-center justify-center shrink-0 mt-0.5 border border-border/40 text-primary">
+              <Shirt className="size-4" />
+            </div>
+            <div>
+              <p className="font-semibold text-foreground">
+                Trang phục (Dress Code)
+              </p>
+              <p className="mt-0.5 leading-relaxed">
+                Trang phục lịch sự, trang trọng (Formal / Smart Casual). Không
+                đi dép lê hoặc mặc quần ngắn.
+              </p>
+            </div>
+          </li>
+          <li className="flex items-start gap-3">
+            <div className="size-8 rounded-lg bg-muted flex items-center justify-center shrink-0 mt-0.5 border border-border/40 text-primary">
+              <Clock className="size-4" />
+            </div>
+            <div>
+              <p className="font-semibold text-foreground">Thời gian có mặt</p>
+              <p className="mt-0.5 leading-relaxed">
+                Vui lòng có mặt trước giờ biểu diễn tối thiểu 30 phút. Cổng khán
+                phòng sẽ đóng chính xác khi chương trình bắt đầu.
+              </p>
+            </div>
+          </li>
+          <li className="flex items-start gap-3">
+            <div className="size-8 rounded-lg bg-muted flex items-center justify-center shrink-0 mt-0.5 border border-border/40 text-primary">
+              <ShieldCheck className="size-4" />
+            </div>
+            <div>
+              <p className="font-semibold text-foreground">
+                Xác thực danh tính & Check-in
+              </p>
+              <p className="mt-0.5 leading-relaxed">
+                Xuất trình mã QR trên màn hình điện thoại hoặc bản in. Mang theo
+                CCCD nếu ban tổ chức yêu cầu đối soát danh tính.
+              </p>
+            </div>
+          </li>
+          <li className="flex items-start gap-3">
+            <div className="size-8 rounded-lg bg-muted flex items-center justify-center shrink-0 mt-0.5 border border-border/40 text-primary">
+              <Sparkles className="size-4" />
+            </div>
+            <div>
+              <p className="font-semibold text-foreground">
+                Quy chế an ninh sự kiện
+              </p>
+              <p className="mt-0.5 leading-relaxed">
+                Nghiêm cấm mang vũ khí, chất cháy nổ và thiết bị ghi hình chuyên
+                nghiệp vào khán phòng biểu diễn.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      {/* 4. Khối Hỗ Trợ Khẩn Cấp Tại Sự Kiện */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl border border-border bg-muted/20 text-xs">
+        <div className="flex items-center gap-3">
+          <div className="size-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 text-primary">
+            <PhoneCall className="size-4" />
+          </div>
+          <div>
+            <p className="font-bold text-foreground">Cần hỗ trợ tại sự kiện?</p>
+            <p className="text-muted-foreground">
+              Đội ngũ kỹ thuật & soát vé TicketLuxe luôn túc trực 24/7
+            </p>
+          </div>
+        </div>
+        <a
+          href="tel:18008899"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            "text-xs font-semibold shrink-0",
+          )}
+        >
+          Hotline: 1800 8899
+        </a>
       </div>
     </div>
   );

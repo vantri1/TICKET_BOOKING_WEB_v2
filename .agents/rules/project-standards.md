@@ -104,3 +104,17 @@ description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Book
    - Luôn duy trì `suppressHydrationWarning` trên cả 2 thẻ `<html>` và `<body>` trong `src/app/layout.tsx` để chặn các cảnh báo rác do Extension của người dùng (ColorZilla, Grammarly, Google Translate...) tự ý tiêm DOM attributes.
 3. **Quy trình nghiệm thu (Quality Gate):**
    - Luôn chạy `npm run lint` sau mỗi section, đảm bảo mã thoát `0` (Zero errors, Zero warnings) trước khi chuyển sang tính năng mới.
+
+---
+
+## VI. TIÊU CHUẨN COMMENT & CODE HYGIENE (ENTERPRISE-GRADE CODEBASE)
+
+1. **Tuyệt đối cấm Dead Code (No Commented-out Code):**
+   - Nghiêm cấm để lại các đoạn code cũ bị comment vô hiệu hóa (`{/* <div ...> */}` hoặc `// const x = ...`) trong mã nguồn sản phẩm. Mọi lịch sử và phiên bản đã được Git quản lý. Nếu không dùng thì xóa sạch hoàn toàn.
+2. **Nguyên tắc "Why, not What" (Bản chất nghiệp vụ thay vì diễn giải việc hiển nhiên):**
+   - Tuyệt đối không viết comment tầm thường (trivial comments) mô tả lại những gì tên hàm hay cú pháp code đã thể hiện rõ ràng (ví dụ: `// Nút bấm`, `// Lấy id`, `// Hiển thị ảnh`).
+   - Chỉ comment khi cần giải thích lý do xử lý logic phức tạp, quyết định kiến trúc, xử lý ngoại lệ, workaround cho bug của thư viện hoặc ràng buộc nghiệp vụ đặc thù (Business Constraints).
+3. **Chuẩn hóa phân định cấu trúc (Structural Sectioning):**
+   - Chỉ dùng comment ngắn gọn, chuyên nghiệp để phân chia các khối layout hoặc phân đoạn logic lớn cấp cao (ví dụ: `{/* 1. Header & Status */}`, `{/* 2. Order Breakdown */}`), không lạm dụng comment vụn vặt từng dòng.
+4. **Chuẩn mực JSDoc / TSDoc cho Utility & Custom Hooks:**
+   - Các hàm tính toán tài chính, helper logic hoặc custom hooks bắt buộc dùng cú pháp TSDoc chuẩn mực: giải thích mục đích, `@param`, `@returns` và các edge cases cần lưu ý.

@@ -47,37 +47,32 @@ export function MyTicketsHeader({
         </p>
       </div>
 
-      {/* ═══ UNIFIED COMMAND CAPSULE (Đồng bộ với trang Khám phá sự kiện) ═══ */}
-      <div className="flex w-full flex-col gap-1 rounded-2xl border border-border bg-card/50 p-1.5 backdrop-blur-md transition-all focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10 sm:w-auto sm:flex-row sm:items-center sm:rounded-full sm:p-1">
-        {/* Phân đoạn 1: Ô tìm kiếm không viền */}
-        <div className="relative flex flex-1 items-center px-3 sm:w-64 md:w-72">
+      {/* Unified Command Capsule: Luôn chung 1 hàng */}
+      <div className="flex w-full items-center rounded-full border border-border bg-card/50 p-1 backdrop-blur-md transition-all focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10 sm:w-auto">
+        <div className="relative flex flex-1 min-w-0 items-center px-2.5 sm:w-64 md:w-72">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <Input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Tìm theo tên sự kiện, mã đơn..."
-            className="h-8 border-0 bg-transparent pl-2 text-xs shadow-none focus-visible:ring-0 dark:bg-transparent"
+            placeholder="Tìm sự kiện, mã đơn..."
+            className="h-8 border-0 bg-transparent pl-2 text-xs focus-visible:ring-0 dark:bg-transparent"
           />
         </div>
 
-        {/* Vạch ngăn cách thanh mảnh */}
-        <div className="hidden h-5 w-px bg-border/60 sm:block" />
+        <div className="h-5 w-px shrink-0 bg-border/60" />
 
-        {/* Phân đoạn 2: Dropdown Select trạng thái không viền */}
-        <div className="flex items-center px-2 sm:w-44">
-          <Filter className="size-3.5 shrink-0 text-muted-foreground mr-1 sm:hidden md:block" />
+        <div className="flex shrink-0 items-center px-1.5 w-28 sm:w-44">
+          <Filter className="size-3.5 shrink-0 text-muted-foreground mr-1 hidden md:block" />
           <Select
             value={statusFilter}
             onValueChange={(val) => onStatusFilterChange(val)}
           >
-            <SelectTrigger className="h-8 w-full border-0 bg-transparent text-xs shadow-none focus-visible:ring-0 dark:bg-transparent">
-              <SelectValue placeholder="Trạng thái vé" />
+            <SelectTrigger className="h-8 w-full border-0 bg-transparent px-1.5 text-xs focus-visible:ring-0 dark:bg-transparent">
+              <SelectValue placeholder="Trạng thái" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">
-                Tất cả vé ({totalTicketsCount})
-              </SelectItem>
+              <SelectItem value="all">Tất cả ({totalTicketsCount})</SelectItem>
               <SelectItem value="upcoming">
                 Sắp diễn ra ({upcomingCount})
               </SelectItem>
