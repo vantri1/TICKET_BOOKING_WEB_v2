@@ -11,9 +11,6 @@ import {
   Ticket,
   ReceiptText,
   QrCode,
-  Sparkles,
-  Receipt,
-  Wallet,
   Clock,
 } from "lucide-react";
 import { mockOrders, type OrderStatus } from "@/data/user-profile";
@@ -34,14 +31,14 @@ function renderOrderStatus(status: OrderStatus) {
     case "completed":
       return (
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-0.5 text-xs font-medium text-foreground">
-          <span className="size-1.5 rounded-full bg-foreground/80" />
+          <span className="size-1.5 rounded-full bg-emerald-500" />
           Hoàn tất
         </span>
       );
     case "processing":
       return (
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-muted-foreground/60 animate-pulse" />
+          <span className="size-1.5 rounded-full bg-amber-500 animate-pulse" />
           Đang xử lý
         </span>
       );
@@ -95,113 +92,64 @@ export function OrdersSection() {
 
   return (
     <div className="space-y-6">
-      {/* 1. Header Trang */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          Đơn hàng & Hóa đơn
-        </h1>
-        <p className="mt-1 text-xs text-muted-foreground md:text-sm">
-          Theo dõi trạng thái thanh toán theo thời gian thực và quản lý hóa đơn
-          tài chính VAT điện tử.
-        </p>
-      </div>
-
-      {/* 2. 3 Thẻ thống kê nhanh (Không đổ bóng) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
-          <div>
-            <p className="text-xs font-medium text-muted-foreground">
-              Tổng đơn hàng
-            </p>
-            <p className="mt-1 text-2xl font-bold tracking-tight text-foreground">
-              0{mockOrders.length}
-            </p>
-            <p className="mt-1 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-foreground" />
-              100% hợp lệ trên hệ thống
-            </p>
-          </div>
-          <div className="flex size-10 items-center justify-center rounded-full bg-muted text-foreground">
-            <Receipt className="size-5" />
-          </div>
+      {/* 1. Header & Unified Command Capsule */}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+            Đơn hàng & Hóa đơn
+          </h1>
+          <p className="text-xs text-muted-foreground md:text-sm">
+            Tra cứu lịch sử thanh toán, quản lý hóa đơn tài chính VAT điện tử.
+          </p>
         </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
-          <div>
-            <p className="text-xs font-medium text-muted-foreground">
-              Chi tiêu tích lũy
-            </p>
-            <p className="mt-1 text-2xl font-bold tracking-tight text-foreground">
-              4.644.000 ₫
-            </p>
-            <p className="mt-1 text-[11px] text-muted-foreground">
-              Hạng thành viên Tinh Hoa
-            </p>
+        {/* Command Capsule: Chung 1 hàng trên cả Mobile & PC */}
+        <div className="flex w-full items-center rounded-full border border-border bg-card/50 p-1 backdrop-blur-md transition-all focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10 sm:w-auto">
+          {/* Ô tìm kiếm co giãn linh hoạt */}
+          <div className="relative flex flex-1 min-w-0 items-center px-2.5 sm:w-64 md:w-72">
+            <Search className="size-4 shrink-0 text-muted-foreground" />
+            <Input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Tìm mã đơn, sự kiện..."
+              className="h-8 border-0 bg-transparent pl-2 text-xs focus-visible:ring-0 dark:bg-transparent"
+            />
           </div>
-          <div className="flex size-10 items-center justify-center rounded-full bg-muted text-foreground">
-            <Wallet className="size-5" />
-          </div>
-        </div>
 
-        <div className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
-          <div>
-            <p className="text-xs font-medium text-muted-foreground">
-              Đơn hàng gần nhất
-            </p>
-            <p className="mt-1 text-sm font-bold text-foreground">
-              Hôm nay, 14:30
-            </p>
-            <div className="mt-1.5">{renderOrderStatus("completed")}</div>
-          </div>
-          <div className="flex size-10 items-center justify-center rounded-full bg-muted text-foreground">
-            <Clock className="size-5" />
+          {/* Vạch ngăn cách */}
+          <div className="h-5 w-px shrink-0 bg-border/60" />
+
+          {/* Dropdown Lọc trạng thái */}
+          <div className="flex shrink-0 items-center px-1.5 w-28 sm:w-44">
+            <Filter className="size-3.5 shrink-0 text-muted-foreground mr-1 hidden md:block" />
+            <Select
+              value={statusFilter}
+              onValueChange={(val) => setStatusFilter(val || "all")}
+            >
+              <SelectTrigger className="h-8 w-full border-0 bg-transparent px-1.5 text-xs focus-visible:ring-0 dark:bg-transparent">
+                <SelectValue placeholder="Trạng thái" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">
+                  Tất cả ({mockOrders.length})
+                </SelectItem>
+                <SelectItem value="completed">
+                  Thành công ({completedCount})
+                </SelectItem>
+                <SelectItem value="processing">
+                  Đang xử lý ({processingCount})
+                </SelectItem>
+                <SelectItem value="refunded">
+                  Đã hoàn tiền ({refundedCount})
+                </SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </div>
 
-      {/* 3. Unified Command Capsule */}
-      <div className="flex w-full flex-col gap-1 rounded-2xl border border-border bg-card/50 p-1.5 backdrop-blur-md transition-all focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10 sm:flex-row sm:items-center sm:rounded-full sm:p-1">
-        <div className="relative flex flex-1 items-center px-3">
-          <Search className="size-4 shrink-0 text-muted-foreground" />
-          <Input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm theo mã đơn (#ORD-...), sự kiện, hạng vé..."
-            className="h-8 border-0 bg-transparent pl-2 text-xs shadow-none focus-visible:ring-0 dark:bg-transparent"
-          />
-        </div>
-
-        <div className="hidden h-5 w-px bg-border/60 sm:block" />
-
-        <div className="flex items-center px-2 sm:w-48">
-          <Filter className="mr-1 size-3.5 shrink-0 text-muted-foreground sm:hidden md:block" />
-          <Select
-            value={statusFilter}
-            onValueChange={(val) => setStatusFilter(val || "all")}
-          >
-            <SelectTrigger className="h-8 w-full border-0 bg-transparent text-xs shadow-none focus-visible:ring-0 dark:bg-transparent">
-              <SelectValue placeholder="Trạng thái" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">
-                Tất cả đơn ({mockOrders.length})
-              </SelectItem>
-              <SelectItem value="completed">
-                Thành công ({completedCount})
-              </SelectItem>
-              <SelectItem value="processing">
-                Đang xử lý ({processingCount})
-              </SelectItem>
-              <SelectItem value="refunded">
-                Đã hoàn tiền ({refundedCount})
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-
-      {/* 4. Danh sách Thẻ Đơn hàng (Cấu trúc flex 3 khối chuẩn TicketCard) */}
+      {/* 3. Danh sách Thẻ Đơn hàng (Card Layout) */}
       <h2 className="sr-only">Danh sách đơn hàng</h2>
       {filteredOrders.length === 0 ? (
         <div className="flex h-40 flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/40 p-6 text-center">
@@ -222,105 +170,96 @@ export function OrdersSection() {
               <article
                 key={order.id}
                 className={cn(
-                  "overflow-hidden rounded-xl border border-border/80 bg-card transition-colors hover:border-border",
+                  "overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-border/80",
                   isCancelled && "opacity-80",
                 )}
               >
-                {/* 1. Dải Header trên cùng vắt ngang toàn bộ thẻ (Như ảnh bạn gửi) */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 bg-muted/30 px-5 py-3">
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                    <div className="flex items-center gap-1.5 text-xs">
-                      <span className="font-semibold uppercase text-muted-foreground text-[11px] tracking-wider">
-                        Mã đơn:
-                      </span>
-                      <span className="font-mono font-bold text-foreground">
-                        #{order.orderNumber}
-                      </span>
-                    </div>
-                    <span className="text-muted-foreground/40 hidden sm:inline">
-                      •
+                {/* Dải thông tin giao dịch trên đầu thẻ */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 bg-muted/30 px-4 py-2.5 sm:px-5">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+                    <span className="font-mono font-bold text-foreground">
+                      #{order.orderNumber}
                     </span>
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <CalendarDays className="size-3.5 text-muted-foreground shrink-0" />
-                      <time dateTime={order.purchaseDateIso}>
-                        {order.purchaseDate}
-                      </time>
-                    </div>
                   </div>
                   <div>{renderOrderStatus(order.status)}</div>
                 </div>
 
-                {/* 2. Thân thẻ bên dưới dải Header (Đồng bộ cấu trúc Ticket Card) */}
+                {/* Thân thẻ: Chia 3 phần Thumbnail - Chi tiết - Thanh toán & Thao tác */}
                 <div className="flex flex-col lg:flex-row">
-                  {/* Cột 1: Thumbnail ảnh tràn sát mép trái */}
-                  <div className="relative h-44 sm:h-48 lg:h-auto lg:w-60 shrink-0 overflow-hidden bg-muted">
+                  {/* Thumbnail ảnh sự kiện */}
+                  <div className="relative h-32 sm:h-40 lg:h-auto lg:w-56 shrink-0 overflow-hidden bg-muted">
                     <Image
                       src={order.eventImage}
                       alt={order.eventTitle}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 240px"
+                      sizes="(max-width: 1024px) 100vw, 224px"
                       className="object-cover transition-transform duration-500 hover:scale-105"
                     />
                     <div className="absolute top-3 left-3 z-10">
                       <Badge
                         variant="secondary"
-                        className="border rounded-xs border-border/40 bg-background/80 text-[10px] font-bold uppercase backdrop-blur-md text-foreground"
+                        className="rounded-xs border border-border/40 bg-background/80 text-[10px] font-bold backdrop-blur-md"
                       >
                         {order.category}
                       </Badge>
                     </div>
                   </div>
 
-                  {/* Cột 2: Cột thông tin sự kiện ở giữa */}
+                  {/* Thông tin sự kiện tinh gọn */}
                   <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-                    <div className="space-y-2.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
-                        {order.category}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-bold uppercase leading-snug tracking-tight text-foreground line-clamp-2 hover:text-primary transition-colors">
+                    <div className="space-y-2">
+                      <h3 className="text-base sm:text-lg font-bold text-foreground line-clamp-1 hover:text-primary transition-colors">
                         <Link href={`/invoices/${order.id}`}>
                           {order.eventTitle}
                         </Link>
                       </h3>
 
-                      <div className="mt-2 space-y-1.5 text-xs text-muted-foreground">
+                      <div className="space-y-1.5 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-1.5 text-xs">
+                          <Clock className="size-3.5 shrink-0 text-primary" />
+                          <span className="text-muted-foreground">
+                            Đặt ngày:
+                          </span>
+                          <time
+                            className="font-semibold text-foreground"
+                            dateTime={order.purchaseDateIso}
+                          >
+                            {order.purchaseDate}
+                          </time>
+                        </div>
+
+                        <div className="flex items-center gap-1.5 text-xs">
+                          <CalendarDays className="size-3.5 shrink-0 text-primary" />
+                          <span className="text-muted-foreground">
+                            Suất diễn:
+                          </span>
+                          <span className="font-semibold text-foreground">
+                            {order.eventDate}
+                          </span>
+                        </div>
+
                         {/* Địa điểm tổ chức */}
-                        <div className="flex items-start gap-1.5">
-                          <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary" />
+                        <div className="flex items-center gap-1.5">
+                          <MapPin className="size-3.5 shrink-0 text-primary" />
                           <span className="line-clamp-1">{order.venue}</span>
                         </div>
-                        {/* Thời gian diễn ra sự kiện */}
-                        <div className="flex items-center gap-1.5 font-medium text-foreground">
-                          <CalendarDays className="size-3.5 shrink-0 text-primary" />
-                          <span>{order.eventDate}</span>
-                        </div>
-                        {/* Vị trí & Hạng vé */}
-                        <div className="flex items-start gap-1.5">
-                          <Ticket className="mt-0.5 size-3.5 shrink-0 text-primary" />
-                          <span>
-                            Vị trí:{" "}
+
+                        {/* Tóm tắt hạng vé & số lượng */}
+                        <div className="flex items-center gap-1.5">
+                          <Ticket className="size-3.5 shrink-0 text-primary" />
+                          <span className="line-clamp-1">
                             <strong className="font-semibold text-foreground">
-                              {order.items
-                                .map((i) => `${i.quantity} × ${i.tierName}`)
-                                .join(", ")}
+                              {order.totalQuantity} vé
                             </strong>
+                            {" • "}
+                            {order.items.map((i) => i.tierName).join(", ")}
                           </span>
                         </div>
                       </div>
                     </div>
-
-                    {/* Dải đặc quyền VIP nếu có */}
-                    {order.privilegeNote && (
-                      <div className="mt-3 flex items-center gap-2 rounded-lg bg-muted/40 p-2.5 text-xs text-muted-foreground border border-border/50">
-                        <Sparkles className="size-3.5 shrink-0 text-primary" />
-                        <span className="line-clamp-1">
-                          {order.privilegeNote}
-                        </span>
-                      </div>
-                    )}
                   </div>
 
-                  {/* Cột 3: Vách ngăn và cột Thao tác bên phải (Chuẩn ticket-card) */}
+                  {/* Cột Thanh toán & Nút thao tác */}
                   <div className="flex flex-row lg:flex-col justify-between lg:justify-center items-center lg:items-end gap-3 border-t lg:border-t-0 lg:border-l border-border/60 bg-muted/10 p-4 sm:p-5 lg:w-56 shrink-0">
                     <div className="text-left lg:text-right">
                       <span className="block text-[11px] text-muted-foreground">
@@ -329,21 +268,21 @@ export function OrdersSection() {
                       <div className="text-base sm:text-lg font-bold text-foreground">
                         {order.totalAmount}
                       </div>
-                      <span className="hidden lg:block text-[10px] text-muted-foreground">
-                        Đã gồm VAT 8% • {order.paymentMethod}
+                      <span className="block text-[11px] text-muted-foreground">
+                        {order.paymentMethod}
                       </span>
                     </div>
 
-                    <div className="flex flex-col gap-2 w-full max-w-50 lg:max-w-none">
+                    <div className="flex flex-col gap-2 w-full max-w-44 lg:max-w-none">
                       <Link
                         href={`/invoices/${order.id}`}
                         className={cn(
                           buttonVariants({ variant: "default", size: "sm" }),
-                          "w-full justify-center gap-1.5 text-xs font-semibold",
+                          "w-full gap-1.5",
                         )}
                       >
                         <ReceiptText className="size-3.5" />
-                        <span>Xem hóa đơn VAT</span>
+                        <span>Hóa đơn VAT</span>
                       </Link>
 
                       {order.status === "completed" && (
@@ -351,11 +290,11 @@ export function OrdersSection() {
                           href="/my-tickets"
                           className={cn(
                             buttonVariants({ variant: "outline", size: "sm" }),
-                            "w-full justify-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground",
+                            "w-full gap-1.5",
                           )}
                         >
                           <QrCode className="size-3.5" />
-                          <span>Mã vé QR</span>
+                          <span>Xem vé QR</span>
                         </Link>
                       )}
                     </div>

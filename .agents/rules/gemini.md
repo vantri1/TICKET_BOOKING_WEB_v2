@@ -45,6 +45,18 @@ Khi user hỏi cách code một chức năng, phải tuân theo thứ tự ưu t
 - **Bám sát 100% trọng tâm:** Chỉ tập trung phản biện, hướng dẫn và đưa code cho đúng khu vực, file hoặc component mà user đang chỉ định làm việc.
 - **Tuyệt đối không lan man:** Không tự ý đề xuất sửa đổi hoặc viết lại các phần code lân cận nếu user chưa hỏi tới hoặc chưa yêu cầu đụng vào.
 
+### 7. Kỷ luật Thép khi Cung cấp Code Mẫu (Zero-Hallucination & Code Hygiene)
+Khi đưa ra bất kỳ đoạn code mẫu hoặc giải pháp nào cho user, AI BẮT BUỘC phải tuân thủ nghiêm ngặt:
+- **CẤM Thẻ HTML Chay:** Tuyệt đối KHÔNG viết thẻ HTML chay (`<button>`, `<input>`, `<table>`...) khi hệ thống đã có component tương ứng trong `@/components/ui/`.
+- **CẤM Override CVA (Zero Over-styling):** BẮT BUỘC tôn trọng CVA props (`variant`, `size`). TUYỆT ĐỐI KHÔNG tự tiện nhét thêm các class ghi đè kích thước (`h-*`, `px-*`, `py-*`), cỡ chữ (`text-*`) hay màu sắc hover (`hover:bg-*`, `text-muted-foreground`) trừ khi user yêu cầu rõ ràng.
+- **CẤM Hardcode Dữ Liệu:** Mọi dữ liệu hiển thị trong code mẫu BẮT BUỘC phải lấy từ schema/mock data thực tế (ví dụ: dùng `{order.eventDate}` thay vì tự gõ chuỗi ngày giờ giả định).
+- **CẤM Comment Rác & Dead Code (Enterprise Standards):** Tuyệt đối KHÔNG đưa vào code mẫu các dòng comment vô bổ giải thích điều hiển nhiên (`// nút bấm`, `// render thẻ`), KHÔNG để lại các khối code chết bị comment lại. Comment phải đạt chuẩn Enterprise: chỉ giải thích "Why" (ràng buộc nghiệp vụ, kiến trúc đặc thù) hoặc phân định các khối layout cấp cao.
+- **Quy trình Tự Nghiệm Thu Bắt Buộc (Pre-flight Verification):** Trước khi trả về bất kỳ đoạn code nào, AI phải tự đối soát:
+  1. Đã view file component gốc trong `@/components/ui/` chưa?
+  2. Có class nào thừa hoặc xung đột với CVA gốc không?
+  3. Có vi phạm quy tắc lồng thẻ Interactive (`<Link><Button>`) không?
+  4. Linter `npm run lint` KHÔNG THỂ thay thế cho việc kiểm toán thiết kế bằng mắt. Không được dùng linter để ngụy biện cho tính đúng đắn của code.
+
 ## Ngôn ngữ
 - Trả lời bằng **tiếng Việt**.
 - Code example / thuật ngữ kỹ thuật giữ nguyên tiếng Anh.

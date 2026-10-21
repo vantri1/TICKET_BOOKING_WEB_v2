@@ -26,7 +26,7 @@ export function TicketCard({ ticket }: TicketCardProps) {
       )}
     >
       {/* 1. Thumbnail sự kiện sạch sẽ */}
-      <div className="relative h-44 sm:h-48 lg:h-auto lg:w-60 shrink-0 overflow-hidden bg-muted">
+      <div className="relative h-32 sm:h-40 lg:h-auto lg:w-60 shrink-0 overflow-hidden bg-muted">
         <Image
           src={ticket.eventImage}
           alt={ticket.eventTitle}
@@ -50,18 +50,24 @@ export function TicketCard({ ticket }: TicketCardProps) {
         <div className="space-y-3">
           {/* Tầng trên: Ngày giờ & Mã đơn */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-primary">
+            {/* <div className="flex items-center gap-1.5 text-xs">
               <CalendarDays className="size-4 shrink-0 text-primary" />
-              <time dateTime={ticket.dateIso}>
+              <span className="font-bold text-primary">Suất diễn:</span>
+              <time
+                dateTime={ticket.dateIso}
+                className="font-semibold text-foreground"
+              >
                 {ticket.date} • {ticket.time}
               </time>
-            </div>
+            </div> */}
 
             <div className="flex items-center gap-2 text-xs">
               <span className="font-mono text-muted-foreground">
                 #{ticket.orderId}
               </span>
+            </div>
 
+            <div className="flex items-center gap-2 text-xs">
               {isPast && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground border border-border">
                   Đã kết thúc
@@ -84,6 +90,13 @@ export function TicketCard({ ticket }: TicketCardProps) {
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <MapPin className="size-3.5 text-primary shrink-0" />
               <span className="line-clamp-1">{ticket.venue}</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <CalendarDays className="size-3.5 text-primary shrink-0" />
+              <span className="line-clamp-1">Suất diễn:</span>
+              <time dateTime={ticket.dateIso} className="line-clamp-1">
+                {ticket.date} • {ticket.time}
+              </time>
             </div>
           </div>
         </div>
