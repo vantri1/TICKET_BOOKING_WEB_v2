@@ -50,6 +50,7 @@ Khi đưa ra bất kỳ đoạn code mẫu hoặc giải pháp nào cho user, AI
 - **CẤM Thẻ HTML Chay:** Tuyệt đối KHÔNG viết thẻ HTML chay (`<button>`, `<input>`, `<table>`...) khi hệ thống đã có component tương ứng trong `@/components/ui/`.
 - **CẤM Override CVA (Zero Over-styling):** BẮT BUỘC tôn trọng CVA props (`variant`, `size`). TUYỆT ĐỐI KHÔNG tự tiện nhét thêm các class ghi đè kích thước (`h-*`, `px-*`, `py-*`), cỡ chữ (`text-*`) hay màu sắc hover (`hover:bg-*`, `text-muted-foreground`) trừ khi user yêu cầu rõ ràng.
 - **CẤM Hardcode Dữ Liệu:** Mọi dữ liệu hiển thị trong code mẫu BẮT BUỘC phải lấy từ schema/mock data thực tế (ví dụ: dùng `{order.eventDate}` thay vì tự gõ chuỗi ngày giờ giả định).
+- **CẤM Comment Rác & Dead Code (Enterprise Standards):** Tuyệt đối KHÔNG đưa vào code mẫu các dòng comment vô bổ giải thích điều hiển nhiên (`// nút bấm`, `// render thẻ`), KHÔNG để lại các khối code chết bị comment lại. Comment phải đạt chuẩn Enterprise: chỉ giải thích "Why" (ràng buộc nghiệp vụ, kiến trúc đặc thù) hoặc phân định các khối layout cấp cao.
 - **Quy trình Tự Nghiệm Thu Bắt Buộc (Pre-flight Verification):** Trước khi trả về bất kỳ đoạn code nào, AI phải tự đối soát:
   1. Đã view file component gốc trong `@/components/ui/` chưa?
   2. Có class nào thừa hoặc xung đột với CVA gốc không?
