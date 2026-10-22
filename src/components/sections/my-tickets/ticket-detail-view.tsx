@@ -20,6 +20,8 @@ import {
   Shirt,
   Clock,
   PhoneCall,
+  ArrowUpLeft,
+  ArrowUpRight,
 } from "lucide-react";
 import { cn } from "cn";
 
@@ -58,6 +60,14 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
     window.open(calendarUrl, "_blank", "noopener,noreferrer");
   };
 
+  // Mở Google Maps dẫn đường đến địa điểm sự kiện
+  const handleOpenMap = () => {
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      ticket.venue + ", " + ticket.location,
+    )}`;
+    window.open(mapUrl, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div className="space-y-6">
       {/* 1. Thanh điều hướng trên cùng (Không in khi bấm Print) */}
@@ -82,6 +92,16 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
           >
             <Printer className="size-3.5 mr-1.5" />
             In vé / PDF
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleOpenMap}
+            className="text-xs"
+          >
+            <MapPin className="size-3.5 mr-1.5" />
+            Xem chỉ đường
           </Button>
 
           <Button
@@ -254,8 +274,8 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
 
           <Separator className="border-t border-dashed border-border/70 bg-transparent" />
 
-          {/* ═══ BẢNG THÔNG TIN CHI TIẾT ĐỒNG BỘ 100% ═══ */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          {/* ═══ BẢNG THÔNG TIN CHI TIẾT (3 CỘT CÂN ĐỐI, ĐÃ BỎ GIÁ TIỀN) ═══ */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
             {/* Ô 1: Người tham dự */}
             <div>
               <span className="text-xs text-muted-foreground flex items-center gap-1.5">
@@ -301,19 +321,8 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
               </span>
             </div>
 
-            {/* Ô 4: Chi phí / Giá vé */}
-            <div>
-              <span className="text-xs text-muted-foreground flex items-center gap-1.5">
-                <Receipt className="size-3.5 text-primary" />
-                {isGroupMode ? "Tổng thanh toán" : "Giá vé"}
-              </span>
-              <span className="font-bold text-foreground mt-1 block">
-                {isGroupMode ? ticket.totalPrice : currentSub?.price}
-              </span>
-            </div>
-
-            {/* Ô 5 (Hàng ngang dài): Vị trí chỗ ngồi */}
-            <div className="sm:col-span-2 border-t border-border/50 pt-3">
+            {/* Ô 4 (Hàng ngang dài): Vị trí chỗ ngồi */}
+            <div className="sm:col-span-3 border-t border-border/50 pt-3">
               <span className="text-xs text-muted-foreground flex items-center gap-1.5">
                 <Armchair className="size-3.5 text-primary" />
                 Vị trí chỗ ngồi
@@ -325,87 +334,30 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
               </span>
             </div>
 
-            {/* Ô 6 (Hàng ngang dài): Thời gian & Địa điểm */}
-            <div className="sm:col-span-2 border-t border-border/50 pt-3 space-y-1.5">
+            {/* Ô 5 (Hàng ngang dài): Thời gian & Địa điểm (Kèm link mở Maps) */}
+            <div className="sm:col-span-3 border-t border-border/50 pt-3 space-y-1.5">
               <div className="flex items-center gap-2 text-foreground font-medium">
                 <CalendarDays className="size-4 text-primary shrink-0" />
                 <span>
                   {ticket.date} • {ticket.time}
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <MapPin className="size-4 text-primary shrink-0" />
-                <span>
+              <button
+                type="button"
+                onClick={handleOpenMap}
+                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-left group"
+              >
+                <MapPin className="size-4 text-primary shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="flex items-center gap-1 underline-offset-2 group-hover:underline">
                   {ticket.venue} ({ticket.location})
+                  <ArrowUpRight className="size-4 ml-2" />
                 </span>
-              </div>
+              </button>
             </div>
           </div>
         </div>
       </div>
-      {/* 3. Quy Định & Hướng Dẫn Vào Cửa (House Rules) */}
-      <div className="rounded-2xl border border-border/80 bg-card p-5 sm:p-6 space-y-4">
-        <h2 className="font-bold uppercase tracking-wider text-xs text-foreground flex items-center gap-2">
-          <span>Quy định & Hướng dẫn vào cửa</span>
-        </h2>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-muted-foreground">
-          <li className="flex items-start gap-3">
-            <div className="size-8 rounded-lg bg-muted flex items-center justify-center shrink-0 mt-0.5 border border-border/40 text-primary">
-              <Shirt className="size-4" />
-            </div>
-            <div>
-              <p className="font-semibold text-foreground">
-                Trang phục (Dress Code)
-              </p>
-              <p className="mt-0.5 leading-relaxed">
-                Trang phục lịch sự, trang trọng (Formal / Smart Casual). Không
-                đi dép lê hoặc mặc quần ngắn.
-              </p>
-            </div>
-          </li>
-          <li className="flex items-start gap-3">
-            <div className="size-8 rounded-lg bg-muted flex items-center justify-center shrink-0 mt-0.5 border border-border/40 text-primary">
-              <Clock className="size-4" />
-            </div>
-            <div>
-              <p className="font-semibold text-foreground">Thời gian có mặt</p>
-              <p className="mt-0.5 leading-relaxed">
-                Vui lòng có mặt trước giờ biểu diễn tối thiểu 30 phút. Cổng khán
-                phòng sẽ đóng chính xác khi chương trình bắt đầu.
-              </p>
-            </div>
-          </li>
-          <li className="flex items-start gap-3">
-            <div className="size-8 rounded-lg bg-muted flex items-center justify-center shrink-0 mt-0.5 border border-border/40 text-primary">
-              <ShieldCheck className="size-4" />
-            </div>
-            <div>
-              <p className="font-semibold text-foreground">
-                Xác thực danh tính & Check-in
-              </p>
-              <p className="mt-0.5 leading-relaxed">
-                Xuất trình mã QR trên màn hình điện thoại hoặc bản in. Mang theo
-                CCCD nếu ban tổ chức yêu cầu đối soát danh tính.
-              </p>
-            </div>
-          </li>
-          <li className="flex items-start gap-3">
-            <div className="size-8 rounded-lg bg-muted flex items-center justify-center shrink-0 mt-0.5 border border-border/40 text-primary">
-              <Sparkles className="size-4" />
-            </div>
-            <div>
-              <p className="font-semibold text-foreground">
-                Quy chế an ninh sự kiện
-              </p>
-              <p className="mt-0.5 leading-relaxed">
-                Nghiêm cấm mang vũ khí, chất cháy nổ và thiết bị ghi hình chuyên
-                nghiệp vào khán phòng biểu diễn.
-              </p>
-            </div>
-          </li>
-        </ul>
-      </div>
-      {/* 4. Khối Hỗ Trợ Khẩn Cấp Tại Sự Kiện */}
+      {/* 3. Khối Hỗ Trợ Khẩn Cấp Tại Sự Kiện */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl border border-border bg-muted/20 text-xs">
         <div className="flex items-center gap-3">
           <div className="size-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 text-primary">
