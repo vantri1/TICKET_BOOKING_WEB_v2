@@ -1,9 +1,11 @@
-import { Button } from "../ui/button";
+import { Button, buttonVariants } from "../ui/button";
 import { Logo } from "../shared/logo";
 import { MobileNav } from "./mobile-nav";
 import { DesktopNav } from "./desktop-nav";
 import { Container } from "./container";
 import { UserNav } from "./user-nav";
+import Link from "next/link";
+import { cn } from "cn";
 
 export function SiteHeader() {
   return (
@@ -18,9 +20,15 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-4">
           <UserNav />
-          <Button className="px-3 font-bold text-xs md:text-sm md:px-6">
+          <Link
+            href="/organizations/events"
+            className={cn(
+              buttonVariants(),
+              "px-3 md:px-6 font-bold text-xs md:text-sm",
+            )}
+          >
             Tạo sự kiện
-          </Button>
+          </Link>
         </div>
       </Container>
     </header>

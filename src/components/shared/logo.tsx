@@ -3,12 +3,13 @@ import { cn } from "@/lib/utils";
 
 interface LogoProps {
   className?: string;
+  href?: string;
 }
 
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, href = "/" }: LogoProps) {
   return (
     <Link
-      href="/"
+      href={href}
       className={cn(
         "text-2xl font-bold tracking-tighter text-primary inline-block",
         className,
