@@ -111,7 +111,7 @@ export default function EventsManagementPage() {
       </div>
 
       {/* 2. Bốn thẻ KPI thống kê nhanh (Bỏ size="sm", dùng Card mặc định) */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
+      {/* <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
         <Card>
           <CardContent className="flex items-center justify-between p-4 sm:p-5">
             <div>
@@ -191,7 +191,7 @@ export default function EventsManagementPage() {
             </div>
           </CardContent>
         </Card>
-      </div>
+      </div> */}
 
       {/* 3. Thanh Công Cụ: Tìm kiếm đặt trước, Bộ lọc theo sau */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
