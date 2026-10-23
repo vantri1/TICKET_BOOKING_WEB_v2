@@ -74,12 +74,13 @@ export function OrganizationsSidebar() {
                         className={buttonVariants({
                           variant: active ? "default" : "ghost",
                           size: "icon-lg",
+                          className: "size-12",
                         })}
                         aria-label={item.title}
                       />
                     }
                   >
-                    <Icon className="size-5" />
+                    <Icon className="size-6" />
                   </TooltipTrigger>
                   <TooltipContent side="right">{item.title}</TooltipContent>
                 </Tooltip>
