@@ -1,5 +1,33 @@
 export type EventStatus = "published" | "draft" | "past";
 
+export interface TicketTier {
+  id: string;
+  name: string;
+  type: "free" | "paid";
+  price: number;
+  capacity: number;
+  maxPerOrder: number; // Chống đầu cơ vé
+  description?: string;
+}
+
+export interface EventAmenity {
+  id: string;
+  label: string;
+  enabled: boolean;
+}
+
+export interface EventHighlight {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface RegistrationQuestion {
+  id: string;
+  question: string;
+  required: boolean;
+}
+
 export interface OrganizationEvent {
   id: string;
   title: string;
@@ -7,13 +35,42 @@ export interface OrganizationEvent {
   banner: string;
   category: string;
   startDate: string; // ISO 8601
+  endDate?: string;
   location: string;
   isOnline: boolean;
   status: EventStatus;
+  description?: string;
+  refundPolicy?: "no_refund" | "refund_7_days" | "flexible";
+  supportContact?: string;
+  amenities?: EventAmenity[];
+  highlights?: EventHighlight[];
+  tickets?: TicketTier[];
+  questions?: RegistrationQuestion[];
   totalTickets: number;
   soldTickets: number;
   revenue: number; // VNĐ
 }
+
+export const eventCategories = [
+  "Âm nhạc",
+  "Hội thảo",
+  "Giáo dục",
+  "Thể thao",
+  "Ẩm thực",
+  "Công nghệ",
+  "Nghệ thuật & Sân khấu",
+];
+
+export const defaultAmenitiesPreset: EventAmenity[] = [
+  { id: "vat", label: "Hỗ trợ xuất hóa đơn VAT cho công ty", enabled: true },
+  { id: "parking", label: "Có bãi đỗ xe ô tô & xe máy an toàn", enabled: true },
+  { id: "kids", label: "Miễn phí vé cho trẻ em dưới 6 tuổi", enabled: false },
+  {
+    id: "drinks",
+    label: "Có phục vụ nước uống & Teabreak nhẹ",
+    enabled: false,
+  },
+];
 
 export const mockOrganizationEvents: OrganizationEvent[] = [
   {
@@ -128,4 +185,71 @@ export function getOrganizationEventStats(events: OrganizationEvent[]) {
     totalRevenue,
     salesRate,
   };
+}
+
+// 1. Khởi tạo sự kiện bản nháp (Draft) ở Giai đoạn 1
+export function createEventDraft(data: {
+  title: string;
+  category: string;
+  banner: string;
+  startDate: string;
+  endDate?: string;
+  location: string;
+  isOnline: boolean;
+  description?: string;
+  refundPolicy?: "no_refund" | "refund_7_days" | "flexible";
+  supportContact?: string;
+  amenities?: EventAmenity[];
+  highlights?: EventHighlight[];
+}): OrganizationEvent {
+  const newId = `evt-${Date.now()}`;
+  const slug = data.title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  const newEvent: OrganizationEvent = {
+    ...data,
+    id: newId,
+    slug,
+    status: "draft",
+    totalTickets: 0,
+    soldTickets: 0,
+    revenue: 0,
+    tickets: [],
+    questions: [],
+  };
+
+  mockOrganizationEvents.unshift(newEvent);
+  return newEvent;
+}
+
+// 2. Lấy thông tin sự kiện theo ID
+export function getEventById(id: string): OrganizationEvent | undefined {
+  return mockOrganizationEvents.find((e) => e.id === id);
+}
+
+// 3. Cập nhật vé & câu hỏi khảo sát ở Giai đoạn 2
+export function updateEventTickets(
+  id: string,
+  tickets: TicketTier[],
+  questions?: RegistrationQuestion[],
+) {
+  const event = getEventById(id);
+  if (!event) return;
+
+  event.tickets = tickets;
+  if (questions) event.questions = questions;
+
+  event.totalTickets = tickets.reduce((sum, t) => sum + t.capacity, 0);
+  event.revenue = tickets.reduce((sum, t) => sum + t.price * t.capacity, 0);
+}
+
+// 4. Xuất bản sự kiện chính thức (Publish)
+export function publishEvent(id: string) {
+  const event = getEventById(id);
+  if (!event) return;
+  event.status = "published";
 }
