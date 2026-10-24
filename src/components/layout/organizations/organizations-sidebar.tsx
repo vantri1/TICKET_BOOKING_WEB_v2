@@ -94,7 +94,7 @@ export function OrganizationsSidebar() {
       <nav
         className={cn(
           "fixed bottom-0 inset-x-0 z-40 flex h-16 items-center border-t border-border bg-card/95 backdrop-blur-md px-2 overflow-x-auto scrollbar-none md:hidden transition-transform duration-300",
-          scrollDirection === "down" ? "translate-y-0" : "translate-y-full",
+          // scrollDirection === "down" ? "translate-y-0" : "translate-y-full",
         )}
         aria-label="Menu quản lý tổ chức mobile"
       >

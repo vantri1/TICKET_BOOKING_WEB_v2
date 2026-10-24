@@ -8,7 +8,7 @@ export function useScrollDirection() {
   useEffect(() => {
     let lastScrollY = window.scrollY;
     // Ngưỡng cuộn tối thiểu (pixels) để tránh rung lắc khi cuộn nhẹ
-    const threshold = 10;
+    const threshold = 20;
 
     const updateScrollDirection = () => {
       const scrollY = window.scrollY;

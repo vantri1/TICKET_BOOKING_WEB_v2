@@ -21,6 +21,7 @@ export default function OrganizationsLayout({
       {/* 2. Cột nội dung bên phải (Cách lề trái 16 = 64px để chừa chỗ cho Sidebar) */}
       <div className="flex flex-1 flex-col min-w-0 md:pl-16">
         <OrganizationsHeader />
+        {/* pb-20 cho menu mobile tránh menu sidebar che nội dung*/}
         <main className="flex-1 p-4 pb-20 sm:p-6 md:pb-8 lg:p-8">
           {children}
         </main>
