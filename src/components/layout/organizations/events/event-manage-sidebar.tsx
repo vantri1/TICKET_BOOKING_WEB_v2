@@ -42,6 +42,7 @@ import {
   UsersIcon,
 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { useScrollDirection } from "@/hooks/use-scroll-direction";
 
 interface EventManageSidebarProps {
   eventTitle?: string;
@@ -342,6 +343,7 @@ export function EventManageSidebar({
 }: EventManageSidebarProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const pathname = usePathname();
+  const scrollDirection = useScrollDirection();
   const basePath = eventId
     ? `/organizations/events/${eventId}`
     : "/organizations/events/manage";
@@ -357,7 +359,7 @@ export function EventManageSidebar({
           </SheetTrigger>
           <SheetContent
             side="left"
-            className="w-80 max-w-[85vw] p-4 overflow-y-auto bg-card"
+            className="w-80 max-w-[85vw] p-4 overflow-y-auto no-scrollbar bg-card"
           >
             <SheetTitle className="sr-only">Menu quản lý sự kiện</SheetTitle>
             <EventSidebarNav
@@ -371,9 +373,14 @@ export function EventManageSidebar({
         </Sheet>
       </div>
 
-      {/* B. Desktop Sidebar Cố định (Hiển thị từ md trở lên) */}
+      {/* B. Desktop Sidebar Cố định & Trượt riêng (Hiển thị từ md trở lên) */}
       <aside
-        className="hidden w-72 shrink-0 flex-col border-r border-border/70 bg-card/40 p-4 md:flex min-h-[calc(100vh-4rem)] overflow-y-auto"
+        className={cn(
+          "hidden w-72 shrink-0 flex-col border-r border-border/70 bg-card/40 p-4 md:flex self-start sticky transition-[top,height] duration-300 overflow-y-auto no-scrollbar",
+          scrollDirection === "down"
+            ? "top-0 h-screen"
+            : "top-16 h-[calc(100vh-4rem)]",
+        )}
         aria-label="Điều hướng quản lý sự kiện"
       >
         <EventSidebarNav

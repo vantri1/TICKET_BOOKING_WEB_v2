@@ -90,4 +90,13 @@
       transparent
     );
   }
+
+  /* Ẩn thanh cuộn nhưng vẫn cuộn chuột và cảm ứng mượt mà */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
