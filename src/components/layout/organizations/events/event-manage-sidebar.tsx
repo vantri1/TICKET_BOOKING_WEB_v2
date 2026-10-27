@@ -41,6 +41,7 @@ import {
   UserCheckIcon,
   UsersIcon,
 } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 
 interface EventManageSidebarProps {
   eventTitle?: string;
@@ -176,7 +177,7 @@ function EventSidebarNav({
   return (
     <div className="flex flex-col gap-4">
       {/* 1. Header & Quay lại danh sách sự kiện */}
-      <div className="space-y-3 pb-4 border-b border-border/60">
+      <div className="space-y-2">
         <Link
           href="/organizations/events"
           onClick={onNavigate}
@@ -187,13 +188,17 @@ function EventSidebarNav({
         >
           <ArrowLeftIcon className="mr-2 size-4" /> Tất cả sự kiện
         </Link>
+      </div>
 
+      <Separator />
+
+      <div className="space-y-2">
         <div className="px-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-primary">
             <span className="truncate">
               {eventTitle || "Sự kiện chưa đặt tên"}
             </span>
-            <Badge variant="outline" className="text-xs uppercase py-0 px-1.5">
+            <Badge variant="outline" className="uppercase py-0 px-1.5">
               Nháp
             </Badge>
           </div>
@@ -208,8 +213,10 @@ function EventSidebarNav({
         </div>
       </div>
 
+      <Separator />
+
       {/* 2. Khối STEPS */}
-      <div className="py-2 space-y-2 border-b border-border/60">
+      <div className="py-2 space-y-2">
         <span className="px-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase select-none">
           Các bước thiết lập
         </span>
@@ -231,7 +238,7 @@ function EventSidebarNav({
                 onClick={onNavigate}
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
-                  "h-auto w-full justify-start items-start gap-3 rounded-xl p-2.5 text-left whitespace-normal no-underline hover:no-underline transition-all",
+                  "h-auto w-full justify-start items-start gap-3 rounded-xl p-2.5 text-left whitespace-normal no-underline hover:no-underline",
                   isActive
                     ? "bg-primary/10 border border-primary/20 text-primary font-semibold hover:bg-primary/15"
                     : "border border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground",
@@ -248,15 +255,19 @@ function EventSidebarNav({
                   <div className="text-sm font-medium leading-tight">
                     {step.title}
                   </div>
-                  <div className="text-xs text-muted-foreground mt-0.5">
-                    {step.subtitle}
-                  </div>
+                  {isActive && (
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      {step.subtitle}
+                    </div>
+                  )}
                 </div>
               </Link>
             );
           })}
         </nav>
       </div>
+
+      <Separator />
 
       {/* 3. Khối Menu Quản trị sự kiện */}
       <div className="space-y-1">
@@ -303,7 +314,7 @@ function EventSidebarNav({
                         onClick={onNavigate}
                         className={cn(
                           buttonVariants({ variant: "ghost" }),
-                          "w-full justify-start gap-2.5 h-8 px-2.5 text-sm font-normal no-underline hover:no-underline",
+                          "w-full justify-start gap-2.5 h-8 px-2.5 font-normal no-underline hover:no-underline",
                           isSubActive
                             ? "bg-primary/10 text-primary font-medium hover:bg-primary/15"
                             : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
