@@ -25,8 +25,9 @@ description: Bộ quy chuẩn kỹ thuật và kiến trúc toàn diện cho d�
    - **Hành động nội trang (Submit, Open Modal, Toggle):** Dùng `<Button>`.
    - **Điều hướng chuyển trang (Navigation — đơn giản):** Dùng trực tiếp thẻ `<Link>` và gắn class qua `buttonVariants({ variant, size })`.
    - **Điều hướng có logic phức tạp (Navigation — cần disabled/loading state):** Dùng `<Button render={<Link href="..." />}>` để kế thừa toàn bộ hành vi Button (disabled, focus, aria) lên thẻ Link.
-2. **Quy tắc "Zero HTML Chay" (Strict Shadcn-First Policy):**
+2. **Quy tắc "Zero HTML Chay" & Bảo toàn Thư mục Shadcn UI (`src/components/ui/` là READ-ONLY):**
    - Tuyệt đối KHÔNG viết thẻ HTML native (`<button>`, `<input>`, `<select>`, `<table>`, `<dialog>`) kèm class chắp vá khi hệ thống đã có component trong `@/components/ui/`.
+   - **CẤM sửa mã nguồn gốc trong `src/components/ui/`:** Toàn bộ thư mục này do Shadcn CLI quản lý độc quyền. Mọi quy chuẩn thiết kế (Zero Shadow, Class Hygiene, Tokens) chỉ được áp dụng tại tầng ứng dụng (`src/app/`, `src/components/sections/`, `src/components/layout/`).
    - Nếu cần component mới (Tabs, RadioGroup, Popover...): Cài đặt chính thức bằng Shadcn CLI (`npx shadcn@latest add [component]`).
 3. **Chuẩn mực Class Hygiene & Tôn trọng Defaults (Zero Over-styling):**
    - Tôn trọng props `variant` và `size`. Tuyệt đối không truyền class trùng lặp mà component gốc đã định nghĩa sẵn:
@@ -36,10 +37,10 @@ description: Bộ quy chuẩn kỹ thuật và kiến trúc toàn diện cho d�
 4. **Khi nào dùng `<Card>` vs `<article>`:**
    - **Dùng `<Card>`:** Cho các khối có nền, viền và padding rõ rệt (hộp thống kê, thẻ vé có border, hộp đếm ngược).
    - **Dùng `<article>`:** Cho các khối sự kiện dạng **Image Overlay** (ảnh phủ toàn bộ, chữ đè lên gradient). Tránh việc bọc `<Card>` rồi phải viết class override (`p-0 border-none rounded-2xl`).
-5. **Kỷ luật Bóng đổ (Shadow Hygiene) & Phân biệt `border` vs `ring`:**
+5. **Kỷ luật Tuyệt đối không Bóng đổ (Strict Zero-Shadow Policy) & Phân biệt `border` vs `ring`:**
+   - **Tuyệt đối KHÔNG sử dụng class đổ bóng `shadow-*`** tại tầng ứng dụng (`src/app/`, `src/components/sections/`, `src/components/layout/`).
    - Dùng `border` cho cấu trúc khung tĩnh của layout (`border-border`).
-   - Dùng `ring` cho trạng thái tương tác Focus / Trợ năng bàn phím (`focus-visible:ring-2`).
-   - Không đổ bóng `shadow-*` tùy tiện nếu Design System không yêu cầu.
+   - Dùng `ring` cho trạng thái tương tác Focus / Active / Trợ năng bàn phím (`focus-visible:ring-2`, `ring-1 ring-primary/70`).
 6. **Triệt tiêu Toy Gimmicks & YAGNI:**
    - Không tự sáng tác các hiệu ứng quét laser, thanh đếm lùi giật cục hay hình khối cắt khoét méo mó.
    - Luôn bám sát thiết kế tối giản, thanh lịch của các sản phẩm thực tế lớn (Stripe, Eventbrite, Apple Wallet).
