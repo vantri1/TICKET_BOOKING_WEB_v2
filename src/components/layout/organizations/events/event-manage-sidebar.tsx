@@ -52,19 +52,19 @@ const stepsConfig = [
   {
     href: "/organizations/events/create",
     exact: true,
-    title: "Build event page",
-    subtitle: "Thông tin, thời gian & địa điểm",
+    title: "Thông tin sự kiện",
+    subtitle: "Thông tin cơ bản, thời gian & địa điểm",
   },
   {
     href: "/organizations/events/create/tickets",
     exact: false,
-    title: "Add tickets",
+    title: "Cấu hình vé",
     subtitle: "Hạng vé, giá bán & số lượng",
   },
   {
     href: "/organizations/events/create/publish",
     exact: false,
-    title: "Publish",
+    title: "Xuất bản sự kiện",
     subtitle: "Kiểm tra và xuất bản sự kiện",
   },
 ];
@@ -72,24 +72,24 @@ const stepsConfig = [
 const managementGroups = [
   {
     id: "order-options",
-    title: "Order Options",
+    title: "Tùy chọn đặt vé",
     icon: Settings2Icon,
     items: [
       {
         id: "order-form",
-        label: "Order Form",
+        label: "Biểu mẫu thông tin",
         icon: FileTextIcon,
         path: "order-form",
       },
       {
         id: "order-confirmation",
-        label: "Order Confirmation",
+        label: "Xác nhận đơn hàng",
         icon: MailCheckIcon,
         path: "order-confirmation",
       },
       {
         id: "waitlist",
-        label: "Waitlist Settings",
+        label: "Danh sách chờ",
         icon: ClockIcon,
         path: "waitlist",
       },
@@ -97,24 +97,24 @@ const managementGroups = [
   },
   {
     id: "marketing",
-    title: "Marketing",
+    title: "Tiếp thị & Quảng bá",
     icon: MegaphoneIcon,
     items: [
       {
         id: "promo-codes",
-        label: "Promo Codes",
+        label: "Mã giảm giá",
         icon: TagIcon,
         path: "promo-codes",
       },
       {
         id: "email-campaigns",
-        label: "Email Campaigns",
+        label: "Chiến dịch Email",
         icon: MailIcon,
         path: "email-campaigns",
       },
       {
         id: "tracking-pixels",
-        label: "Tracking Pixels",
+        label: "Mã theo dõi (Pixels)",
         icon: Share2Icon,
         path: "tracking-pixels",
       },
@@ -122,18 +122,18 @@ const managementGroups = [
   },
   {
     id: "manage-attendees",
-    title: "Manage Attendees",
+    title: "Quản lý người tham gia",
     icon: UsersIcon,
     items: [
       {
         id: "attendee-list",
-        label: "Attendee List",
+        label: "Danh sách người tham gia",
         icon: UserCheckIcon,
         path: "attendees",
       },
       {
         id: "checkin",
-        label: "Check-in Operations",
+        label: "Vận hành Check-in",
         icon: QrCodeIcon,
         path: "checkin",
       },
@@ -141,18 +141,18 @@ const managementGroups = [
   },
   {
     id: "reporting",
-    title: "Reporting",
+    title: "Báo cáo & Thống kê",
     icon: BarChart3Icon,
     items: [
       {
         id: "sales-report",
-        label: "Sales Summary",
+        label: "Báo cáo doanh thu",
         icon: TrendingUpIcon,
         path: "reports/sales",
       },
       {
         id: "attendance-report",
-        label: "Attendance Report",
+        label: "Báo cáo điểm danh",
         icon: PieChartIcon,
         path: "reports/attendance",
       },
@@ -202,7 +202,7 @@ function EventSidebarNav({
             onClick={onNavigate}
             className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors no-underline hover:no-underline"
           >
-            <span>Preview your event</span>
+            <span>Xem trước sự kiện</span>
             <ExternalLinkIcon className="size-3.5" />
           </Link>
         </div>
@@ -211,7 +211,7 @@ function EventSidebarNav({
       {/* 2. Khối STEPS */}
       <div className="py-2 space-y-2 border-b border-border/60">
         <span className="px-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase select-none">
-          Steps
+          Các bước thiết lập
         </span>
 
         <nav className="space-y-1" aria-label="Các bước tạo sự kiện">
@@ -272,7 +272,7 @@ function EventSidebarNav({
           )}
         >
           <LayoutDashboardIcon className="size-4 shrink-0" />
-          <span>Dashboard</span>
+          <span>Tổng quan sự kiện</span>
         </Link>
 
         <Accordion multiple className="space-y-0.5">
