@@ -51,22 +51,14 @@
 
 @layer utilities {
   .text-mask-gradient {
-    background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    background-image: linear-gradient(to right, var(--effect-gradient-start) 0%, var(--effect-gradient-end) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .text-mask-video-sim {
-    background: linear-gradient(
-      -45deg,
-      #ee7752,
-      #e73c7e,
-      #23a6d5,
-      #23d5ab,
-      #ff00cc,
-      #3333ff
-    );
+    background: linear-gradient(var(--effect-video-sim));
     background-size: 600% 600%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -97,5 +89,14 @@
       black 90%,
       transparent
     );
+  }
+
+  /* Ẩn thanh cuộn nhưng vẫn cuộn chuột và cảm ứng mượt mà */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

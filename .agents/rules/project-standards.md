@@ -1,120 +1,114 @@
 ---
 trigger: always_on
-description: Bộ quy chuẩn kiến trúc toàn diện cho dự án Ticket Booking Web (Layout, Shadcn/Base-UI, Tailwind v4, SEO/GEO, Performance, Clean Code)
+description: Bộ quy chuẩn kỹ thuật và kiến trúc toàn diện cho dự án Ticket Booking Web (Architecture, Shadcn/Base-UI, Tailwind Tokens, SEO/GEO, 60fps Performance, Clean Code)
 ---
 
-# BỘ QUY CHUẨN KIẾN TRÚC TOÀN DIỆN (TICKET BOOKING WEB)
+# BỘ QUY CHUẨN KIẾN TRÚC & KỸ THUẬT (TICKET BOOKING WEB)
 
 ## I. KIẾN TRÚC BỐ CỤC (LAYOUT ARCHITECTURE)
 
 1. **Mô hình "Section — Container — Grid" (Separation of Concerns):**
-   - **Thẻ `<section className="w-full py-12 md:py-16" aria-labelledby="...">`:**
-     - Quản lý **chiều dọc** (spacing) và **màu nền tràn màn hình (full-bleed 100vw)**.
-     - Tuyệt đối không gắn `max-w-7xl` hay padding ngang trực tiếp vào `<section>`.
-   - **Thẻ `<Container>` (`src/components/layout/container.tsx`):**
-     - Quản lý **chiều ngang và căn giữa lề trang** (`mx-auto w-full max-w-7xl px-4 md:px-8 lg:px-10`).
-     - Dùng kiểu type alias: `type ContainerProps = React.ComponentProps<"div">;` (không dùng empty interface để tránh lỗi ESLint `@typescript-eslint/no-empty-object-type`).
+   - **Thẻ `<section className="w-full py-12 md:py-16" aria-labelledby="...">`:** Quản lý chiều dọc (spacing) và màu nền tràn màn hình (full-bleed 100vw). Tuyệt đối không gắn `max-w-7xl` hay padding ngang trực tiếp vào `<section>`.
+   - **Thẻ `<Container>` (`src/components/layout/container.tsx`):** Quản lý chiều ngang và căn giữa lề trang (`mx-auto w-full max-w-7xl px-4 md:px-8 lg:px-10`).
 2. **Gióng hàng dọc tăm tắp (Vertical Alignment):**
-   - `SiteHeader`, `SiteFooter`, `HeroSection`, `CategoriesSection`, `FeaturedEventsSection`... đều bắt buộc dùng chung `<Container>`.
-   - Giúp Logo, tiêu đề, thẻ vé, lưới danh mục và cột footer thẳng tắp một đường gióng đứng.
+   - `SiteHeader`, `SiteFooter`, `HeroSection`, `CategoriesSection`, `FeaturedEventsSection`... đều bắt buộc dùng chung `<Container>` để logo, tiêu đề và các khối thẳng tắp một trục đứng.
+3. **Phân tách Sub-layout và Nested Layouts:**
+   - Các phân hệ quản trị hoặc wizard nhiều bước (`/organizations`, `/events/create`) dùng Sub-layout lồng nhau để giữ thanh Sidebar / Header cố định, tránh re-render khi chuyển trang con.
 
 ---
 
 ## II. QUY CHUẨN COMPONENT SHADCN UI & BASE UI
 
 1. **Quy tắc Button vs Link (Polymorphism):**
-   - Dự án sử dụng `@base-ui/react/button`, **KHÔNG có thuộc tính `asChild`**.
-   - **Cấm kỵ Interactive Nesting:** Tuyệt đối không bọc `<Link><Button>` hoặc `<Button><Link>` (vi phạm HTML5: Interactive element không được lồng nhau, gây lỗi Hydration Mismatch và nuốt sự kiện click).
-   - **Thực hiện hành động nội trang** (Submit form, mở Dialog, bật tắt): Dùng component `<Button>`.
-   - **Điều hướng chuyển trang (Navigation):** Dùng trực tiếp thẻ `<Link>` và gắn class qua hàm `buttonVariants({ variant, size })`.
-2. **Bảo toàn tỉ lệ và kích thước CTA:**
-   - Khi thiết kế cần nút to bản nổi bật (CTA), kết hợp `buttonVariants` với class kích thước của bạn thông qua `cn()`:
-     `className={cn(buttonVariants({ variant: "secondary" }), "w-full px-6 py-6 font-bold md:w-auto")}`.
-   - Không tự ý ép về `size="lg"` mặc định nếu làm nút bị teo nhỏ và lệch khỏi thiết kế UI ban đầu.
-3. **Khi nào dùng `<Card>` vs `<article>`:**
-   - **Dùng `<Card>`:** Cho các khối có nền, viền và padding rõ rệt (hộp đếm ngược Countdown, hộp thống kê, thẻ vé có border).
+   - Dự án sử dụng `@base-ui/react/button` — hỗ trợ **`render` prop** cho polymorphism (KHÔNG có `asChild`).
+   - **CẤM Interactive Nesting:** Tuyệt đối không bọc `<Link><Button>` hoặc `<Button><Link>` (vi phạm chuẩn HTML5, gây lỗi Hydration Mismatch và nuốt sự kiện click).
+   - **Hành động nội trang (Submit, Open Modal, Toggle):** Dùng `<Button>`.
+   - **Điều hướng chuyển trang (Navigation — đơn giản):** Dùng trực tiếp thẻ `<Link>` và gắn class qua `buttonVariants({ variant, size })`.
+   - **Điều hướng có logic phức tạp (Navigation — cần disabled/loading state):** Dùng `<Button render={<Link href="..." />}>` để kế thừa toàn bộ hành vi Button (disabled, focus, aria) lên thẻ Link.
+2. **Quy tắc "Zero HTML Chay" & Bảo toàn Thư mục Shadcn UI (`src/components/ui/` là READ-ONLY):**
+   - Tuyệt đối KHÔNG viết thẻ HTML native (`<button>`, `<input>`, `<select>`, `<table>`, `<dialog>`) kèm class chắp vá khi hệ thống đã có component trong `@/components/ui/`.
+   - **CẤM sửa mã nguồn gốc trong `src/components/ui/`:** Toàn bộ thư mục này do Shadcn CLI quản lý độc quyền. Mọi quy chuẩn thiết kế (Zero Shadow, Class Hygiene, Tokens) chỉ được áp dụng tại tầng ứng dụng (`src/app/`, `src/components/sections/`, `src/components/layout/`).
+   - Nếu cần component mới (Tabs, RadioGroup, Popover...): Cài đặt chính thức bằng Shadcn CLI (`npx shadcn@latest add [component]`).
+3. **Chuẩn mực Class Hygiene & Tôn trọng Defaults (Zero Over-styling):**
+   - Tôn trọng props `variant` và `size`. Tuyệt đối không truyền class trùng lặp mà component gốc đã định nghĩa sẵn:
+     - Trên `<Button>` (CVA): Không truyền `cursor-pointer`, `inline-flex`, `items-center`, `justify-center`, `rounded-full`, `transition-all`.
+     - Trên `<Input>` (hardcoded): Không truyền `text-sm` (đã có `md:text-sm`), `bg-transparent` (trừ khi cần `dark:bg-transparent` để ghi đè Dark Mode `dark:bg-input/30`).
+     - Trên `<SelectTrigger>` (hardcoded): Không truyền `text-sm`, `items-center`, `justify-between`, `rounded-lg`, `bg-transparent` (trừ khi cần `dark:bg-transparent` để ghi đè Dark Mode `dark:bg-input/30`).
+4. **Khi nào dùng `<Card>` vs `<article>`:**
+   - **Dùng `<Card>`:** Cho các khối có nền, viền và padding rõ rệt (hộp thống kê, thẻ vé có border, hộp đếm ngược).
    - **Dùng `<article>`:** Cho các khối sự kiện dạng **Image Overlay** (ảnh phủ toàn bộ, chữ đè lên gradient). Tránh việc bọc `<Card>` rồi phải viết class override (`p-0 border-none rounded-2xl`).
-4. **Đường nét đứt trên `<Separator>`:**
-   - `<Separator>` vẽ đường kẻ bằng `bg-border h-px`.
-   - Muốn nét đứt (dashed), bắt buộc phải tắt màu nền:
-     `<Separator className="my-3 border-t border-dashed border-border/50 bg-transparent" />`.
-5. **Chuẩn mực Class Hygiene & Chống ô nhiễm CSS (Zero Class Duplication):**
-   - **Tôn trọng CVA Defaults:** Tuyệt đối không truyền các class trùng lặp mà component gốc đã định nghĩa sẵn qua CVA:
-     - Trên `<Button>`: Không truyền `cursor-pointer`, `inline-flex`, `items-center`, `justify-center`, `rounded-full`, `transition-all`.
-     - Trên `<Input>` và `<SelectTrigger>`: Không truyền `text-sm`, `shadow-none`, `bg-transparent` (trừ khi cần tiền tố `dark:bg-transparent` để ghi đè độ đặc hiệu CSS của Dark Mode).
-     - Trên `<SelectContent>`, Popover, Dialog: Để component gốc tự quản lý `bg-popover`, `shadow-md`, `rounded-lg`; không ghi đè class màu sắc ad-hoc.
-   - **Tận dụng Props trước `className`:** Ưu tiên tối đa việc dùng `variant` và `size` (`variant="outline"`, `size="sm"`). Chỉ dùng `className` cho việc định vị bố cục cục bộ (`w-full`, `shrink-0`) hoặc khi bắt buộc phải tước bỏ style trong một khối hợp nhất (như Input không viền trong Unified Capsule).
+5. **Kỷ luật Tuyệt đối không Bóng đổ (Strict Zero-Shadow Policy) & Phân biệt `border` vs `ring`:**
+   - **Tuyệt đối KHÔNG sử dụng class đổ bóng `shadow-*`** tại tầng ứng dụng (`src/app/`, `src/components/sections/`, `src/components/layout/`).
+   - Dùng `border` cho cấu trúc khung tĩnh của layout (`border-border`).
+   - Dùng `ring` cho trạng thái tương tác Focus / Active / Trợ năng bàn phím (`focus-visible:ring-2`, `ring-1 ring-primary/70`).
+6. **Triệt tiêu Toy Gimmicks & YAGNI:**
+   - Không tự sáng tác các hiệu ứng quét laser, thanh đếm lùi giật cục hay hình khối cắt khoét méo mó.
+   - Luôn bám sát thiết kế tối giản, thanh lịch của các sản phẩm thực tế lớn (Stripe, Eventbrite, Apple Wallet).
 
 ---
 
-6. **Nói không với hiệu ứng đồ chơi & Gimmick giả lập (No Toy Gimmicks):**
-   - Tuyệt đối không tự sáng tác các hiệu ứng quét laser (scanline), thanh đếm lùi giật cục hay hình khối cắt khoét méo mó.
-   - Luôn bám sát thiết kế chuẩn mực của các sản phẩm thực tế lớn (Stripe, Eventbrite, Apple Wallet): Tối giản, thanh lịch, minh bạch dữ liệu và tập trung vào trải nghiệm người dùng thực.
-7. **Kỷ luật Bóng đổ (Shadow Hygiene) & Phân biệt `border` vs `ring`:**
-   - **Không đổ bóng tùy tiện:** Tuyệt đối không gắn các class `shadow-*` (`shadow-sm`, `shadow-md`) ad-hoc lên từng phần tử con nếu Design System không yêu cầu.
-   - **Phân biệt rạch ròi `border` và `ring`:**
-     - Dùng `border` cho cấu trúc khung tĩnh của layout.
-     - Dùng `ring` cho trạng thái tương tác Focus / Trợ năng bàn phím (`focus-visible:ring-2`).
-     - Không truyền `ring-1` đè lên component đã có sẵn `border` hoặc ring nội bộ (như `<Card>`) để tránh ô nhiễm CSS và viền bị nhòe.
-8. **Ưu tiên Component Shadcn Tuyệt đối (Strict Shadcn-First Policy):**
-   - Tuyệt đối không tự ý viết các thẻ HTML/CSS chay thủ công để "chữa cháy" (như tự viết `<button role="tab">` thay cho Tabs, hay tự làm popup modal/drawer/radio giả) khi Shadcn UI đã có sẵn component tương ứng trong registry.
-   - Bất cứ khi nào một tính năng cần đến thành phần UI (Tabs, Dialog, RadioGroup, Popover, Dropdown...), phản xạ bắt buộc đầu tiên là hướng dẫn cài đặt ngay component chính thống từ Shadcn CLI (`npx shadcn@latest add [component]`).
+## III. QUY CHUẨN TAILWIND CSS & DARK MODE
+
+1. **Thiết kế dựa trên Design Tokens:**
+   - 100% sử dụng semantic tokens hệ thống: `bg-background`, `bg-card`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `border-border`.
+   - Cấm hardcode các giá trị màu sắc tùy tiện (`#123456`, `bg-blue-500`) mà không thông qua biến theme.
+2. **Ghi đè thuộc tính Dark Mode (CSS Specificity):**
+   - Khi ghi đè component gốc đã có variant `dark:` (như `<Input>` và `<SelectTrigger>` có `dark:bg-input/30`), bắt buộc dùng tiền tố `dark:` để đè: `className="... bg-transparent dark:bg-transparent ..."`.
+3. **Cú pháp Gradient & Kích thước Hiện đại:**
+   - Dùng cú pháp gradient hiện đại `bg-linear-to-*` thay cho cú pháp cũ `bg-gradient-to-*`.
+   - Ưu tiên dùng các token kích thước semantic của theme (`h-125`, `h-150`, `min-w-40`, `min-w-45`) thay vì lạm dụng arbitrary values (`h-[500px]`, `min-w-[180px]`).
+4. **Tách biệt CSS Modules:**
+   - `globals.css`: Chứa Design tokens, theme variables, `@layer base`.
+   - `src/styles/effects.css`: Chứa `@theme inline` (keyframes & animations) và `@layer utilities`.
 
 ---
 
-## III. QUY CHUẨN TAILWIND CSS V4 & DARK MODE
-
-1. **Ghi đè thuộc tính Dark Mode (CSS Specificity):**
-   - Khi ghi đè component gốc đã có variant `dark:` (như `<Input>` và `<SelectTrigger>` có `dark:bg-input/30`), bắt buộc phải dùng tiền tố `dark:` để đè:
-     `className="... bg-transparent dark:bg-transparent ..."`.
-2. **Chuẩn hóa cú pháp Tailwind v4:**
-   - Dùng `bg-linear-to-*` thay thế cho cú pháp cũ `bg-gradient-to-*`.
-   - Ưu tiên dùng các token kích thước có sẵn của v4: `h-125` (500px), `h-150` (600px), `min-w-40` (160px), `min-w-45` (180px) thay vì dùng arbitrary values `h-[500px]`, `min-w-[180px]`.
-3. **Tách biệt CSS Modules:**
-   - `globals.css`: Chứa Design tokens, Shadcn theme variables, `@layer base`.
-   - `src/styles/effects.css`: Chứa `@theme inline` (keyframes & animations `float-hero`, `marquee-left/right`) và `@layer utilities` (`.mask-horizontal`, `.text-mask-*`).
-
----
-
-## IV. TIÊU CHUẨN SEO, GEO & ACCESSIBILITY (LIGHTHOUSE 100/100)
+## IV. TIÊU CHUẨN SEO, GEO (AI SEARCH ENGINES) & ACCESSIBILITY
 
 1. **Cây Tiêu đề (Heading Hierarchy - Không nhảy cóc):**
-   - `<h1>`: Duy nhất 1 thẻ trên toàn trang tại `HeroSection`.
-   - `<h2>`: Tiêu đề chính của từng section (`CategoriesSection`, `FeaturedEventsSection`, `FaqSection`...).
-   - `<h3>`: Tên của các sự kiện / item con bên trong section (cả sự kiện chính lẫn sự kiện phụ đều là `h3`, không nhảy cóc `h4`).
-   - Các chi tiết trang trí / đồ họa (như chữ "ONE WAY" trên vé nổi) dùng thẻ `<p>` hoặc `<div>`, không dùng thẻ `h*`.
-2. **Kích hoạt Landmark WAI-ARIA:**
-   - Mọi `<section>` đều phải có `aria-labelledby="[id-tiêu-đề]"` trỏ tới thẻ tiêu đề (`h1` hoặc `h2`) tương ứng bên trong để trình duyệt nhận diện vai trò `role="region"`.
-   - Mọi nút icon và đường link dạng ảnh đều phải có thuộc tính `aria-label` mô tả rõ ràng hành động.
-3. **Semantic Date & Form:**
-   - Thời gian luôn dùng thẻ `<time dateTime="[ISO-8601]">`.
-   - Form tìm kiếm phải hỗ trợ Progressive Enhancement: có `action="/events" method="GET"`, `<Input name="q">` và `<Select name="city">`.
-4. **Tổ chức Dữ liệu Tĩnh (Data Separation):**
-   - Mọi dữ liệu văn bản, danh sách danh mục, sự kiện nổi bật, logo đối tác đều được tách riêng vào `src/data/home.ts` kèm TypeScript interface chặt chẽ.
+   - `<h1>`: Duy nhất 1 thẻ trên toàn trang.
+   - `<h2>`: Tiêu đề chính của từng section lớn.
+   - `<h3>`: Tên của các sự kiện / card con bên trong section.
+2. **Quy tắc Landmark WAI-ARIA & Duy nhất 1 `<main>`:**
+   - Toàn bộ cây DOM của trang chỉ được phép có **duy nhất 1 thẻ `<main>`** hiển thị.
+   - Tuyệt đối KHÔNG lồng thẻ `<main>` bên trong một thẻ `<main>` khác ở Sub-layout (dùng `role="region"` hoặc thẻ `<div>` thay thế).
+   - Mọi `<section>` đều phải có `aria-labelledby="[id-tiêu-đề]"`.
+   - Mọi nút icon đơn lẻ bắt buộc có `aria-label`.
+3. **GEO (Generative Engine Optimization) & Local Discovery:**
+   - Các trang sự kiện bắt buộc nhúng **JSON-LD Schema.org** chuẩn W3C (`Event`, `Place`, `Offer`, `Organizer`, `PostalAddress` kèm tọa độ `geo: { latitude, longitude }`).
+   - Dữ liệu sự kiện có mật độ ngữ nghĩa cao (Semantic Density), giúp các công cụ tìm kiếm AI (ChatGPT, Perplexity, Gemini, Google AI Overviews) đọc hiểu và trích xuất chuẩn xác lịch trình, địa điểm, trạng thái vé (InStock/SoldOut) và mức giá.
+4. **Semantic Date & Form:**
+   - Thời gian hiển thị sự kiện luôn dùng thẻ `<time dateTime="[ISO-8601]">`.
+   - Form tìm kiếm hỗ trợ Progressive Enhancement: có `action="/events" method="GET"`, `<Input name="q">`.
+5. **Tổ chức Dữ liệu Tách biệt (Data Separation):**
+   - Mọi dữ liệu mẫu, mock events, danh mục được tách riêng vào thư mục `src/data/` kèm TypeScript interface chặt chẽ. CẤM hardcode trực tiếp vào component.
 
 ---
 
-## V. TỐI ƯU HIỆU NĂNG (CORE WEB VITALS) & NEXT.JS RUNTIME
+## V. HIỆU NĂNG ĐỈNH CAO & CORE WEB VITALS (60FPS EXPERIENCE)
 
-1. **Quy tắc vàng về `priority` trên `<Image>`:**
-   - **DUY NHẤT 1 ảnh** trên toàn trang được mang thuộc tính `priority` (chính là ảnh đại diện LCP ở Hero Section).
-   - Tất cả ảnh ở các section bên dưới (Below the fold) bắt buộc để chế độ Lazy Load mặc định của Next.js (không gắn `priority`) để tránh nghẽn băng thông mạng.
-   - Luôn khai báo đầy đủ `fill`, `sizes` và `className="object-cover"`.
-2. **Triệt tiêu lỗi Hydration Mismatch:**
-   - Luôn duy trì `suppressHydrationWarning` trên cả 2 thẻ `<html>` và `<body>` trong `src/app/layout.tsx` để chặn các cảnh báo rác do Extension của người dùng (ColorZilla, Grammarly, Google Translate...) tự ý tiêm DOM attributes.
-3. **Quy trình nghiệm thu (Quality Gate):**
-   - Luôn chạy `npm run lint` sau mỗi section, đảm bảo mã thoát `0` (Zero errors, Zero warnings) trước khi chuyển sang tính năng mới.
+1. **Server-Component-First (RSC Paradigm):**
+   - Mặc định 100% component là Server Components để giảm thiểu Client Bundle Size và tăng tốc TTFB (Time to First Byte).
+   - Chỉ gắn `"use client"` ở component tầng lá (leaf components) thực sự cần xử lý state tương tác hoặc browser APIs.
+2. **INP (Interaction to Next Paint) < 200ms & Zero-Jank Scroll:**
+   - Triệt tiêu hoàn toàn các JavaScript scroll listeners nặng chạy trên Main Thread; ưu tiên bố cục CSS thuần túy (`sticky`, `fixed`, CSS transforms) để đảm bảo cuộn mượt mà 60fps trên thiết bị di động.
+3. **LCP (Largest Contentful Paint) < 2.5s & CLS = 0:**
+   - **DUY NHẤT 1 ảnh** trên toàn trang mang thuộc tính `priority` (ảnh LCP ở Hero Section).
+   - Tất cả ảnh còn lại (Below the fold) để chế độ Lazy Load mặc định, luôn khai báo đầy đủ `fill`, `sizes` và `className="object-cover"`.
+   - Khai báo kích thước hoặc tỷ lệ khung hình cố định (aspect-ratio) cho ảnh/cards để triệt tiêu hoàn toàn hiện tượng giật layout (CLS = 0).
+4. **Triệt tiêu lỗi Hydration Mismatch:**
+   - Luôn duy trì `suppressHydrationWarning` trên cả thẻ `<html>` và `<body>` trong `src/app/layout.tsx`.
+5. **Kích thước File Tinh gọn (Anti-Monolith):**
+   - Khống chế kích thước file dưới 150 - 200 dòng. Các module phức tạp phải phân rã thành component con độc lập trong `@/components/sections/[module]/`.
 
 ---
 
-## VI. TIÊU CHUẨN COMMENT & CODE HYGIENE (ENTERPRISE-GRADE CODEBASE)
+## VI. TIÊU CHUẨN CODE HYGIENE & ENTERPRISE CLEAN CODE
 
-1. **Tuyệt đối cấm Dead Code (No Commented-out Code):**
-   - Nghiêm cấm để lại các đoạn code cũ bị comment vô hiệu hóa (`{/* <div ...> */}` hoặc `// const x = ...`) trong mã nguồn sản phẩm. Mọi lịch sử và phiên bản đã được Git quản lý. Nếu không dùng thì xóa sạch hoàn toàn.
-2. **Nguyên tắc "Why, not What" (Bản chất nghiệp vụ thay vì diễn giải việc hiển nhiên):**
-   - Tuyệt đối không viết comment tầm thường (trivial comments) mô tả lại những gì tên hàm hay cú pháp code đã thể hiện rõ ràng (ví dụ: `// Nút bấm`, `// Lấy id`, `// Hiển thị ảnh`).
-   - Chỉ comment khi cần giải thích lý do xử lý logic phức tạp, quyết định kiến trúc, xử lý ngoại lệ, workaround cho bug của thư viện hoặc ràng buộc nghiệp vụ đặc thù (Business Constraints).
-3. **Chuẩn hóa phân định cấu trúc (Structural Sectioning):**
-   - Chỉ dùng comment ngắn gọn, chuyên nghiệp để phân chia các khối layout hoặc phân đoạn logic lớn cấp cao (ví dụ: `{/* 1. Header & Status */}`, `{/* 2. Order Breakdown */}`), không lạm dụng comment vụn vặt từng dòng.
-4. **Chuẩn mực JSDoc / TSDoc cho Utility & Custom Hooks:**
-   - Các hàm tính toán tài chính, helper logic hoặc custom hooks bắt buộc dùng cú pháp TSDoc chuẩn mực: giải thích mục đích, `@param`, `@returns` và các edge cases cần lưu ý.
+1. **Tuyệt đối cấm Dead Code (Zero Dead Code):**
+   - Nghiêm cấm để lại các đoạn code cũ bị comment vô hiệu hóa (`// const x = ...` hoặc `{/* <div ...> */}`) trong mã nguồn sản phẩm.
+2. **Nguyên tắc Comment "Why, not What":**
+   - Tuyệt đối không viết comment tầm thường mô tả lại cú pháp hiển nhiên.
+   - Chỉ comment để giải thích lý do xử lý logic phức tạp, quyết định kiến trúc, hoặc ràng buộc nghiệp vụ đặc thù.
+3. **Chuẩn hóa TSDoc cho Utilities:**
+   - Các hàm tính toán, helper logic hoặc custom hooks bắt buộc có cú pháp TSDoc: mục đích, `@param`, `@returns`.
