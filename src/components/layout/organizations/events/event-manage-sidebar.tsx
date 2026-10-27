@@ -41,6 +41,8 @@ import {
   UserCheckIcon,
   UsersIcon,
 } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { useScrollDirection } from "@/hooks/use-scroll-direction";
 
 interface EventManageSidebarProps {
   eventTitle?: string;
@@ -52,19 +54,19 @@ const stepsConfig = [
   {
     href: "/organizations/events/create",
     exact: true,
-    title: "Build event page",
-    subtitle: "Thông tin, thời gian & địa điểm",
+    title: "Thông tin sự kiện",
+    subtitle: "Thông tin cơ bản, thời gian & địa điểm",
   },
   {
     href: "/organizations/events/create/tickets",
     exact: false,
-    title: "Add tickets",
+    title: "Cấu hình vé",
     subtitle: "Hạng vé, giá bán & số lượng",
   },
   {
     href: "/organizations/events/create/publish",
     exact: false,
-    title: "Publish",
+    title: "Xuất bản sự kiện",
     subtitle: "Kiểm tra và xuất bản sự kiện",
   },
 ];
@@ -72,24 +74,24 @@ const stepsConfig = [
 const managementGroups = [
   {
     id: "order-options",
-    title: "Order Options",
+    title: "Tùy chọn đặt vé",
     icon: Settings2Icon,
     items: [
       {
         id: "order-form",
-        label: "Order Form",
+        label: "Biểu mẫu thông tin",
         icon: FileTextIcon,
         path: "order-form",
       },
       {
         id: "order-confirmation",
-        label: "Order Confirmation",
+        label: "Xác nhận đơn hàng",
         icon: MailCheckIcon,
         path: "order-confirmation",
       },
       {
         id: "waitlist",
-        label: "Waitlist Settings",
+        label: "Danh sách chờ",
         icon: ClockIcon,
         path: "waitlist",
       },
@@ -97,24 +99,24 @@ const managementGroups = [
   },
   {
     id: "marketing",
-    title: "Marketing",
+    title: "Tiếp thị & Quảng bá",
     icon: MegaphoneIcon,
     items: [
       {
         id: "promo-codes",
-        label: "Promo Codes",
+        label: "Mã giảm giá",
         icon: TagIcon,
         path: "promo-codes",
       },
       {
         id: "email-campaigns",
-        label: "Email Campaigns",
+        label: "Chiến dịch Email",
         icon: MailIcon,
         path: "email-campaigns",
       },
       {
         id: "tracking-pixels",
-        label: "Tracking Pixels",
+        label: "Mã theo dõi (Pixels)",
         icon: Share2Icon,
         path: "tracking-pixels",
       },
@@ -122,18 +124,18 @@ const managementGroups = [
   },
   {
     id: "manage-attendees",
-    title: "Manage Attendees",
+    title: "Quản lý người tham gia",
     icon: UsersIcon,
     items: [
       {
         id: "attendee-list",
-        label: "Attendee List",
+        label: "Danh sách người tham gia",
         icon: UserCheckIcon,
         path: "attendees",
       },
       {
         id: "checkin",
-        label: "Check-in Operations",
+        label: "Vận hành Check-in",
         icon: QrCodeIcon,
         path: "checkin",
       },
@@ -141,18 +143,18 @@ const managementGroups = [
   },
   {
     id: "reporting",
-    title: "Reporting",
+    title: "Báo cáo & Thống kê",
     icon: BarChart3Icon,
     items: [
       {
         id: "sales-report",
-        label: "Sales Summary",
+        label: "Báo cáo doanh thu",
         icon: TrendingUpIcon,
         path: "reports/sales",
       },
       {
         id: "attendance-report",
-        label: "Attendance Report",
+        label: "Báo cáo điểm danh",
         icon: PieChartIcon,
         path: "reports/attendance",
       },
@@ -176,7 +178,7 @@ function EventSidebarNav({
   return (
     <div className="flex flex-col gap-4">
       {/* 1. Header & Quay lại danh sách sự kiện */}
-      <div className="space-y-3 pb-4 border-b border-border/60">
+      <div className="space-y-2">
         <Link
           href="/organizations/events"
           onClick={onNavigate}
@@ -187,13 +189,17 @@ function EventSidebarNav({
         >
           <ArrowLeftIcon className="mr-2 size-4" /> Tất cả sự kiện
         </Link>
+      </div>
 
+      <Separator />
+
+      <div className="space-y-2">
         <div className="px-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-primary">
             <span className="truncate">
               {eventTitle || "Sự kiện chưa đặt tên"}
             </span>
-            <Badge variant="outline" className="text-xs uppercase py-0 px-1.5">
+            <Badge variant="outline" className="uppercase py-0 px-1.5">
               Nháp
             </Badge>
           </div>
@@ -202,16 +208,18 @@ function EventSidebarNav({
             onClick={onNavigate}
             className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors no-underline hover:no-underline"
           >
-            <span>Preview your event</span>
+            <span>Xem trước sự kiện</span>
             <ExternalLinkIcon className="size-3.5" />
           </Link>
         </div>
       </div>
 
+      <Separator />
+
       {/* 2. Khối STEPS */}
-      <div className="py-2 space-y-2 border-b border-border/60">
+      <div className="py-2 space-y-2">
         <span className="px-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase select-none">
-          Steps
+          Các bước thiết lập
         </span>
 
         <nav className="space-y-1" aria-label="Các bước tạo sự kiện">
@@ -231,7 +239,7 @@ function EventSidebarNav({
                 onClick={onNavigate}
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
-                  "h-auto w-full justify-start items-start gap-3 rounded-xl p-2.5 text-left whitespace-normal no-underline hover:no-underline transition-all",
+                  "h-auto w-full justify-start items-start gap-3 rounded-xl p-2.5 text-left whitespace-normal no-underline hover:no-underline",
                   isActive
                     ? "bg-primary/10 border border-primary/20 text-primary font-semibold hover:bg-primary/15"
                     : "border border-transparent text-muted-foreground hover:bg-muted/50 hover:text-foreground",
@@ -248,15 +256,19 @@ function EventSidebarNav({
                   <div className="text-sm font-medium leading-tight">
                     {step.title}
                   </div>
-                  <div className="text-xs text-muted-foreground mt-0.5">
-                    {step.subtitle}
-                  </div>
+                  {isActive && (
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      {step.subtitle}
+                    </div>
+                  )}
                 </div>
               </Link>
             );
           })}
         </nav>
       </div>
+
+      <Separator />
 
       {/* 3. Khối Menu Quản trị sự kiện */}
       <div className="space-y-1">
@@ -272,7 +284,7 @@ function EventSidebarNav({
           )}
         >
           <LayoutDashboardIcon className="size-4 shrink-0" />
-          <span>Dashboard</span>
+          <span>Tổng quan sự kiện</span>
         </Link>
 
         <Accordion multiple className="space-y-0.5">
@@ -303,7 +315,7 @@ function EventSidebarNav({
                         onClick={onNavigate}
                         className={cn(
                           buttonVariants({ variant: "ghost" }),
-                          "w-full justify-start gap-2.5 h-8 px-2.5 text-sm font-normal no-underline hover:no-underline",
+                          "w-full justify-start gap-2.5 h-8 px-2.5 font-normal no-underline hover:no-underline",
                           isSubActive
                             ? "bg-primary/10 text-primary font-medium hover:bg-primary/15"
                             : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
@@ -331,6 +343,7 @@ export function EventManageSidebar({
 }: EventManageSidebarProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const pathname = usePathname();
+  const scrollDirection = useScrollDirection();
   const basePath = eventId
     ? `/organizations/events/${eventId}`
     : "/organizations/events/manage";
@@ -346,7 +359,7 @@ export function EventManageSidebar({
           </SheetTrigger>
           <SheetContent
             side="left"
-            className="w-80 max-w-[85vw] p-4 overflow-y-auto bg-card"
+            className="w-80 max-w-[85vw] p-4 overflow-y-auto no-scrollbar bg-card"
           >
             <SheetTitle className="sr-only">Menu quản lý sự kiện</SheetTitle>
             <EventSidebarNav
@@ -360,9 +373,14 @@ export function EventManageSidebar({
         </Sheet>
       </div>
 
-      {/* B. Desktop Sidebar Cố định (Hiển thị từ md trở lên) */}
+      {/* B. Desktop Sidebar Cố định & Trượt riêng (Hiển thị từ md trở lên) */}
       <aside
-        className="hidden w-72 shrink-0 flex-col border-r border-border/70 bg-card/40 p-4 md:flex min-h-[calc(100vh-4rem)] overflow-y-auto"
+        className={cn(
+          "hidden w-72 shrink-0 flex-col border-r border-border/70 bg-card/40 p-4 md:flex self-start sticky transition-[top,height] duration-300 overflow-y-auto no-scrollbar",
+          scrollDirection === "down"
+            ? "top-0 h-screen"
+            : "top-16 h-[calc(100vh-4rem)]",
+        )}
         aria-label="Điều hướng quản lý sự kiện"
       >
         <EventSidebarNav
