@@ -48,17 +48,8 @@ export default function EventTicketsPage() {
   return (
     <div className="space-y-6">
       {/* 1. Thanh thao tác trên đầu danh sách vé */}
-      <div className="flex items-center justify-between">
-        <div className="space-y-0.5">
-          <h2 className="text-base sm:text-lg font-semibold text-foreground">
-            Danh sách hạng vé ({tickets.length})
-          </h2>
-          <p className="text-xs text-muted-foreground">
-            Kéo thả để thay đổi thứ tự hiển thị của các loại vé trên trang đặt
-            vé.
-          </p>
-        </div>
-
+      <div className="flex items-center justify-end">
+        <h2 className="sr-only">Danh sách hạng vé</h2>
         <Button onClick={() => setIsCreateOpen(true)} className="gap-1.5">
           <Plus />
           <span>Thêm vé</span>

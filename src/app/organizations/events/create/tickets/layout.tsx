@@ -38,13 +38,10 @@ export default function TicketsSubLayout({
   return (
     <div className="space-y-6">
       {/* 1. Sub-Header phân hệ vé */}
-      <div className="space-y-1">
+      <div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
           Cấu hình vé
         </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground">
-          Thiết lập các hạng vé, số lượng phát hành và chính sách mở bán.
-        </p>
       </div>
 
       {/* 2. Sub-navigation Tabs (Phẳng, không shadow, line indicator) */}

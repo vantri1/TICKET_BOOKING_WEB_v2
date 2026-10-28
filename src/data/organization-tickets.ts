@@ -1,5 +1,6 @@
 export type TicketType = "paid" | "free" | "donation";
 export type TicketStatus = "on_sale" | "paused";
+export type TicketVisibility = "visible" | "hidden";
 
 export interface TicketTier {
   id: string;
@@ -9,7 +10,16 @@ export interface TicketTier {
   quantity: number;
   sold: number;
   status: TicketStatus;
+  startDate?: string;
+  startTime?: string;
   endDate?: string;
+  endTime?: string;
+  emailOnSoldOut?: boolean;
+  showSalesEndStatusAtCheckout?: boolean;
+  description?: string;
+  visibility?: TicketVisibility;
+  minQuantityPerOrder?: number;
+  maxQuantityPerOrder?: number;
 }
 
 export const initialTicketTiers: TicketTier[] = [
@@ -21,7 +31,15 @@ export const initialTicketTiers: TicketTier[] = [
     quantity: 100,
     sold: 0,
     status: "on_sale",
-    endDate: "2026-11-20T19:00",
+    startDate: "2026-10-28",
+    startTime: "00:00",
+    endDate: "2026-11-20",
+    endTime: "19:00",
+    emailOnSoldOut: true,
+    showSalesEndStatusAtCheckout: true,
+    visibility: "visible",
+    minQuantityPerOrder: 1,
+    maxQuantityPerOrder: 10,
   },
   {
     id: "ticket-2",
@@ -31,6 +49,14 @@ export const initialTicketTiers: TicketTier[] = [
     quantity: 20,
     sold: 0,
     status: "on_sale",
-    endDate: "2026-11-20T19:00",
+    startDate: "2026-10-28",
+    startTime: "00:00",
+    endDate: "2026-11-20",
+    endTime: "19:00",
+    emailOnSoldOut: true,
+    showSalesEndStatusAtCheckout: true,
+    visibility: "visible",
+    minQuantityPerOrder: 1,
+    maxQuantityPerOrder: 5,
   },
 ];

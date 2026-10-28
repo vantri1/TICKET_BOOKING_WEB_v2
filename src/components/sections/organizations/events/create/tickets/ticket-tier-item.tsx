@@ -22,14 +22,38 @@ export function TicketTierItem({
   onDelete,
 }: TicketTierItemProps) {
   const isFree = ticket.type === "free";
+  const isDonation = ticket.type === "donation";
   const isOnSale = ticket.status === "on_sale";
 
   const formattedPrice = isFree
     ? "Miễn phí"
-    : new Intl.NumberFormat("vi-VN", {
-        style: "currency",
-        currency: "VND",
-      }).format(ticket.price);
+    : isDonation
+      ? "Ủng hộ (Tùy tâm)"
+      : new Intl.NumberFormat("vi-VN", {
+          style: "currency",
+          currency: "VND",
+        }).format(ticket.price);
+
+  // Định dạng thời gian kết thúc bán vé
+  const formatSaleTime = () => {
+    if (!ticket.endDate) return null;
+    let datePart = ticket.endDate;
+    let timePart = ticket.endTime || "";
+
+    if (ticket.endDate.includes("T")) {
+      const [d, t] = ticket.endDate.split("T");
+      datePart = d;
+      if (!timePart) timePart = t.slice(0, 5);
+    }
+
+    const parts = datePart.split("-");
+    const formattedDate =
+      parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : datePart;
+
+    return timePart ? `${timePart}, ${formattedDate}` : formattedDate;
+  };
+
+  const saleTimeText = formatSaleTime();
 
   return (
     <div className="flex items-center gap-3 p-3.5 sm:p-4 rounded-xl bg-card ring-1 ring-foreground/10 hover:ring-primary/40 transition-all select-none">
@@ -49,9 +73,14 @@ export function TicketTierItem({
               Free
             </span>
           )}
+          {isDonation && (
+            <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-primary/10 text-primary">
+              Donation
+            </span>
+          )}
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
           <span
             className={cn(
               "size-2 rounded-full shrink-0",
@@ -61,6 +90,12 @@ export function TicketTierItem({
           <span>{isOnSale ? "Đang mở bán" : "Tạm dừng bán"}</span>
           <span>•</span>
           <span>Đã bán: {ticket.sold}/{ticket.quantity}</span>
+          {saleTimeText && (
+            <>
+              <span>•</span>
+              <span>Hạn bán: {saleTimeText}</span>
+            </>
+          )}
         </div>
       </div>
 

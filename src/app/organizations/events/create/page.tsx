@@ -98,7 +98,7 @@ export default function CreateEventGeneralPage() {
           href="/organizations/events/create/tickets"
           className={buttonVariants()}
         >
-          Lưu & Tiếp tục
+          Tiếp tục
         </Link>
       </div>
     </div>
