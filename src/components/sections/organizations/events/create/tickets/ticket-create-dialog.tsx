@@ -103,7 +103,7 @@ export function TicketCreateDialog({
           <DialogTitle>Thêm vé</DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-5 pt-1">
+        <form onSubmit={handleSubmit} className="space-y-5 pt-1 min-w-0">
           {/* 1. Chọn loại vé: Có phí / Miễn phí / Quyên góp bằng Tabs variant="line" */}
           <div className="space-y-2">
             <Tabs
@@ -113,19 +113,25 @@ export function TicketCreateDialog({
             >
               <TabsList
                 variant="line"
-                className="w-full justify-start border-b border-border/70 rounded-none pb-0 gap-6"
+                className="w-full justify-start border-b border-border/70 rounded-none pb-1 gap-4 sm:gap-6 overflow-x-auto no-scrollbar"
               >
-                <TabsTrigger value="paid" className="pb-2 text-sm font-medium">
-                  Vé có phí (Paid)
+                <TabsTrigger
+                  value="paid"
+                  className="pb-2 text-sm font-medium shrink-0"
+                >
+                  Có phí
                 </TabsTrigger>
-                <TabsTrigger value="free" className="pb-2 text-sm font-medium">
-                  Vé miễn phí (Free)
+                <TabsTrigger
+                  value="free"
+                  className="pb-2 text-sm font-medium shrink-0"
+                >
+                  Miễn phí
                 </TabsTrigger>
                 <TabsTrigger
                   value="donation"
-                  className="pb-2 text-sm font-medium"
+                  className="pb-2 text-sm font-medium shrink-0"
                 >
-                  Ủng hộ (Donation)
+                  Ủng hộ
                 </TabsTrigger>
               </TabsList>
             </Tabs>
