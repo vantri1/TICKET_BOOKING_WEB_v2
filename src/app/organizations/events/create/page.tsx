@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { EventBannerCard } from "@/components/sections/organizations/events/create/event-banner-card";
 import { EventBasicInfoExpandableCard } from "@/components/sections/organizations/events/create/event-basic-info-expandable-card";
 import { EventDateTimeLocationExpandableCard } from "@/components/sections/organizations/events/create/event-datetime-location-expandable-card";
@@ -94,9 +94,12 @@ export default function CreateEventGeneralPage() {
 
       {/* 4. Nút chuyển tiếp (Luồng cuộn trang tự nhiên, không có chân trang giả) */}
       <div className="flex justify-end pt-2">
-        <Button render={<Link href="/organizations/events/create/tickets" />}>
+        <Link
+          href="/organizations/events/create/tickets"
+          className={buttonVariants()}
+        >
           Lưu & Tiếp tục
-        </Button>
+        </Link>
       </div>
     </div>
   );
