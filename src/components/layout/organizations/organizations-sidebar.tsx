@@ -22,7 +22,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { useScrollDirection } from "@/hooks/use-scroll-direction";
 
 interface NavItem {
   title: string;
@@ -44,7 +43,6 @@ const mainNavItems: NavItem[] = [
 
 export function OrganizationsSidebar() {
   const pathname = usePathname();
-  const scrollDirection = useScrollDirection();
   const isItemActive = (href: string) => {
     if (href === "/organizations") {
       return pathname === "/organizations";

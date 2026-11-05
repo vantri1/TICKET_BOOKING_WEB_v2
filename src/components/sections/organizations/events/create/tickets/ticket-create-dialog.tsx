@@ -275,10 +275,11 @@ export function TicketCreateDialog({
 
           {/* 6. Phần cài đặt nâng cao (Advanced settings) */}
           <div className="border-t border-border/70 pt-2">
-            <button
+            <Button
               type="button"
+              variant="ghost"
               onClick={() => setIsAdvancedOpen((prev) => !prev)}
-              className="flex items-center justify-between w-full py-2 text-sm font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
+              className="flex items-center justify-between w-full h-auto p-0 py-2 text-sm font-semibold text-foreground hover:text-primary hover:bg-transparent"
             >
               <span>Cài đặt nâng cao (Advanced settings)</span>
               <ChevronDown
@@ -287,7 +288,7 @@ export function TicketCreateDialog({
                   isAdvancedOpen && "rotate-180",
                 )}
               />
-            </button>
+            </Button>
 
             {isAdvancedOpen && (
               <div className="space-y-4 pt-3 pb-1 animate-in fade-in-50 duration-200">

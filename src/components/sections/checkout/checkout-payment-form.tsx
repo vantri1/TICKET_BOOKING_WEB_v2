@@ -14,6 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
 
 export type PaymentMethod = "vietqr" | "momo" | "card" | "napas";
 
@@ -131,13 +132,13 @@ export function CheckoutPaymentForm({
 
         <div className="mt-6 space-y-4">
           {/* Họ và tên */}
-          <div>
-            <label
+          <div className="space-y-1.5">
+            <Label
               htmlFor="fullName"
-              className="mb-1.5 block text-xs font-semibold text-muted-foreground uppercase"
+              className="text-xs font-semibold text-muted-foreground uppercase"
             >
               Họ và tên <span className="text-destructive">*</span>
-            </label>
+            </Label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -157,13 +158,13 @@ export function CheckoutPaymentForm({
 
           {/* Email và Số điện thoại (Chia 2 cột) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
+            <div className="space-y-1.5">
+              <Label
                 htmlFor="email"
-                className="mb-1.5 block text-xs font-semibold text-muted-foreground uppercase"
+                className="text-xs font-semibold text-muted-foreground uppercase"
               >
                 Địa chỉ Email <span className="text-destructive">*</span>
-              </label>
+              </Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -182,13 +183,13 @@ export function CheckoutPaymentForm({
               )}
             </div>
 
-            <div>
-              <label
+            <div className="space-y-1.5">
+              <Label
                 htmlFor="phone"
-                className="mb-1.5 block text-xs font-semibold text-muted-foreground uppercase"
+                className="text-xs font-semibold text-muted-foreground uppercase"
               >
                 Số điện thoại <span className="text-destructive">*</span>
-              </label>
+              </Label>
               <div className="relative">
                 <Phone className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -228,15 +229,16 @@ export function CheckoutPaymentForm({
             const isSelected = selectedPayment === option.id;
 
             return (
-              <button
+              <Button
                 key={option.id}
                 type="button"
+                variant="outline"
                 aria-pressed={isSelected}
                 onClick={() => onSelectPayment(option.id)}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all outline-none ${
+                className={`w-full justify-between gap-3 rounded-xl p-3.5 h-auto text-left font-normal ${
                   isSelected
-                    ? "border-primary/40 bg-primary/5"
-                    : "border-border bg-muted/20 hover:border-border/80"
+                    ? "border-primary/40 bg-primary/5 hover:bg-primary/5"
+                    : "border-border bg-muted/20 hover:bg-muted/30 hover:border-border/80"
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-3">
@@ -275,7 +277,7 @@ export function CheckoutPaymentForm({
                     <div className="size-1.5 rounded-full bg-primary-foreground" />
                   )}
                 </div>
-              </button>
+              </Button>
             );
           })}
         </div>

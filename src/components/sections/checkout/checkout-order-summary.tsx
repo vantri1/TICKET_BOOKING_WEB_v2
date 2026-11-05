@@ -128,14 +128,16 @@ export function CheckoutOrderSummary({
         {/* 3. Ô nhập mã giảm giá thu gọn (Collapsible Promo) */}
         <div className="mt-4 pt-3">
           {!showPromoInput && appliedDiscount === 0 ? (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setShowPromoInput(true)}
-              className="flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors hover:underline"
+              className="h-auto p-0 text-xs font-semibold text-primary hover:text-primary hover:bg-transparent hover:underline"
             >
-              <Tag className="size-3.5" />
-              <span>Bạn có mã giảm giá?</span>
-            </button>
+              <Tag className="size-3.5 mr-1.5" />
+              Bạn có mã giảm giá?
+            </Button>
           ) : (
             <div className="space-y-2">
               <div className="flex gap-2">
@@ -203,7 +205,7 @@ export function CheckoutOrderSummary({
         <div className="mt-5">
           <Button
             size="lg"
-            className="w-full py-6 text-base font-bold shadow-sm"
+            className="w-full py-6 text-base font-bold"
             disabled={isExpired || isSubmitting}
             onClick={onSubmitPayment}
           >

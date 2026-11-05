@@ -10,25 +10,20 @@ import {
   User,
   Armchair,
   DoorOpen,
-  Receipt,
   Users,
   Sparkles,
   ArrowLeft,
   Printer,
   ShieldCheck,
-  ShieldAlert,
-  Shirt,
-  Clock,
   PhoneCall,
-  ArrowUpLeft,
   ArrowUpRight,
 } from "lucide-react";
 import { cn } from "cn";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 import type { TicketItem } from "@/data/tickets";
-import { Separator } from "@base-ui/react";
 
 interface TicketDetailViewProps {
   ticket: TicketItem;
@@ -145,7 +140,7 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
 
           {/* Tiêu đề nằm nổi trên banner */}
           <div className="absolute bottom-4 left-4 right-4 text-white">
-            <h1 className="text-lg sm:text-xl md:text-2xl font-bold leading-snug drop-shadow-xs">
+            <h1 className="text-lg sm:text-xl md:text-2xl font-bold leading-snug">
               {ticket.eventTitle}
             </h1>
           </div>
@@ -342,17 +337,17 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
                   {ticket.date} • {ticket.time}
                 </span>
               </div>
-              <button
-                type="button"
+              <Button
+                variant="ghost"
                 onClick={handleOpenMap}
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-left group"
+                className="h-auto p-0 text-muted-foreground hover:text-primary hover:bg-transparent justify-start text-left font-normal group"
               >
                 <MapPin className="size-4 text-primary shrink-0 group-hover:scale-110 transition-transform" />
                 <span className="flex items-center gap-1 underline-offset-2 group-hover:underline">
                   {ticket.venue} ({ticket.location})
-                  <ArrowUpRight className="size-4 ml-2" />
+                  <ArrowUpRight className="size-4 ml-1" />
                 </span>
-              </button>
+              </Button>
             </div>
           </div>
         </div>

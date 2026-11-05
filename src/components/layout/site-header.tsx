@@ -1,4 +1,4 @@
-import { Button, buttonVariants } from "../ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Logo } from "../shared/logo";
 import { MobileNav } from "./mobile-nav";
 import { DesktopNav } from "./desktop-nav";
