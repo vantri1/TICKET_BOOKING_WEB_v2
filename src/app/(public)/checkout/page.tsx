@@ -151,6 +151,11 @@ function CheckoutContent() {
       aria-labelledby="checkout-page-title"
     >
       <Container>
+        {/* Tiêu đề chính h1 cho WAI-ARIA Landmark & Heading Hierarchy */}
+        <h1 id="checkout-page-title" className="sr-only">
+          Thanh toán vé sự kiện {event.title}
+        </h1>
+
         {/* Nút quay lại */}
         <div className="mb-6">
           <Link

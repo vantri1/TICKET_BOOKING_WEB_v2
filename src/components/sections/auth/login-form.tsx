@@ -118,10 +118,12 @@ export function LoginForm() {
               className="h-10 px-3 pr-10 bg-muted/20"
               aria-invalid={!!errors.password}
             />
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+              className="absolute right-1 top-1/2 -translate-y-1/2 size-8 text-muted-foreground hover:text-foreground"
               aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
             >
               {showPassword ? (
@@ -129,7 +131,7 @@ export function LoginForm() {
               ) : (
                 <Eye className="size-4" />
               )}
-            </button>
+            </Button>
           </div>
           {errors.password && (
             <p className="text-xs text-destructive font-medium">
@@ -171,7 +173,7 @@ export function LoginForm() {
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full h-11 font-bold text-sm cursor-pointer mt-2"
+          className="w-full h-11 font-bold text-sm mt-2"
         >
           {isSubmitting ? (
             <>

@@ -22,7 +22,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { useScrollDirection } from "@/hooks/use-scroll-direction";
 
 interface NavItem {
   title: string;
@@ -44,7 +43,6 @@ const mainNavItems: NavItem[] = [
 
 export function OrganizationsSidebar() {
   const pathname = usePathname();
-  const scrollDirection = useScrollDirection();
   const isItemActive = (href: string) => {
     if (href === "/organizations") {
       return pathname === "/organizations";
@@ -92,10 +90,7 @@ export function OrganizationsSidebar() {
 
       {/* 2. MOBILE BOTTOM BAR (Cố định đáy màn hình - Icon ở trên, Tên trang ở dưới) */}
       <nav
-        className={cn(
-          "fixed bottom-0 inset-x-0 z-40 flex h-16 items-center border-t border-border bg-card/95 backdrop-blur-md px-2 overflow-x-auto scrollbar-none md:hidden transition-transform duration-300",
-          // scrollDirection === "down" ? "translate-y-0" : "translate-y-full",
-        )}
+        className="fixed bottom-0 inset-x-0 z-40 flex h-16 items-center border-t border-border bg-card/95 backdrop-blur-md px-2 overflow-x-auto scrollbar-none md:hidden"
         aria-label="Menu quản lý tổ chức mobile"
       >
         <div className="flex w-full items-center justify-between gap-1 min-w-max px-2">

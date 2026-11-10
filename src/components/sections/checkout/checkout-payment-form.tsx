@@ -14,6 +14,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { cn } from "@/lib/utils";
 
 export type PaymentMethod = "vietqr" | "momo" | "card" | "napas";
 
@@ -131,13 +134,13 @@ export function CheckoutPaymentForm({
 
         <div className="mt-6 space-y-4">
           {/* Họ và tên */}
-          <div>
-            <label
+          <div className="space-y-1.5">
+            <Label
               htmlFor="fullName"
-              className="mb-1.5 block text-xs font-semibold text-muted-foreground uppercase"
+              className="text-xs font-semibold text-muted-foreground uppercase"
             >
               Họ và tên <span className="text-destructive">*</span>
-            </label>
+            </Label>
             <div className="relative">
               <User className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -157,13 +160,13 @@ export function CheckoutPaymentForm({
 
           {/* Email và Số điện thoại (Chia 2 cột) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
+            <div className="space-y-1.5">
+              <Label
                 htmlFor="email"
-                className="mb-1.5 block text-xs font-semibold text-muted-foreground uppercase"
+                className="text-xs font-semibold text-muted-foreground uppercase"
               >
                 Địa chỉ Email <span className="text-destructive">*</span>
-              </label>
+              </Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -182,13 +185,13 @@ export function CheckoutPaymentForm({
               )}
             </div>
 
-            <div>
-              <label
+            <div className="space-y-1.5">
+              <Label
                 htmlFor="phone"
-                className="mb-1.5 block text-xs font-semibold text-muted-foreground uppercase"
+                className="text-xs font-semibold text-muted-foreground uppercase"
               >
                 Số điện thoại <span className="text-destructive">*</span>
-              </label>
+              </Label>
               <div className="relative">
                 <Phone className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
@@ -222,37 +225,44 @@ export function CheckoutPaymentForm({
           Phương thức thanh toán
         </h2>
 
-        <div className="mt-4 space-y-2.5">
+        <RadioGroup
+          value={selectedPayment}
+          onValueChange={(val) => onSelectPayment(val as PaymentMethod)}
+          className="mt-4 gap-2.5"
+        >
           {PAYMENT_OPTIONS.map((option) => {
             const Icon = option.icon;
             const isSelected = selectedPayment === option.id;
 
             return (
-              <button
+              <div
                 key={option.id}
-                type="button"
-                aria-pressed={isSelected}
                 onClick={() => onSelectPayment(option.id)}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all outline-none ${
+                className={cn(
+                  "flex items-center justify-between gap-3 rounded-xl p-3.5 border transition-all cursor-pointer",
                   isSelected
-                    ? "border-primary/40 bg-primary/5"
-                    : "border-border bg-muted/20 hover:border-border/80"
-                }`}
+                    ? "border-primary/40 bg-primary/5 ring-1 ring-primary/20"
+                    : "border-border bg-muted/20 hover:bg-muted/30 hover:border-border/80",
+                )}
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <div
-                    className={`shrink-0 rounded-lg p-2 ${
+                    className={cn(
+                      "shrink-0 rounded-lg p-2 transition-colors",
                       isSelected
                         ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-muted-foreground"
-                    }`}
+                        : "bg-muted text-muted-foreground",
+                    )}
                   >
                     <Icon className="size-4 shrink-0" />
                   </div>
                   <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-sm font-semibold text-foreground">
+                    <Label
+                      htmlFor={`payment-${option.id}`}
+                      className="text-sm font-semibold text-foreground cursor-pointer"
+                    >
                       {option.name}
-                    </span>
+                    </Label>
                     {option.badge && (
                       <Badge
                         variant="secondary"
@@ -264,21 +274,15 @@ export function CheckoutPaymentForm({
                   </div>
                 </div>
 
-                <div
-                  className={`size-4 shrink-0 rounded-full border-2 flex items-center justify-center transition-colors ${
-                    isSelected
-                      ? "border-primary bg-primary"
-                      : "border-muted-foreground/40"
-                  }`}
-                >
-                  {isSelected && (
-                    <div className="size-1.5 rounded-full bg-primary-foreground" />
-                  )}
-                </div>
-              </button>
+                <RadioGroupItem
+                  value={option.id}
+                  id={`payment-${option.id}`}
+                  className="shrink-0"
+                />
+              </div>
             );
           })}
-        </div>
+        </RadioGroup>
       </section>
     </div>
   );

@@ -4,27 +4,23 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Calendar,
-  DollarSign,
   Edit3,
   ExternalLink,
   MoreHorizontal,
   Plus,
   ScanQrCode,
   Search,
-  Ticket,
-  TrendingUp,
   XCircle,
 } from "lucide-react";
 
 import {
   mockOrganizationEvents,
-  getOrganizationEventStats,
   type EventStatus,
 } from "@/data/organization-events";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -55,8 +51,6 @@ import { cn } from "@/lib/utils";
 export default function EventsManagementPage() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-
-  const stats = getOrganizationEventStats(mockOrganizationEvents);
 
   // Bộ lọc theo Select trạng thái và từ khóa tìm kiếm
   const filteredEvents = mockOrganizationEvents.filter((event) => {
@@ -110,90 +104,7 @@ export default function EventsManagementPage() {
         </Link>
       </div>
 
-      {/* 2. Bốn thẻ KPI thống kê nhanh (Bỏ size="sm", dùng Card mặc định) */}
-      {/* <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 sm:gap-4">
-        <Card>
-          <CardContent className="flex items-center justify-between p-4 sm:p-5">
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">
-                Tổng sự kiện
-              </p>
-              <p className="text-xl sm:text-2xl font-bold text-foreground mt-1">
-                {stats.totalEvents}
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
-                {stats.publishedEvents} đang mở bán
-              </p>
-            </div>
-            <div className="rounded-full bg-muted p-2.5 text-muted-foreground">
-              <Calendar className="size-5" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="flex items-center justify-between p-4 sm:p-5">
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">
-                Vé đã bán
-              </p>
-              <p className="text-xl sm:text-2xl font-bold text-foreground mt-1">
-                {stats.totalTicketsSold.toLocaleString("vi-VN")}
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
-                Trên toàn bộ sự kiện
-              </p>
-            </div>
-            <div className="rounded-full bg-muted p-2.5 text-muted-foreground">
-              <Ticket className="size-5" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="flex items-center justify-between p-4 sm:p-5">
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">
-                Doanh thu tạm tính
-              </p>
-              <p className="text-xl sm:text-2xl font-bold text-foreground mt-1">
-                {new Intl.NumberFormat("vi-VN", {
-                  notation: "compact",
-                  compactDisplay: "short",
-                }).format(stats.totalRevenue)}{" "}
-                ₫
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
-                {stats.totalRevenue.toLocaleString("vi-VN")} ₫
-              </p>
-            </div>
-            <div className="rounded-full bg-muted p-2.5 text-muted-foreground">
-              <DollarSign className="size-5" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="flex items-center justify-between p-4 sm:p-5">
-            <div>
-              <p className="text-xs text-muted-foreground font-medium">
-                Tỷ lệ bán vé
-              </p>
-              <p className="text-xl sm:text-2xl font-bold text-foreground mt-1">
-                {stats.salesRate}%
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
-                Hiệu suất toàn tổ chức
-              </p>
-            </div>
-            <div className="rounded-full bg-muted p-2.5 text-muted-foreground">
-              <TrendingUp className="size-5" />
-            </div>
-          </CardContent>
-        </Card>
-      </div> */}
-
-      {/* 3. Thanh Công Cụ: Tìm kiếm đặt trước, Bộ lọc theo sau */}
+      {/* 2. Thanh Công Cụ: Tìm kiếm đặt trước, Bộ lọc theo sau */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-1 flex-col sm:flex-row items-stretch sm:items-center gap-3">
           {/* Ô Tìm kiếm (Ưu tiên số 1) */}
@@ -357,18 +268,8 @@ export default function EventsManagementPage() {
                             {percentage}%
                           </span>
                         </div>
-                        {/* Thanh Progress bar mini thuần CSS Semantic */}
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                          <div
-                            className={cn(
-                              "h-full rounded-full transition-all",
-                              percentage >= 100
-                                ? "bg-destructive"
-                                : "bg-primary",
-                            )}
-                            style={{ width: `${percentage}%` }}
-                          />
-                        </div>
+                        {/* Thanh Progress bar dùng component chuẩn Shadcn */}
+                        <Progress value={percentage} className="h-1.5" />
                       </div>
                     </TableCell>
 

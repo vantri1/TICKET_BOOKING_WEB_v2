@@ -50,17 +50,6 @@ export function TicketCard({ ticket }: TicketCardProps) {
         <div className="space-y-3">
           {/* Tầng trên: Ngày giờ & Mã đơn */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3">
-            {/* <div className="flex items-center gap-1.5 text-xs">
-              <CalendarDays className="size-4 shrink-0 text-primary" />
-              <span className="font-bold text-primary">Suất diễn:</span>
-              <time
-                dateTime={ticket.dateIso}
-                className="font-semibold text-foreground"
-              >
-                {ticket.date} • {ticket.time}
-              </time>
-            </div> */}
-
             <div className="flex items-center gap-2 text-xs">
               <span className="font-mono text-muted-foreground">
                 #{ticket.orderId}
