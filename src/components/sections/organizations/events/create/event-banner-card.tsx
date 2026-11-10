@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Camera, RotateCcw } from "lucide-react";
 
 const DEFAULT_BANNER =
@@ -28,7 +27,7 @@ export function EventBannerCard({ banner, onChange }: EventBannerCardProps) {
   };
 
   return (
-    <Card className="group relative aspect-video w-full overflow-hidden p-0 transition-colors hover:ring-foreground/25">
+    <div className="group relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-muted transition-colors hover:ring-1 hover:ring-foreground/25">
       <input
         ref={fileInputRef}
         type="file"
@@ -82,6 +81,6 @@ export function EventBannerCard({ banner, onChange }: EventBannerCardProps) {
           {isCustomBanner ? "Ảnh tùy chỉnh" : "Ảnh bìa mặc định"}
         </span>
       </div>
-    </Card>
+    </div>
   );
 }

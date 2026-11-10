@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 import { Calendar, Clock, MapPin, Video } from "lucide-react";
 
@@ -170,48 +171,72 @@ export function EventDateTimeLocationExpandableCard({
               Hình thức tổ chức
             </h3>
 
-            {/* Bộ chọn phong cách Card tương tác thay cho Tabs */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Bộ chọn phong cách Card tương tác dùng RadioGroup chuẩn */}
+            <RadioGroup
+              value={isOnline ? "online" : "offline"}
+              onValueChange={(val) => onChange({ isOnline: val === "online" })}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+            >
               <div
                 onClick={() => onChange({ isOnline: false })}
                 className={cn(
-                  "p-3.5 rounded-lg border transition-all cursor-pointer flex items-center gap-3",
+                  "p-3.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between gap-3",
                   !isOnline
-                    ? "border-primary bg-primary/5 text-primary"
+                    ? "border-primary bg-primary/5 text-primary ring-1 ring-primary/20"
                     : "border-border hover:border-primary/40 bg-card text-muted-foreground",
                 )}
               >
-                <MapPin className="size-5 shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    Sự kiện trực tiếp
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Tổ chức tại địa điểm thực tế
-                  </p>
+                <div className="flex items-center gap-3">
+                  <MapPin className="size-5 shrink-0" />
+                  <div>
+                    <Label
+                      htmlFor="mode-offline"
+                      className="text-sm font-medium text-foreground cursor-pointer block"
+                    >
+                      Sự kiện trực tiếp
+                    </Label>
+                    <p className="text-xs text-muted-foreground font-normal">
+                      Tổ chức tại địa điểm thực tế
+                    </p>
+                  </div>
                 </div>
+                <RadioGroupItem
+                  value="offline"
+                  id="mode-offline"
+                  className="shrink-0"
+                />
               </div>
 
               <div
                 onClick={() => onChange({ isOnline: true })}
                 className={cn(
-                  "p-3.5 rounded-lg border transition-all cursor-pointer flex items-center gap-3",
+                  "p-3.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between gap-3",
                   isOnline
-                    ? "border-primary bg-primary/5 text-primary"
+                    ? "border-primary bg-primary/5 text-primary ring-1 ring-primary/20"
                     : "border-border hover:border-primary/40 bg-card text-muted-foreground",
                 )}
               >
-                <Video className="size-5 shrink-0" />
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    Sự kiện trực tuyến
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Tham gia qua Zoom, Google Meet...
-                  </p>
+                <div className="flex items-center gap-3">
+                  <Video className="size-5 shrink-0" />
+                  <div>
+                    <Label
+                      htmlFor="mode-online"
+                      className="text-sm font-medium text-foreground cursor-pointer block"
+                    >
+                      Sự kiện trực tuyến
+                    </Label>
+                    <p className="text-xs text-muted-foreground font-normal">
+                      Tham gia qua Zoom, Google Meet...
+                    </p>
+                  </div>
                 </div>
+                <RadioGroupItem
+                  value="online"
+                  id="mode-online"
+                  className="shrink-0"
+                />
               </div>
-            </div>
+            </RadioGroup>
 
             {/* Form chi tiết tương ứng */}
             {!isOnline ? (

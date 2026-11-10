@@ -37,7 +37,7 @@ export async function generateMetadata({
   };
 }
 
-// 2. Page Component
+// 2. Page Component kèm GEO (JSON-LD Schema.org W3C)
 export default async function EventDetailPage({ params }: PageProps) {
   const { id } = await params;
   const event = getEventById(id);
@@ -46,8 +46,55 @@ export default async function EventDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  // Cấu trúc Schema.org chuẩn GEO cho AI Search Engines (ChatGPT, Perplexity, Gemini)
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title,
+    description: event.description,
+    startDate: `${event.dateIso}T19:00:00+07:00`,
+    endDate: `${event.dateIso}T22:30:00+07:00`,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    image: [event.image],
+    location: {
+      "@type": "Place",
+      name: event.location,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: event.address || event.location,
+        addressLocality: event.location.includes("Hà Nội")
+          ? "Hà Nội"
+          : "Hồ Chí Minh",
+        addressCountry: "VN",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: event.location.includes("Hà Nội") ? 21.028511 : 10.776889,
+        longitude: event.location.includes("Hà Nội") ? 105.854444 : 106.700806,
+      },
+    },
+    offers: {
+      "@type": "Offer",
+      url: `https://ticketluxe.vn${event.href}`,
+      price: event.price ? event.price.replace(/[^\d]/g, "") : "0",
+      priceCurrency: "VND",
+      availability: "https://schema.org/InStock",
+      validFrom: "2024-01-01T00:00:00+07:00",
+    },
+    organizer: {
+      "@type": "Organization",
+      name: "TicketLuxe Entertainment",
+      url: "https://ticketluxe.vn",
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <EventDetailsHero event={event} />
       <EventInfoStrip event={event} />
       {/* 3. Main Content & Booking Sidebar */}

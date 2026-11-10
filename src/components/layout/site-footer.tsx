@@ -90,24 +90,28 @@ export function SiteFooter() {
             <div className="flex gap-4">
               <Link
                 href="#"
+                aria-label="Theo dõi TicketLuxe trên Facebook"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
                 <FacebookIcon className="h-5 w-5" />
               </Link>
               <Link
                 href="#"
+                aria-label="Theo dõi TicketLuxe trên Instagram"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
                 <InstagramIcon className="h-5 w-5" />
               </Link>
               <Link
                 href="#"
+                aria-label="Theo dõi TicketLuxe trên X (Twitter)"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
                 <TwitterIcon className="h-5 w-5" />
               </Link>
               <Link
                 href="#"
+                aria-label="Theo dõi TicketLuxe trên YouTube"
                 className="text-muted-foreground hover:text-primary transition-colors"
               >
                 <YoutubeIcon className="h-5 w-5" />
