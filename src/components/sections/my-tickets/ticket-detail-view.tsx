@@ -140,7 +140,10 @@ export function TicketDetailView({ ticket }: TicketDetailViewProps) {
 
           {/* Tiêu đề nằm nổi trên banner */}
           <div className="absolute bottom-4 left-4 right-4 text-white">
-            <h1 className="text-lg sm:text-xl md:text-2xl font-bold leading-snug">
+            <h1
+              id="ticket-detail-heading"
+              className="text-lg sm:text-xl md:text-2xl font-bold leading-snug"
+            >
               {ticket.eventTitle}
             </h1>
           </div>
