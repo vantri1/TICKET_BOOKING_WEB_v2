@@ -16,6 +16,11 @@ import { Switch } from "@/components/ui/switch";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
   Select,
   SelectContent,
   SelectGroup,
@@ -273,13 +278,15 @@ export function TicketCreateDialog({
             />
           </div>
 
-          {/* 6. Phần cài đặt nâng cao (Advanced settings) */}
-          <div className="border-t border-border/70 pt-2">
-            <Button
+          {/* 6. Phần cài đặt nâng cao (Advanced settings) sử dụng Collapsible chuẩn Shadcn */}
+          <Collapsible
+            open={isAdvancedOpen}
+            onOpenChange={setIsAdvancedOpen}
+            className="border-t border-border/70 pt-2"
+          >
+            <CollapsibleTrigger
               type="button"
-              variant="ghost"
-              onClick={() => setIsAdvancedOpen((prev) => !prev)}
-              className="flex items-center justify-between w-full h-auto p-0 py-2 text-sm font-semibold text-foreground hover:text-primary hover:bg-transparent"
+              className="flex items-center justify-between w-full h-auto p-0 py-2 text-sm font-semibold text-foreground hover:text-primary transition-colors cursor-pointer select-none"
             >
               <span>Cài đặt nâng cao (Advanced settings)</span>
               <ChevronDown
@@ -288,10 +295,9 @@ export function TicketCreateDialog({
                   isAdvancedOpen && "rotate-180",
                 )}
               />
-            </Button>
+            </CollapsibleTrigger>
 
-            {isAdvancedOpen && (
-              <div className="space-y-4 pt-3 pb-1 animate-in fade-in-50 duration-200">
+            <CollapsibleContent className="space-y-4 pt-3 pb-1">
                 {/* 6.1 Checkbox hiển thị ngày kết thúc và trạng thái */}
                 <div className="flex items-start gap-2.5">
                   <Checkbox
@@ -390,9 +396,8 @@ export function TicketCreateDialog({
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
+            </CollapsibleContent>
+          </Collapsible>
 
           <DialogFooter className="pt-2">
             <Button

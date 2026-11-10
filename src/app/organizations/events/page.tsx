@@ -20,6 +20,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -267,18 +268,8 @@ export default function EventsManagementPage() {
                             {percentage}%
                           </span>
                         </div>
-                        {/* Thanh Progress bar mini thuần CSS Semantic */}
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                          <div
-                            className={cn(
-                              "h-full rounded-full transition-all",
-                              percentage >= 100
-                                ? "bg-destructive"
-                                : "bg-primary",
-                            )}
-                            style={{ width: `${percentage}%` }}
-                          />
-                        </div>
+                        {/* Thanh Progress bar dùng component chuẩn Shadcn */}
+                        <Progress value={percentage} className="h-1.5" />
                       </div>
                     </TableCell>
 
